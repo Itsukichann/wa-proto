@@ -110910,6 +110910,7 @@ $root.E2E = (function() {
                  * @property {boolean|null} [isLottie] Sticker isLottie
                  * @property {string|null} [mimetype] Sticker mimetype
                  * @property {number|null} [premium] Sticker premium
+                 * @property {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties|null} [audio] Sticker audio
                  * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
                  */
 
@@ -110998,6 +110999,14 @@ $root.E2E = (function() {
                  */
                 Sticker.prototype.premium = null;
 
+                /**
+                 * Sticker audio.
+                 * @member {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties|null|undefined} audio
+                 * @memberof E2E.Message.StickerPackMessage.Sticker
+                 * @instance
+                 */
+                Sticker.prototype.audio = null;
+
                 // OneOf field names bound to virtual getters and setters
                 var $oneOfFields;
 
@@ -111034,6 +111043,12 @@ $root.E2E = (function() {
                 // Virtual OneOf for proto3 optional field
                 $Object.defineProperty(Sticker.prototype, "_premium", {
                     get: $util.oneOfGetter($oneOfFields = ["premium"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(Sticker.prototype, "_audio", {
+                    get: $util.oneOfGetter($oneOfFields = ["audio"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -111084,6 +111099,8 @@ $root.E2E = (function() {
                         writer.uint32(/* id 6, wireType 2 =*/50).string(message.mimetype);
                     if (message.premium != null && $Object.hasOwnProperty.call(message, "premium"))
                         writer.uint32(/* id 7, wireType 0 =*/56).int32(message.premium);
+                    if (message.audio != null && $Object.hasOwnProperty.call(message, "audio"))
+                        $root.E2E.Message.StickerPackMessage.Sticker.Audio.encode(message.audio, writer.uint32(/* id 8, wireType 2 =*/66).fork(), _depth + 1).ldelim();
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
                             writer.raw(message.$unknowns[i]);
@@ -111191,6 +111208,13 @@ $root.E2E = (function() {
                                 message._premium = "premium";
                                 continue;
                             }
+                        case 8: {
+                                if (wireType !== 2)
+                                    break;
+                                message.audio = $root.E2E.Message.StickerPackMessage.Sticker.Audio.decode(reader, reader.size(), $undefined, _depth + 1, message.audio);
+                                message._audio = "audio";
+                                continue;
+                            }
                         }
                         reader.skipType(wireType, _depth, tag);
                         if (!reader.discardUnknown) {
@@ -111277,6 +111301,14 @@ $root.E2E = (function() {
                         if (!$util.isInteger(message.premium))
                             return "premium: integer expected";
                     }
+                    if (message.audio != null && $Object.hasOwnProperty.call(message, "audio")) {
+                        properties._audio = 1;
+                        {
+                            var error = $root.E2E.Message.StickerPackMessage.Sticker.Audio.verify(message.audio, _depth + 1);
+                            if (error)
+                                return "audio." + error;
+                        }
+                    }
                     return null;
                 };
 
@@ -111317,6 +111349,11 @@ $root.E2E = (function() {
                         message.mimetype = $String(object.mimetype);
                     if (object.premium != null)
                         message.premium = object.premium | 0;
+                    if (object.audio != null) {
+                        if (!$util.isObject(object.audio))
+                            throw $TypeError(".E2E.Message.StickerPackMessage.Sticker.audio: object expected");
+                        message.audio = $root.E2E.Message.StickerPackMessage.Sticker.Audio.fromObject(object.audio, _depth + 1);
+                    }
                     return message;
                 };
 
@@ -111356,6 +111393,8 @@ $root.E2E = (function() {
                         object.mimetype = message.mimetype;
                     if (message.premium != null && $Object.hasOwnProperty.call(message, "premium"))
                         object.premium = message.premium;
+                    if (message.audio != null && $Object.hasOwnProperty.call(message, "audio"))
+                        object.audio = $root.E2E.Message.StickerPackMessage.Sticker.Audio.toObject(message.audio, options, _depth + 1);
                     return object;
                 };
 
@@ -111383,6 +111422,393 @@ $root.E2E = (function() {
                         prefix = "type.googleapis.com";
                     return prefix + "/E2E.Message.StickerPackMessage.Sticker";
                 };
+
+                Sticker.Audio = (function() {
+
+                    /**
+                     * Properties of an Audio.
+                     * @typedef {Object} E2E.Message.StickerPackMessage.Sticker.Audio.$Properties
+                     * @property {string|null} [fileName] Audio fileName
+                     * @property {Uint8Array|null} [fileSha256] Audio fileSha256
+                     * @property {string|null} [mimetype] Audio mimetype
+                     * @property {Uint8Array|null} [waveform] Audio waveform
+                     * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                     */
+
+                    /**
+                     * Properties of an Audio.
+                     * @memberof E2E.Message.StickerPackMessage.Sticker
+                     * @interface IAudio
+                     * @augments E2E.Message.StickerPackMessage.Sticker.Audio.$Properties
+                     * @deprecated Use E2E.Message.StickerPackMessage.Sticker.Audio.$Properties instead.
+                     */
+
+                    /**
+                     * Shape of an Audio.
+                     * @typedef {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties} E2E.Message.StickerPackMessage.Sticker.Audio.$Shape
+                     */
+
+                    /**
+                     * Constructs a new Audio.
+                     * @memberof E2E.Message.StickerPackMessage.Sticker
+                     * @classdesc Represents an Audio.
+                     * @constructor
+                     * @param {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties=} [properties] Properties to set
+                     * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                     */
+                    var Audio = function (properties) {
+                        if (properties)
+                            for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                    this[keys[i]] = properties[keys[i]];
+                    };
+
+                    /**
+                     * Audio fileName.
+                     * @member {string|null|undefined} fileName
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileName = null;
+
+                    /**
+                     * Audio fileSha256.
+                     * @member {Uint8Array|null|undefined} fileSha256
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileSha256 = null;
+
+                    /**
+                     * Audio mimetype.
+                     * @member {string|null|undefined} mimetype
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.mimetype = null;
+
+                    /**
+                     * Audio waveform.
+                     * @member {Uint8Array|null|undefined} waveform
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.waveform = null;
+
+                    // OneOf field names bound to virtual getters and setters
+                    var $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_fileName", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileName"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_fileSha256", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_mimetype", {
+                        get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    $Object.defineProperty(Audio.prototype, "_waveform", {
+                        get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    /**
+                     * Creates a new Audio instance using the specified properties.
+                     * @function create
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties=} [properties] Properties to set
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio} Audio instance
+                     * @type {{
+                     *   (properties: E2E.Message.StickerPackMessage.Sticker.Audio.$Shape): E2E.Message.StickerPackMessage.Sticker.Audio & E2E.Message.StickerPackMessage.Sticker.Audio.$Shape;
+                     *   (properties?: E2E.Message.StickerPackMessage.Sticker.Audio.$Properties): E2E.Message.StickerPackMessage.Sticker.Audio;
+                     * }}
+                     */
+                    Audio.create = function(properties) {
+                        return new Audio(properties);
+                    };
+
+                    /**
+                     * Encodes the specified Audio message. Does not implicitly {@link E2E.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encode
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encode = function (message, writer, _depth) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName"))
+                            writer.uint32(/* id 1, wireType 2 =*/10).string(message.fileName);
+                        if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                            writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.fileSha256);
+                        if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                            writer.uint32(/* id 3, wireType 2 =*/26).string(message.mimetype);
+                        if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                            writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.waveform);
+                        if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                            for (var i = 0; i < message.$unknowns.length; ++i)
+                                writer.raw(message.$unknowns[i]);
+                        return writer;
+                    };
+
+                    /**
+                     * Encodes the specified Audio message, length delimited. Does not implicitly {@link E2E.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.Audio.$Properties} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encodeDelimited = function(message, writer) {
+                        return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio & E2E.Message.StickerPackMessage.Sticker.Audio.$Shape} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decode = function (reader, length, _end, _depth, _target) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $Reader.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        var end, message;
+                        if (length === $undefined)
+                            end = reader.len;
+                        else {
+                            end = reader.pos + length;
+                            if (end > reader.len)
+                                throw $RangeError("index out of range");
+                            length = reader.len;
+                            reader.len = end;
+                        }
+                        message = _target || new $root.E2E.Message.StickerPackMessage.Sticker.Audio();
+                        while (reader.pos < end) {
+                            var start = reader.pos;
+                            var tag = reader.tag();
+                            if (tag === _end) {
+                                _end = $undefined;
+                                break;
+                            }
+                            var wireType = tag & 7;
+                            switch (tag >>>= 3) {
+                            case 1: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.fileName = reader.stringVerify();
+                                    message._fileName = "fileName";
+                                    continue;
+                                }
+                            case 2: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.fileSha256 = reader.bytes();
+                                    message._fileSha256 = "fileSha256";
+                                    continue;
+                                }
+                            case 3: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.mimetype = reader.stringVerify();
+                                    message._mimetype = "mimetype";
+                                    continue;
+                                }
+                            case 4: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.waveform = reader.bytes();
+                                    message._waveform = "waveform";
+                                    continue;
+                                }
+                            }
+                            reader.skipType(wireType, _depth, tag);
+                            if (!reader.discardUnknown) {
+                                $util.makeProp(message, "$unknowns", false);
+                                (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                            }
+                        }
+                        if (length !== $undefined) {
+                            if (reader.pos !== end)
+                                throw $RangeError("index out of range");
+                            reader.len = length;
+                        }
+                        if (_end !== $undefined)
+                            throw $Error("missing end group");
+                        return message;
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio & E2E.Message.StickerPackMessage.Sticker.Audio.$Shape} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decodeDelimited = function(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.size());
+                    };
+
+                    /**
+                     * Verifies an Audio message.
+                     * @function verify
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    Audio.verify = function (message, _depth) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            return "max depth exceeded";
+                        var properties = {};
+                        if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName")) {
+                            properties._fileName = 1;
+                            if (!$util.isString(message.fileName))
+                                return "fileName: string expected";
+                        }
+                        if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256")) {
+                            properties._fileSha256 = 1;
+                            if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                                return "fileSha256: buffer expected";
+                        }
+                        if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype")) {
+                            properties._mimetype = 1;
+                            if (!$util.isString(message.mimetype))
+                                return "mimetype: string expected";
+                        }
+                        if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform")) {
+                            properties._waveform = 1;
+                            if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                                return "waveform: buffer expected";
+                        }
+                        return null;
+                    };
+
+                    /**
+                     * Creates an Audio message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio} Audio
+                     */
+                    Audio.fromObject = function (object, _depth) {
+                        if (object instanceof $root.E2E.Message.StickerPackMessage.Sticker.Audio)
+                            return object;
+                        if (!$util.isObject(object))
+                            throw $TypeError(".E2E.Message.StickerPackMessage.Sticker.Audio: object expected");
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        var message = new $root.E2E.Message.StickerPackMessage.Sticker.Audio();
+                        if (object.fileName != null)
+                            message.fileName = $String(object.fileName);
+                        if (object.fileSha256 != null)
+                            if (typeof object.fileSha256 === "string")
+                                $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                            else if (object.fileSha256.length >= 0)
+                                message.fileSha256 = object.fileSha256;
+                        if (object.mimetype != null)
+                            message.mimetype = $String(object.mimetype);
+                        if (object.waveform != null)
+                            if (typeof object.waveform === "string")
+                                $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                            else if (object.waveform.length >= 0)
+                                message.waveform = object.waveform;
+                        return message;
+                    };
+
+                    /**
+                     * Creates a plain object from an Audio message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.Audio} message Audio
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    Audio.toObject = function (message, options, _depth) {
+                        if (!options)
+                            options = {};
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        var object = {};
+                        if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName"))
+                            object.fileName = message.fileName;
+                        if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                            object.fileSha256 = options.bytes === $String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+                        if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                            object.mimetype = message.mimetype;
+                        if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                            object.waveform = options.bytes === $String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.waveform) : message.waveform;
+                        return object;
+                    };
+
+                    /**
+                     * Converts this Audio to JSON.
+                     * @function toJSON
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    Audio.prototype.toJSON = function() {
+                        return Audio.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    /**
+                     * Gets the type url for Audio
+                     * @function getTypeUrl
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+                     * @returns {string} The type url
+                     */
+                    Audio.getTypeUrl = function(prefix) {
+                        if (prefix === $undefined)
+                            prefix = "type.googleapis.com";
+                        return prefix + "/E2E.Message.StickerPackMessage.Sticker.Audio";
+                    };
+
+                    return Audio;
+                })();
 
                 return Sticker;
             })();

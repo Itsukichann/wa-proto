@@ -756,6 +756,7 @@ message SyncActionValue {
     }
     message UnarchiveChatsSetting {
         optional bool unarchiveChats = 1;
+        optional bool unarchiveChannels = 2;
     }
     message UserStatusMuteAction {
         optional bool muted = 1;

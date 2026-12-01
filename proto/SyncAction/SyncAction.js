@@ -38287,6 +38287,7 @@ $root.SyncAction = (function() {
              * Properties of an UnarchiveChatsSetting.
              * @typedef {Object} SyncAction.SyncActionValue.UnarchiveChatsSetting.$Properties
              * @property {boolean|null} [unarchiveChats] UnarchiveChatsSetting unarchiveChats
+             * @property {boolean|null} [unarchiveChannels] UnarchiveChatsSetting unarchiveChannels
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -38326,12 +38327,26 @@ $root.SyncAction = (function() {
              */
             UnarchiveChatsSetting.prototype.unarchiveChats = null;
 
+            /**
+             * UnarchiveChatsSetting unarchiveChannels.
+             * @member {boolean|null|undefined} unarchiveChannels
+             * @memberof SyncAction.SyncActionValue.UnarchiveChatsSetting
+             * @instance
+             */
+            UnarchiveChatsSetting.prototype.unarchiveChannels = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChats", {
                 get: $util.oneOfGetter($oneOfFields = ["unarchiveChats"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChannels", {
+                get: $util.oneOfGetter($oneOfFields = ["unarchiveChannels"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -38369,6 +38384,8 @@ $root.SyncAction = (function() {
                     throw $Error("max depth exceeded");
                 if (message.unarchiveChats != null && $Object.hasOwnProperty.call(message, "unarchiveChats"))
                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.unarchiveChats);
+                if (message.unarchiveChannels != null && $Object.hasOwnProperty.call(message, "unarchiveChannels"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.unarchiveChannels);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -38433,6 +38450,13 @@ $root.SyncAction = (function() {
                             message._unarchiveChats = "unarchiveChats";
                             continue;
                         }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.unarchiveChannels = reader.bool();
+                            message._unarchiveChannels = "unarchiveChannels";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -38487,6 +38511,11 @@ $root.SyncAction = (function() {
                     if (typeof message.unarchiveChats !== "boolean")
                         return "unarchiveChats: boolean expected";
                 }
+                if (message.unarchiveChannels != null && $Object.hasOwnProperty.call(message, "unarchiveChannels")) {
+                    properties._unarchiveChannels = 1;
+                    if (typeof message.unarchiveChannels !== "boolean")
+                        return "unarchiveChannels: boolean expected";
+                }
                 return null;
             };
 
@@ -38510,6 +38539,8 @@ $root.SyncAction = (function() {
                 var message = new $root.SyncAction.SyncActionValue.UnarchiveChatsSetting();
                 if (object.unarchiveChats != null)
                     message.unarchiveChats = $Boolean(object.unarchiveChats);
+                if (object.unarchiveChannels != null)
+                    message.unarchiveChannels = $Boolean(object.unarchiveChannels);
                 return message;
             };
 
@@ -38532,6 +38563,8 @@ $root.SyncAction = (function() {
                 var object = {};
                 if (message.unarchiveChats != null && $Object.hasOwnProperty.call(message, "unarchiveChats"))
                     object.unarchiveChats = message.unarchiveChats;
+                if (message.unarchiveChannels != null && $Object.hasOwnProperty.call(message, "unarchiveChannels"))
+                    object.unarchiveChannels = message.unarchiveChannels;
                 return object;
             };
 
