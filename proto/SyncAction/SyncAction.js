@@ -34394,6 +34394,7 @@ $root.SyncAction = (function() {
              * @property {boolean|null} [isLottie] StickerAction isLottie
              * @property {string|null} [imageHash] StickerAction imageHash
              * @property {boolean|null} [isAvatarSticker] StickerAction isAvatarSticker
+             * @property {SyncAction.StickerAudio.$Properties|null} [audio] StickerAction audio
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -34529,6 +34530,14 @@ $root.SyncAction = (function() {
              */
             StickerAction.prototype.isAvatarSticker = null;
 
+            /**
+             * StickerAction audio.
+             * @member {SyncAction.StickerAudio.$Properties|null|undefined} audio
+             * @memberof SyncAction.SyncActionValue.StickerAction
+             * @instance
+             */
+            StickerAction.prototype.audio = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -34610,6 +34619,12 @@ $root.SyncAction = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(StickerAction.prototype, "_audio", {
+                get: $util.oneOfGetter($oneOfFields = ["audio"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new StickerAction instance using the specified properties.
              * @function create
@@ -34668,6 +34683,8 @@ $root.SyncAction = (function() {
                     writer.uint32(/* id 12, wireType 2 =*/98).string(message.imageHash);
                 if (message.isAvatarSticker != null && $Object.hasOwnProperty.call(message, "isAvatarSticker"))
                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.isAvatarSticker);
+                if (message.audio != null && $Object.hasOwnProperty.call(message, "audio"))
+                    $root.SyncAction.StickerAudio.encode(message.audio, writer.uint32(/* id 14, wireType 2 =*/114).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -34816,6 +34833,13 @@ $root.SyncAction = (function() {
                             message._isAvatarSticker = "isAvatarSticker";
                             continue;
                         }
+                    case 14: {
+                            if (wireType !== 2)
+                                break;
+                            message.audio = $root.SyncAction.StickerAudio.decode(reader, reader.size(), $undefined, _depth + 1, message.audio);
+                            message._audio = "audio";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -34930,6 +34954,14 @@ $root.SyncAction = (function() {
                     if (typeof message.isAvatarSticker !== "boolean")
                         return "isAvatarSticker: boolean expected";
                 }
+                if (message.audio != null && $Object.hasOwnProperty.call(message, "audio")) {
+                    properties._audio = 1;
+                    {
+                        var error = $root.SyncAction.StickerAudio.verify(message.audio, _depth + 1);
+                        if (error)
+                            return "audio." + error;
+                    }
+                }
                 return null;
             };
 
@@ -34990,6 +35022,11 @@ $root.SyncAction = (function() {
                     message.imageHash = $String(object.imageHash);
                 if (object.isAvatarSticker != null)
                     message.isAvatarSticker = $Boolean(object.isAvatarSticker);
+                if (object.audio != null) {
+                    if (!$util.isObject(object.audio))
+                        throw $TypeError(".SyncAction.SyncActionValue.StickerAction.audio: object expected");
+                    message.audio = $root.SyncAction.StickerAudio.fromObject(object.audio, _depth + 1);
+                }
                 return message;
             };
 
@@ -35041,6 +35078,8 @@ $root.SyncAction = (function() {
                     object.imageHash = message.imageHash;
                 if (message.isAvatarSticker != null && $Object.hasOwnProperty.call(message, "isAvatarSticker"))
                     object.isAvatarSticker = message.isAvatarSticker;
+                if (message.audio != null && $Object.hasOwnProperty.call(message, "audio"))
+                    object.audio = $root.SyncAction.StickerAudio.toObject(message.audio, options, _depth + 1);
                 return object;
             };
 
@@ -42106,6 +42145,621 @@ $root.SyncAction = (function() {
         })();
 
         return CallLogRecord;
+    })();
+
+    SyncAction.StickerAudio = (function() {
+
+        /**
+         * Properties of a StickerAudio.
+         * @typedef {Object} SyncAction.StickerAudio.$Properties
+         * @property {string|null} [url] StickerAudio url
+         * @property {string|null} [mimetype] StickerAudio mimetype
+         * @property {Uint8Array|null} [fileSha256] StickerAudio fileSha256
+         * @property {number|Long|null} [fileLength] StickerAudio fileLength
+         * @property {number|null} [seconds] StickerAudio seconds
+         * @property {Uint8Array|null} [mediaKey] StickerAudio mediaKey
+         * @property {Uint8Array|null} [fileEncSha256] StickerAudio fileEncSha256
+         * @property {string|null} [directPath] StickerAudio directPath
+         * @property {number|Long|null} [mediaKeyTimestamp] StickerAudio mediaKeyTimestamp
+         * @property {Uint8Array|null} [waveform] StickerAudio waveform
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a StickerAudio.
+         * @memberof SyncAction
+         * @interface IStickerAudio
+         * @augments SyncAction.StickerAudio.$Properties
+         * @deprecated Use SyncAction.StickerAudio.$Properties instead.
+         */
+
+        /**
+         * Shape of a StickerAudio.
+         * @typedef {SyncAction.StickerAudio.$Properties} SyncAction.StickerAudio.$Shape
+         */
+
+        /**
+         * Constructs a new StickerAudio.
+         * @memberof SyncAction
+         * @classdesc Represents a StickerAudio.
+         * @constructor
+         * @param {SyncAction.StickerAudio.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var StickerAudio = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * StickerAudio url.
+         * @member {string|null|undefined} url
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.url = null;
+
+        /**
+         * StickerAudio mimetype.
+         * @member {string|null|undefined} mimetype
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mimetype = null;
+
+        /**
+         * StickerAudio fileSha256.
+         * @member {Uint8Array|null|undefined} fileSha256
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileSha256 = null;
+
+        /**
+         * StickerAudio fileLength.
+         * @member {number|Long|null|undefined} fileLength
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileLength = null;
+
+        /**
+         * StickerAudio seconds.
+         * @member {number|null|undefined} seconds
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.seconds = null;
+
+        /**
+         * StickerAudio mediaKey.
+         * @member {Uint8Array|null|undefined} mediaKey
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mediaKey = null;
+
+        /**
+         * StickerAudio fileEncSha256.
+         * @member {Uint8Array|null|undefined} fileEncSha256
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileEncSha256 = null;
+
+        /**
+         * StickerAudio directPath.
+         * @member {string|null|undefined} directPath
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.directPath = null;
+
+        /**
+         * StickerAudio mediaKeyTimestamp.
+         * @member {number|Long|null|undefined} mediaKeyTimestamp
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mediaKeyTimestamp = null;
+
+        /**
+         * StickerAudio waveform.
+         * @member {Uint8Array|null|undefined} waveform
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.waveform = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_url", {
+            get: $util.oneOfGetter($oneOfFields = ["url"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_mimetype", {
+            get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_fileSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_fileLength", {
+            get: $util.oneOfGetter($oneOfFields = ["fileLength"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_seconds", {
+            get: $util.oneOfGetter($oneOfFields = ["seconds"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_mediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_fileEncSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_directPath", {
+            get: $util.oneOfGetter($oneOfFields = ["directPath"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_mediaKeyTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(StickerAudio.prototype, "_waveform", {
+            get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new StickerAudio instance using the specified properties.
+         * @function create
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.StickerAudio.$Properties=} [properties] Properties to set
+         * @returns {SyncAction.StickerAudio} StickerAudio instance
+         * @type {{
+         *   (properties: SyncAction.StickerAudio.$Shape): SyncAction.StickerAudio & SyncAction.StickerAudio.$Shape;
+         *   (properties?: SyncAction.StickerAudio.$Properties): SyncAction.StickerAudio;
+         * }}
+         */
+        StickerAudio.create = function(properties) {
+            return new StickerAudio(properties);
+        };
+
+        /**
+         * Encodes the specified StickerAudio message. Does not implicitly {@link SyncAction.StickerAudio.verify|verify} messages.
+         * @function encode
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.StickerAudio.$Properties} message StickerAudio message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StickerAudio.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.url != null && $Object.hasOwnProperty.call(message, "url"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.url);
+            if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.mimetype);
+            if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.fileSha256);
+            if (message.fileLength != null && $Object.hasOwnProperty.call(message, "fileLength"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.fileLength);
+            if (message.seconds != null && $Object.hasOwnProperty.call(message, "seconds"))
+                writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.seconds);
+            if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey"))
+                writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.mediaKey);
+            if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256"))
+                writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.fileEncSha256);
+            if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath"))
+                writer.uint32(/* id 9, wireType 2 =*/74).string(message.directPath);
+            if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int64(message.mediaKeyTimestamp);
+            if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                writer.uint32(/* id 19, wireType 2 =*/154).bytes(message.waveform);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified StickerAudio message, length delimited. Does not implicitly {@link SyncAction.StickerAudio.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.StickerAudio.$Properties} message StickerAudio message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StickerAudio.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer.
+         * @function decode
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {SyncAction.StickerAudio & SyncAction.StickerAudio.$Shape} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StickerAudio.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.SyncAction.StickerAudio();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.url = reader.stringVerify();
+                        message._url = "url";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.mimetype = reader.stringVerify();
+                        message._mimetype = "mimetype";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.fileSha256 = reader.bytes();
+                        message._fileSha256 = "fileSha256";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.fileLength = reader.uint64();
+                        message._fileLength = "fileLength";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.seconds = reader.uint32();
+                        message._seconds = "seconds";
+                        continue;
+                    }
+                case 7: {
+                        if (wireType !== 2)
+                            break;
+                        message.mediaKey = reader.bytes();
+                        message._mediaKey = "mediaKey";
+                        continue;
+                    }
+                case 8: {
+                        if (wireType !== 2)
+                            break;
+                        message.fileEncSha256 = reader.bytes();
+                        message._fileEncSha256 = "fileEncSha256";
+                        continue;
+                    }
+                case 9: {
+                        if (wireType !== 2)
+                            break;
+                        message.directPath = reader.stringVerify();
+                        message._directPath = "directPath";
+                        continue;
+                    }
+                case 10: {
+                        if (wireType !== 0)
+                            break;
+                        message.mediaKeyTimestamp = reader.int64();
+                        message._mediaKeyTimestamp = "mediaKeyTimestamp";
+                        continue;
+                    }
+                case 19: {
+                        if (wireType !== 2)
+                            break;
+                        message.waveform = reader.bytes();
+                        message._waveform = "waveform";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {SyncAction.StickerAudio & SyncAction.StickerAudio.$Shape} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StickerAudio.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a StickerAudio message.
+         * @function verify
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        StickerAudio.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.url != null && $Object.hasOwnProperty.call(message, "url")) {
+                properties._url = 1;
+                if (!$util.isString(message.url))
+                    return "url: string expected";
+            }
+            if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype")) {
+                properties._mimetype = 1;
+                if (!$util.isString(message.mimetype))
+                    return "mimetype: string expected";
+            }
+            if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256")) {
+                properties._fileSha256 = 1;
+                if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                    return "fileSha256: buffer expected";
+            }
+            if (message.fileLength != null && $Object.hasOwnProperty.call(message, "fileLength")) {
+                properties._fileLength = 1;
+                if (!$util.isInteger(message.fileLength) && !(message.fileLength && $util.isInteger(message.fileLength.low) && $util.isInteger(message.fileLength.high)))
+                    return "fileLength: integer|Long expected";
+            }
+            if (message.seconds != null && $Object.hasOwnProperty.call(message, "seconds")) {
+                properties._seconds = 1;
+                if (!$util.isInteger(message.seconds))
+                    return "seconds: integer expected";
+            }
+            if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey")) {
+                properties._mediaKey = 1;
+                if (!(message.mediaKey && typeof message.mediaKey.length === "number" || $util.isString(message.mediaKey)))
+                    return "mediaKey: buffer expected";
+            }
+            if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256")) {
+                properties._fileEncSha256 = 1;
+                if (!(message.fileEncSha256 && typeof message.fileEncSha256.length === "number" || $util.isString(message.fileEncSha256)))
+                    return "fileEncSha256: buffer expected";
+            }
+            if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath")) {
+                properties._directPath = 1;
+                if (!$util.isString(message.directPath))
+                    return "directPath: string expected";
+            }
+            if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp")) {
+                properties._mediaKeyTimestamp = 1;
+                if (!$util.isInteger(message.mediaKeyTimestamp) && !(message.mediaKeyTimestamp && $util.isInteger(message.mediaKeyTimestamp.low) && $util.isInteger(message.mediaKeyTimestamp.high)))
+                    return "mediaKeyTimestamp: integer|Long expected";
+            }
+            if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform")) {
+                properties._waveform = 1;
+                if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                    return "waveform: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a StickerAudio message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {SyncAction.StickerAudio} StickerAudio
+         */
+        StickerAudio.fromObject = function (object, _depth) {
+            if (object instanceof $root.SyncAction.StickerAudio)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".SyncAction.StickerAudio: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.SyncAction.StickerAudio();
+            if (object.url != null)
+                message.url = $String(object.url);
+            if (object.mimetype != null)
+                message.mimetype = $String(object.mimetype);
+            if (object.fileSha256 != null)
+                if (typeof object.fileSha256 === "string")
+                    $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                else if (object.fileSha256.length >= 0)
+                    message.fileSha256 = object.fileSha256;
+            if (object.fileLength != null)
+                if ($util.Long)
+                    message.fileLength = $util.Long.fromValue(object.fileLength, true);
+                else if (typeof object.fileLength === "string")
+                    message.fileLength = $parseInt(object.fileLength, 10);
+                else if (typeof object.fileLength === "number")
+                    message.fileLength = object.fileLength;
+                else if (typeof object.fileLength === "object")
+                    message.fileLength = new $util.LongBits(object.fileLength.low >>> 0, object.fileLength.high >>> 0).toNumber(true);
+            if (object.seconds != null)
+                message.seconds = object.seconds >>> 0;
+            if (object.mediaKey != null)
+                if (typeof object.mediaKey === "string")
+                    $util.base64.decode(object.mediaKey, message.mediaKey = $util.newBuffer($util.base64.length(object.mediaKey)), 0);
+                else if (object.mediaKey.length >= 0)
+                    message.mediaKey = object.mediaKey;
+            if (object.fileEncSha256 != null)
+                if (typeof object.fileEncSha256 === "string")
+                    $util.base64.decode(object.fileEncSha256, message.fileEncSha256 = $util.newBuffer($util.base64.length(object.fileEncSha256)), 0);
+                else if (object.fileEncSha256.length >= 0)
+                    message.fileEncSha256 = object.fileEncSha256;
+            if (object.directPath != null)
+                message.directPath = $String(object.directPath);
+            if (object.mediaKeyTimestamp != null)
+                if ($util.Long)
+                    message.mediaKeyTimestamp = $util.Long.fromValue(object.mediaKeyTimestamp, false);
+                else if (typeof object.mediaKeyTimestamp === "string")
+                    message.mediaKeyTimestamp = $parseInt(object.mediaKeyTimestamp, 10);
+                else if (typeof object.mediaKeyTimestamp === "number")
+                    message.mediaKeyTimestamp = object.mediaKeyTimestamp;
+                else if (typeof object.mediaKeyTimestamp === "object")
+                    message.mediaKeyTimestamp = new $util.LongBits(object.mediaKeyTimestamp.low >>> 0, object.mediaKeyTimestamp.high >>> 0).toNumber();
+            if (object.waveform != null)
+                if (typeof object.waveform === "string")
+                    $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                else if (object.waveform.length >= 0)
+                    message.waveform = object.waveform;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a StickerAudio message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.StickerAudio} message StickerAudio
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        StickerAudio.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.url != null && $Object.hasOwnProperty.call(message, "url"))
+                object.url = message.url;
+            if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                object.mimetype = message.mimetype;
+            if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                object.fileSha256 = options.bytes === $String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+            if (message.fileLength != null && $Object.hasOwnProperty.call(message, "fileLength"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.fileLength = typeof message.fileLength === "number" ? $BigInt(message.fileLength) : $util.Long.fromBits(message.fileLength.low >>> 0, message.fileLength.high >>> 0, true).toBigInt();
+                else if (typeof message.fileLength === "number")
+                    object.fileLength = options.longs === $String ? $String(message.fileLength) : message.fileLength;
+                else
+                    object.fileLength = options.longs === $String ? $util.Long.prototype.toString.call(message.fileLength) : options.longs === $Number ? new $util.LongBits(message.fileLength.low >>> 0, message.fileLength.high >>> 0).toNumber(true) : message.fileLength;
+            if (message.seconds != null && $Object.hasOwnProperty.call(message, "seconds"))
+                object.seconds = message.seconds;
+            if (message.mediaKey != null && $Object.hasOwnProperty.call(message, "mediaKey"))
+                object.mediaKey = options.bytes === $String ? $util.base64.encode(message.mediaKey, 0, message.mediaKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.mediaKey) : message.mediaKey;
+            if (message.fileEncSha256 != null && $Object.hasOwnProperty.call(message, "fileEncSha256"))
+                object.fileEncSha256 = options.bytes === $String ? $util.base64.encode(message.fileEncSha256, 0, message.fileEncSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileEncSha256) : message.fileEncSha256;
+            if (message.directPath != null && $Object.hasOwnProperty.call(message, "directPath"))
+                object.directPath = message.directPath;
+            if (message.mediaKeyTimestamp != null && $Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.mediaKeyTimestamp = typeof message.mediaKeyTimestamp === "number" ? $BigInt(message.mediaKeyTimestamp) : $util.Long.fromBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0, false).toBigInt();
+                else if (typeof message.mediaKeyTimestamp === "number")
+                    object.mediaKeyTimestamp = options.longs === $String ? $String(message.mediaKeyTimestamp) : message.mediaKeyTimestamp;
+                else
+                    object.mediaKeyTimestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.mediaKeyTimestamp) : options.longs === $Number ? new $util.LongBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0).toNumber() : message.mediaKeyTimestamp;
+            if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                object.waveform = options.bytes === $String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.waveform) : message.waveform;
+            return object;
+        };
+
+        /**
+         * Converts this StickerAudio to JSON.
+         * @function toJSON
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        StickerAudio.prototype.toJSON = function() {
+            return StickerAudio.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for StickerAudio
+         * @function getTypeUrl
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        StickerAudio.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/SyncAction.StickerAudio";
+        };
+
+        return StickerAudio;
     })();
 
     SyncAction.RecentEmojiWeight = (function() {

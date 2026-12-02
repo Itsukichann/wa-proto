@@ -83,6 +83,8 @@ message StatusAttribution {
         optional string templateId = 1;
         optional string templateName = 2;
         optional string thumbnailUrl = 3;
+        optional bool isAiGenerated = 4;
+        optional string categoryId = 5;
     }
     enum Type {
         UNKNOWN = 0;

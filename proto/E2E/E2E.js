@@ -7503,6 +7503,469 @@ $root.E2E = (function() {
         return PaymentBackground;
     })();
 
+    E2E.PaymentGift = (function() {
+
+        /**
+         * Properties of a PaymentGift.
+         * @typedef {Object} E2E.PaymentGift.$Properties
+         * @property {number|null} [version] PaymentGift version
+         * @property {string|null} [look] PaymentGift look
+         * @property {number|null} [design] PaymentGift design
+         * @property {number|Long|null} [seed] PaymentGift seed
+         * @property {E2E.PaymentGift.Occasion|null} [occasion] PaymentGift occasion
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a PaymentGift.
+         * @memberof E2E
+         * @interface IPaymentGift
+         * @augments E2E.PaymentGift.$Properties
+         * @deprecated Use E2E.PaymentGift.$Properties instead.
+         */
+
+        /**
+         * Shape of a PaymentGift.
+         * @typedef {E2E.PaymentGift.$Properties} E2E.PaymentGift.$Shape
+         */
+
+        /**
+         * Constructs a new PaymentGift.
+         * @memberof E2E
+         * @classdesc Represents a PaymentGift.
+         * @constructor
+         * @param {E2E.PaymentGift.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var PaymentGift = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * PaymentGift version.
+         * @member {number|null|undefined} version
+         * @memberof E2E.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.version = null;
+
+        /**
+         * PaymentGift look.
+         * @member {string|null|undefined} look
+         * @memberof E2E.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.look = null;
+
+        /**
+         * PaymentGift design.
+         * @member {number|null|undefined} design
+         * @memberof E2E.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.design = null;
+
+        /**
+         * PaymentGift seed.
+         * @member {number|Long|null|undefined} seed
+         * @memberof E2E.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.seed = null;
+
+        /**
+         * PaymentGift occasion.
+         * @member {E2E.PaymentGift.Occasion|null|undefined} occasion
+         * @memberof E2E.PaymentGift
+         * @instance
+         */
+        PaymentGift.prototype.occasion = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PaymentGift.prototype, "_version", {
+            get: $util.oneOfGetter($oneOfFields = ["version"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PaymentGift.prototype, "_look", {
+            get: $util.oneOfGetter($oneOfFields = ["look"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PaymentGift.prototype, "_design", {
+            get: $util.oneOfGetter($oneOfFields = ["design"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PaymentGift.prototype, "_seed", {
+            get: $util.oneOfGetter($oneOfFields = ["seed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PaymentGift.prototype, "_occasion", {
+            get: $util.oneOfGetter($oneOfFields = ["occasion"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new PaymentGift instance using the specified properties.
+         * @function create
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {E2E.PaymentGift.$Properties=} [properties] Properties to set
+         * @returns {E2E.PaymentGift} PaymentGift instance
+         * @type {{
+         *   (properties: E2E.PaymentGift.$Shape): E2E.PaymentGift & E2E.PaymentGift.$Shape;
+         *   (properties?: E2E.PaymentGift.$Properties): E2E.PaymentGift;
+         * }}
+         */
+        PaymentGift.create = function(properties) {
+            return new PaymentGift(properties);
+        };
+
+        /**
+         * Encodes the specified PaymentGift message. Does not implicitly {@link E2E.PaymentGift.verify|verify} messages.
+         * @function encode
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {E2E.PaymentGift.$Properties} message PaymentGift message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PaymentGift.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+            if (message.look != null && $Object.hasOwnProperty.call(message, "look"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.look);
+            if (message.design != null && $Object.hasOwnProperty.call(message, "design"))
+                writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.design);
+            if (message.seed != null && $Object.hasOwnProperty.call(message, "seed"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.seed);
+            if (message.occasion != null && $Object.hasOwnProperty.call(message, "occasion"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.occasion);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PaymentGift message, length delimited. Does not implicitly {@link E2E.PaymentGift.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {E2E.PaymentGift.$Properties} message PaymentGift message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PaymentGift.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer.
+         * @function decode
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {E2E.PaymentGift & E2E.PaymentGift.$Shape} PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PaymentGift.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.E2E.PaymentGift();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.version = reader.uint32();
+                        message._version = "version";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.look = reader.stringVerify();
+                        message._look = "look";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.design = reader.uint32();
+                        message._design = "design";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.seed = reader.int64();
+                        message._seed = "seed";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.occasion = reader.int32();
+                        message._occasion = "occasion";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {E2E.PaymentGift & E2E.PaymentGift.$Shape} PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PaymentGift.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a PaymentGift message.
+         * @function verify
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PaymentGift.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.version != null && $Object.hasOwnProperty.call(message, "version")) {
+                properties._version = 1;
+                if (!$util.isInteger(message.version))
+                    return "version: integer expected";
+            }
+            if (message.look != null && $Object.hasOwnProperty.call(message, "look")) {
+                properties._look = 1;
+                if (!$util.isString(message.look))
+                    return "look: string expected";
+            }
+            if (message.design != null && $Object.hasOwnProperty.call(message, "design")) {
+                properties._design = 1;
+                if (!$util.isInteger(message.design))
+                    return "design: integer expected";
+            }
+            if (message.seed != null && $Object.hasOwnProperty.call(message, "seed")) {
+                properties._seed = 1;
+                if (!$util.isInteger(message.seed) && !(message.seed && $util.isInteger(message.seed.low) && $util.isInteger(message.seed.high)))
+                    return "seed: integer|Long expected";
+            }
+            if (message.occasion != null && $Object.hasOwnProperty.call(message, "occasion")) {
+                properties._occasion = 1;
+                if (typeof message.occasion !== "number" || (message.occasion | 0) !== message.occasion)
+                    return "occasion: enum value expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PaymentGift message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {E2E.PaymentGift} PaymentGift
+         */
+        PaymentGift.fromObject = function (object, _depth) {
+            if (object instanceof $root.E2E.PaymentGift)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".E2E.PaymentGift: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.E2E.PaymentGift();
+            if (object.version != null)
+                message.version = object.version >>> 0;
+            if (object.look != null)
+                message.look = $String(object.look);
+            if (object.design != null)
+                message.design = object.design >>> 0;
+            if (object.seed != null)
+                if ($util.Long)
+                    message.seed = $util.Long.fromValue(object.seed, false);
+                else if (typeof object.seed === "string")
+                    message.seed = $parseInt(object.seed, 10);
+                else if (typeof object.seed === "number")
+                    message.seed = object.seed;
+                else if (typeof object.seed === "object")
+                    message.seed = new $util.LongBits(object.seed.low >>> 0, object.seed.high >>> 0).toNumber();
+            switch (object.occasion) {
+            case "UNKNOWN":
+            case 0:
+                message.occasion = 0;
+                break;
+            case "BIRTHDAY":
+            case 1:
+                message.occasion = 1;
+                break;
+            case "NEW_YEAR":
+            case 2:
+                message.occasion = 2;
+                break;
+            case "CHRISTMAS":
+            case 3:
+                message.occasion = 3;
+                break;
+            default:
+                if (typeof object.occasion === "number" && (object.occasion | 0) === object.occasion)
+                    message.occasion = object.occasion;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PaymentGift message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {E2E.PaymentGift} message PaymentGift
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PaymentGift.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                object.version = message.version;
+            if (message.look != null && $Object.hasOwnProperty.call(message, "look"))
+                object.look = message.look;
+            if (message.design != null && $Object.hasOwnProperty.call(message, "design"))
+                object.design = message.design;
+            if (message.seed != null && $Object.hasOwnProperty.call(message, "seed"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.seed = typeof message.seed === "number" ? $BigInt(message.seed) : $util.Long.fromBits(message.seed.low >>> 0, message.seed.high >>> 0, false).toBigInt();
+                else if (typeof message.seed === "number")
+                    object.seed = options.longs === $String ? $String(message.seed) : message.seed;
+                else
+                    object.seed = options.longs === $String ? $util.Long.prototype.toString.call(message.seed) : options.longs === $Number ? new $util.LongBits(message.seed.low >>> 0, message.seed.high >>> 0).toNumber() : message.seed;
+            if (message.occasion != null && $Object.hasOwnProperty.call(message, "occasion"))
+                object.occasion = options.enums === $String ? $root.E2E.PaymentGift.Occasion[message.occasion] === $undefined ? message.occasion : $root.E2E.PaymentGift.Occasion[message.occasion] : message.occasion;
+            return object;
+        };
+
+        /**
+         * Converts this PaymentGift to JSON.
+         * @function toJSON
+         * @memberof E2E.PaymentGift
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PaymentGift.prototype.toJSON = function() {
+            return PaymentGift.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for PaymentGift
+         * @function getTypeUrl
+         * @memberof E2E.PaymentGift
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        PaymentGift.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/E2E.PaymentGift";
+        };
+
+        /**
+         * Occasion enum.
+         * @name E2E.PaymentGift.Occasion
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} BIRTHDAY=1 BIRTHDAY value
+         * @property {number} NEW_YEAR=2 NEW_YEAR value
+         * @property {number} CHRISTMAS=3 CHRISTMAS value
+         */
+        PaymentGift.Occasion = (function() {
+            var valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "BIRTHDAY"] = 1;
+            values[valuesById[2] = "NEW_YEAR"] = 2;
+            values[valuesById[3] = "CHRISTMAS"] = 3;
+            return values;
+        })();
+
+        return PaymentGift;
+    })();
+
     E2E.Money = (function() {
 
         /**
@@ -27769,6 +28232,7 @@ $root.E2E = (function() {
          * @property {E2E.Message.VpcRequestMessage.$Properties|null} [vpcRequestMessage] Message vpcRequestMessage
          * @property {E2E.Message.VideoMessage.$Properties|null} [instantVideoMessage] Message instantVideoMessage
          * @property {E2E.Message.PaymentDetailsMessage.$Properties|null} [paymentDetailsMessage] Message paymentDetailsMessage
+         * @property {E2E.Message.FutureProofMessage.$Properties|null} [audioStickerPackMessage] Message audioStickerPackMessage
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -27903,6 +28367,7 @@ $root.E2E = (function() {
          *   vpcRequestMessage?: E2E.Message.VpcRequestMessage.$Shape|null;
          *   instantVideoMessage?: E2E.Message.VideoMessage.$Shape|null;
          *   paymentDetailsMessage?: E2E.Message.PaymentDetailsMessage.$Shape|null;
+         *   audioStickerPackMessage?: E2E.Message.FutureProofMessage.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} E2E.Message.$Shape
          */
@@ -28882,6 +29347,14 @@ $root.E2E = (function() {
          */
         Message.prototype.paymentDetailsMessage = null;
 
+        /**
+         * Message audioStickerPackMessage.
+         * @member {E2E.Message.FutureProofMessage.$Properties|null|undefined} audioStickerPackMessage
+         * @memberof E2E.Message
+         * @instance
+         */
+        Message.prototype.audioStickerPackMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -29605,6 +30078,12 @@ $root.E2E = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Message.prototype, "_audioStickerPackMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["audioStickerPackMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -29877,6 +30356,8 @@ $root.E2E = (function() {
                 $root.E2E.Message.VideoMessage.encode(message.instantVideoMessage, writer.uint32(/* id 140, wireType 2 =*/1122).fork(), _depth + 1).ldelim();
             if (message.paymentDetailsMessage != null && $Object.hasOwnProperty.call(message, "paymentDetailsMessage"))
                 $root.E2E.Message.PaymentDetailsMessage.encode(message.paymentDetailsMessage, writer.uint32(/* id 141, wireType 2 =*/1130).fork(), _depth + 1).ldelim();
+            if (message.audioStickerPackMessage != null && $Object.hasOwnProperty.call(message, "audioStickerPackMessage"))
+                $root.E2E.Message.FutureProofMessage.encode(message.audioStickerPackMessage, writer.uint32(/* id 142, wireType 2 =*/1138).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -30772,6 +31253,13 @@ $root.E2E = (function() {
                             break;
                         message.paymentDetailsMessage = $root.E2E.Message.PaymentDetailsMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.paymentDetailsMessage);
                         message._paymentDetailsMessage = "paymentDetailsMessage";
+                        continue;
+                    }
+                case 142: {
+                        if (wireType !== 2)
+                            break;
+                        message.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.audioStickerPackMessage);
+                        message._audioStickerPackMessage = "audioStickerPackMessage";
                         continue;
                     }
                 }
@@ -31780,6 +32268,14 @@ $root.E2E = (function() {
                         return "paymentDetailsMessage." + error;
                 }
             }
+            if (message.audioStickerPackMessage != null && $Object.hasOwnProperty.call(message, "audioStickerPackMessage")) {
+                properties._audioStickerPackMessage = 1;
+                {
+                    var error = $root.E2E.Message.FutureProofMessage.verify(message.audioStickerPackMessage, _depth + 1);
+                    if (error)
+                        return "audioStickerPackMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -32398,6 +32894,11 @@ $root.E2E = (function() {
                     throw $TypeError(".E2E.Message.paymentDetailsMessage: object expected");
                 message.paymentDetailsMessage = $root.E2E.Message.PaymentDetailsMessage.fromObject(object.paymentDetailsMessage, _depth + 1);
             }
+            if (object.audioStickerPackMessage != null) {
+                if (!$util.isObject(object.audioStickerPackMessage))
+                    throw $TypeError(".E2E.Message.audioStickerPackMessage: object expected");
+                message.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.fromObject(object.audioStickerPackMessage, _depth + 1);
+            }
             return message;
         };
 
@@ -32658,6 +33159,8 @@ $root.E2E = (function() {
                 object.instantVideoMessage = $root.E2E.Message.VideoMessage.toObject(message.instantVideoMessage, options, _depth + 1);
             if (message.paymentDetailsMessage != null && $Object.hasOwnProperty.call(message, "paymentDetailsMessage"))
                 object.paymentDetailsMessage = $root.E2E.Message.PaymentDetailsMessage.toObject(message.paymentDetailsMessage, options, _depth + 1);
+            if (message.audioStickerPackMessage != null && $Object.hasOwnProperty.call(message, "audioStickerPackMessage"))
+                object.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.toObject(message.audioStickerPackMessage, options, _depth + 1);
             return object;
         };
 
@@ -35329,6 +35832,7 @@ $root.E2E = (function() {
              * @property {number|null} [backgroundArgb] AudioMessage backgroundArgb
              * @property {boolean|null} [viewOnce] AudioMessage viewOnce
              * @property {string|null} [accessibilityLabel] AudioMessage accessibilityLabel
+             * @property {string|null} [caption] AudioMessage caption
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -35359,6 +35863,7 @@ $root.E2E = (function() {
              *   backgroundArgb?: number|null;
              *   viewOnce?: boolean|null;
              *   accessibilityLabel?: string|null;
+             *   caption?: string|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} E2E.Message.AudioMessage.$Shape
              */
@@ -35506,6 +36011,14 @@ $root.E2E = (function() {
              */
             AudioMessage.prototype.accessibilityLabel = null;
 
+            /**
+             * AudioMessage caption.
+             * @member {string|null|undefined} caption
+             * @memberof E2E.Message.AudioMessage
+             * @instance
+             */
+            AudioMessage.prototype.caption = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -35605,6 +36118,12 @@ $root.E2E = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(AudioMessage.prototype, "_caption", {
+                get: $util.oneOfGetter($oneOfFields = ["caption"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new AudioMessage instance using the specified properties.
              * @function create
@@ -35669,6 +36188,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 21, wireType 0 =*/168).bool(message.viewOnce);
                 if (message.accessibilityLabel != null && $Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     writer.uint32(/* id 22, wireType 2 =*/178).string(message.accessibilityLabel);
+                if (message.caption != null && $Object.hasOwnProperty.call(message, "caption"))
+                    writer.uint32(/* id 24, wireType 2 =*/194).string(message.caption);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -35838,6 +36359,13 @@ $root.E2E = (function() {
                             message._accessibilityLabel = "accessibilityLabel";
                             continue;
                         }
+                    case 24: {
+                            if (wireType !== 2)
+                                break;
+                            message.caption = reader.stringVerify();
+                            message._caption = "caption";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -35970,6 +36498,11 @@ $root.E2E = (function() {
                     if (!$util.isString(message.accessibilityLabel))
                         return "accessibilityLabel: string expected";
                 }
+                if (message.caption != null && $Object.hasOwnProperty.call(message, "caption")) {
+                    properties._caption = 1;
+                    if (!$util.isString(message.caption))
+                        return "caption: string expected";
+                }
                 return null;
             };
 
@@ -36055,6 +36588,8 @@ $root.E2E = (function() {
                     message.viewOnce = $Boolean(object.viewOnce);
                 if (object.accessibilityLabel != null)
                     message.accessibilityLabel = $String(object.accessibilityLabel);
+                if (object.caption != null)
+                    message.caption = $String(object.caption);
                 return message;
             };
 
@@ -36117,6 +36652,8 @@ $root.E2E = (function() {
                     object.viewOnce = message.viewOnce;
                 if (message.accessibilityLabel != null && $Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     object.accessibilityLabel = message.accessibilityLabel;
+                if (message.caption != null && $Object.hasOwnProperty.call(message, "caption"))
+                    object.caption = message.caption;
                 return object;
             };
 
@@ -93135,6 +93672,7 @@ $root.E2E = (function() {
              * @property {number|Long|null} [endTime] PollCreationMessage endTime
              * @property {boolean|null} [hideParticipantName] PollCreationMessage hideParticipantName
              * @property {boolean|null} [allowAddOption] PollCreationMessage allowAddOption
+             * @property {boolean|null} [shuffleOptions] PollCreationMessage shuffleOptions
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -93160,6 +93698,7 @@ $root.E2E = (function() {
              *   endTime?: number|Long|null;
              *   hideParticipantName?: boolean|null;
              *   allowAddOption?: boolean|null;
+             *   shuffleOptions?: boolean|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} E2E.Message.PollCreationMessage.$Shape
              */
@@ -93268,6 +93807,14 @@ $root.E2E = (function() {
              */
             PollCreationMessage.prototype.allowAddOption = null;
 
+            /**
+             * PollCreationMessage shuffleOptions.
+             * @member {boolean|null|undefined} shuffleOptions
+             * @memberof E2E.Message.PollCreationMessage
+             * @instance
+             */
+            PollCreationMessage.prototype.shuffleOptions = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -93331,6 +93878,12 @@ $root.E2E = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(PollCreationMessage.prototype, "_shuffleOptions", {
+                get: $util.oneOfGetter($oneOfFields = ["shuffleOptions"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new PollCreationMessage instance using the specified properties.
              * @function create
@@ -93386,6 +93939,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 10, wireType 0 =*/80).bool(message.hideParticipantName);
                 if (message.allowAddOption != null && $Object.hasOwnProperty.call(message, "allowAddOption"))
                     writer.uint32(/* id 11, wireType 0 =*/88).bool(message.allowAddOption);
+                if (message.shuffleOptions != null && $Object.hasOwnProperty.call(message, "shuffleOptions"))
+                    writer.uint32(/* id 12, wireType 0 =*/96).bool(message.shuffleOptions);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -93521,6 +94076,13 @@ $root.E2E = (function() {
                             message._allowAddOption = "allowAddOption";
                             continue;
                         }
+                    case 12: {
+                            if (wireType !== 0)
+                                break;
+                            message.shuffleOptions = reader.bool();
+                            message._shuffleOptions = "shuffleOptions";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -93635,6 +94197,11 @@ $root.E2E = (function() {
                     if (typeof message.allowAddOption !== "boolean")
                         return "allowAddOption: boolean expected";
                 }
+                if (message.shuffleOptions != null && $Object.hasOwnProperty.call(message, "shuffleOptions")) {
+                    properties._shuffleOptions = 1;
+                    if (typeof message.shuffleOptions !== "boolean")
+                        return "shuffleOptions: boolean expected";
+                }
                 return null;
             };
 
@@ -93728,6 +94295,8 @@ $root.E2E = (function() {
                     message.hideParticipantName = $Boolean(object.hideParticipantName);
                 if (object.allowAddOption != null)
                     message.allowAddOption = $Boolean(object.allowAddOption);
+                if (object.shuffleOptions != null)
+                    message.shuffleOptions = $Boolean(object.shuffleOptions);
                 return message;
             };
 
@@ -93780,6 +94349,8 @@ $root.E2E = (function() {
                     object.hideParticipantName = message.hideParticipantName;
                 if (message.allowAddOption != null && $Object.hasOwnProperty.call(message, "allowAddOption"))
                     object.allowAddOption = message.allowAddOption;
+                if (message.shuffleOptions != null && $Object.hasOwnProperty.call(message, "shuffleOptions"))
+                    object.shuffleOptions = message.shuffleOptions;
                 return object;
             };
 
@@ -102390,6 +102961,10 @@ $root.E2E = (function() {
                 case 1:
                     message.welcomeTrigger = 1;
                     break;
+                case "NON_META_AI_ACTIVATION":
+                case 2:
+                    message.welcomeTrigger = 2;
+                    break;
                 default:
                     if (typeof object.welcomeTrigger === "number" && (object.welcomeTrigger | 0) === object.welcomeTrigger)
                         message.welcomeTrigger = object.welcomeTrigger;
@@ -102473,11 +103048,13 @@ $root.E2E = (function() {
              * @enum {number}
              * @property {number} CHAT_OPEN=0 CHAT_OPEN value
              * @property {number} COMPANION_PAIRING=1 COMPANION_PAIRING value
+             * @property {number} NON_META_AI_ACTIVATION=2 NON_META_AI_ACTIVATION value
              */
             RequestWelcomeMessageMetadata.WelcomeTrigger = (function() {
                 var valuesById = $Object.create(null), values = $Object.create(valuesById);
                 values[valuesById[0] = "CHAT_OPEN"] = 0;
                 values[valuesById[1] = "COMPANION_PAIRING"] = 1;
+                values[valuesById[2] = "NON_META_AI_ACTIVATION"] = 2;
                 return values;
             })();
 
@@ -103987,6 +104564,7 @@ $root.E2E = (function() {
              * @property {SignalLocalStorageProtocol.SessionStructure.Chain.MessageKey.$Properties|null} [requestMessageKey] SendPaymentMessage requestMessageKey
              * @property {E2E.PaymentBackground.$Properties|null} [background] SendPaymentMessage background
              * @property {string|null} [transactionData] SendPaymentMessage transactionData
+             * @property {E2E.PaymentGift.$Properties|null} [gift] SendPaymentMessage gift
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -104005,6 +104583,7 @@ $root.E2E = (function() {
              *   requestMessageKey?: SignalLocalStorageProtocol.SessionStructure.Chain.MessageKey.$Shape|null;
              *   background?: E2E.PaymentBackground.$Shape|null;
              *   transactionData?: string|null;
+             *   gift?: E2E.PaymentGift.$Shape|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} E2E.Message.SendPaymentMessage.$Shape
              */
@@ -104056,6 +104635,14 @@ $root.E2E = (function() {
              */
             SendPaymentMessage.prototype.transactionData = null;
 
+            /**
+             * SendPaymentMessage gift.
+             * @member {E2E.PaymentGift.$Properties|null|undefined} gift
+             * @memberof E2E.Message.SendPaymentMessage
+             * @instance
+             */
+            SendPaymentMessage.prototype.gift = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -104080,6 +104667,12 @@ $root.E2E = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(SendPaymentMessage.prototype, "_transactionData", {
                 get: $util.oneOfGetter($oneOfFields = ["transactionData"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(SendPaymentMessage.prototype, "_gift", {
+                get: $util.oneOfGetter($oneOfFields = ["gift"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -104123,6 +104716,8 @@ $root.E2E = (function() {
                     $root.E2E.PaymentBackground.encode(message.background, writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
                 if (message.transactionData != null && $Object.hasOwnProperty.call(message, "transactionData"))
                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.transactionData);
+                if (message.gift != null && $Object.hasOwnProperty.call(message, "gift"))
+                    $root.E2E.PaymentGift.encode(message.gift, writer.uint32(/* id 6, wireType 2 =*/50).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -104208,6 +104803,13 @@ $root.E2E = (function() {
                             message._transactionData = "transactionData";
                             continue;
                         }
+                    case 6: {
+                            if (wireType !== 2)
+                                break;
+                            message.gift = $root.E2E.PaymentGift.decode(reader, reader.size(), $undefined, _depth + 1, message.gift);
+                            message._gift = "gift";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -104286,6 +104888,14 @@ $root.E2E = (function() {
                     if (!$util.isString(message.transactionData))
                         return "transactionData: string expected";
                 }
+                if (message.gift != null && $Object.hasOwnProperty.call(message, "gift")) {
+                    properties._gift = 1;
+                    {
+                        var error = $root.E2E.PaymentGift.verify(message.gift, _depth + 1);
+                        if (error)
+                            return "gift." + error;
+                    }
+                }
                 return null;
             };
 
@@ -104324,6 +104934,11 @@ $root.E2E = (function() {
                 }
                 if (object.transactionData != null)
                     message.transactionData = $String(object.transactionData);
+                if (object.gift != null) {
+                    if (!$util.isObject(object.gift))
+                        throw $TypeError(".E2E.Message.SendPaymentMessage.gift: object expected");
+                    message.gift = $root.E2E.PaymentGift.fromObject(object.gift, _depth + 1);
+                }
                 return message;
             };
 
@@ -104352,6 +104967,8 @@ $root.E2E = (function() {
                     object.background = $root.E2E.PaymentBackground.toObject(message.background, options, _depth + 1);
                 if (message.transactionData != null && $Object.hasOwnProperty.call(message, "transactionData"))
                     object.transactionData = message.transactionData;
+                if (message.gift != null && $Object.hasOwnProperty.call(message, "gift"))
+                    object.gift = $root.E2E.PaymentGift.toObject(message.gift, options, _depth + 1);
                 return object;
             };
 
@@ -169643,6 +170260,8 @@ $root.StatusAttributions = (function() {
              * @property {string|null} [templateId] StatusTemplate templateId
              * @property {string|null} [templateName] StatusTemplate templateName
              * @property {string|null} [thumbnailUrl] StatusTemplate thumbnailUrl
+             * @property {boolean|null} [isAiGenerated] StatusTemplate isAiGenerated
+             * @property {string|null} [categoryId] StatusTemplate categoryId
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -169698,6 +170317,22 @@ $root.StatusAttributions = (function() {
              */
             StatusTemplate.prototype.thumbnailUrl = null;
 
+            /**
+             * StatusTemplate isAiGenerated.
+             * @member {boolean|null|undefined} isAiGenerated
+             * @memberof StatusAttributions.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.isAiGenerated = null;
+
+            /**
+             * StatusTemplate categoryId.
+             * @member {string|null|undefined} categoryId
+             * @memberof StatusAttributions.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.categoryId = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -169716,6 +170351,18 @@ $root.StatusAttributions = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(StatusTemplate.prototype, "_thumbnailUrl", {
                 get: $util.oneOfGetter($oneOfFields = ["thumbnailUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(StatusTemplate.prototype, "_isAiGenerated", {
+                get: $util.oneOfGetter($oneOfFields = ["isAiGenerated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(StatusTemplate.prototype, "_categoryId", {
+                get: $util.oneOfGetter($oneOfFields = ["categoryId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -169757,6 +170404,10 @@ $root.StatusAttributions = (function() {
                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.templateName);
                 if (message.thumbnailUrl != null && $Object.hasOwnProperty.call(message, "thumbnailUrl"))
                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.thumbnailUrl);
+                if (message.isAiGenerated != null && $Object.hasOwnProperty.call(message, "isAiGenerated"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.isAiGenerated);
+                if (message.categoryId != null && $Object.hasOwnProperty.call(message, "categoryId"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.categoryId);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -169835,6 +170486,20 @@ $root.StatusAttributions = (function() {
                             message._thumbnailUrl = "thumbnailUrl";
                             continue;
                         }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.isAiGenerated = reader.bool();
+                            message._isAiGenerated = "isAiGenerated";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 2)
+                                break;
+                            message.categoryId = reader.stringVerify();
+                            message._categoryId = "categoryId";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -169899,6 +170564,16 @@ $root.StatusAttributions = (function() {
                     if (!$util.isString(message.thumbnailUrl))
                         return "thumbnailUrl: string expected";
                 }
+                if (message.isAiGenerated != null && $Object.hasOwnProperty.call(message, "isAiGenerated")) {
+                    properties._isAiGenerated = 1;
+                    if (typeof message.isAiGenerated !== "boolean")
+                        return "isAiGenerated: boolean expected";
+                }
+                if (message.categoryId != null && $Object.hasOwnProperty.call(message, "categoryId")) {
+                    properties._categoryId = 1;
+                    if (!$util.isString(message.categoryId))
+                        return "categoryId: string expected";
+                }
                 return null;
             };
 
@@ -169926,6 +170601,10 @@ $root.StatusAttributions = (function() {
                     message.templateName = $String(object.templateName);
                 if (object.thumbnailUrl != null)
                     message.thumbnailUrl = $String(object.thumbnailUrl);
+                if (object.isAiGenerated != null)
+                    message.isAiGenerated = $Boolean(object.isAiGenerated);
+                if (object.categoryId != null)
+                    message.categoryId = $String(object.categoryId);
                 return message;
             };
 
@@ -169952,6 +170631,10 @@ $root.StatusAttributions = (function() {
                     object.templateName = message.templateName;
                 if (message.thumbnailUrl != null && $Object.hasOwnProperty.call(message, "thumbnailUrl"))
                     object.thumbnailUrl = message.thumbnailUrl;
+                if (message.isAiGenerated != null && $Object.hasOwnProperty.call(message, "isAiGenerated"))
+                    object.isAiGenerated = message.isAiGenerated;
+                if (message.categoryId != null && $Object.hasOwnProperty.call(message, "categoryId"))
+                    object.categoryId = message.categoryId;
                 return object;
             };
 

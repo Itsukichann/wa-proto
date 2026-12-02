@@ -3265,6 +3265,8 @@ $root.StatusAttributions = (function() {
              * @property {string|null} [templateId] StatusTemplate templateId
              * @property {string|null} [templateName] StatusTemplate templateName
              * @property {string|null} [thumbnailUrl] StatusTemplate thumbnailUrl
+             * @property {boolean|null} [isAiGenerated] StatusTemplate isAiGenerated
+             * @property {string|null} [categoryId] StatusTemplate categoryId
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -3320,6 +3322,22 @@ $root.StatusAttributions = (function() {
              */
             StatusTemplate.prototype.thumbnailUrl = null;
 
+            /**
+             * StatusTemplate isAiGenerated.
+             * @member {boolean|null|undefined} isAiGenerated
+             * @memberof StatusAttributions.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.isAiGenerated = null;
+
+            /**
+             * StatusTemplate categoryId.
+             * @member {string|null|undefined} categoryId
+             * @memberof StatusAttributions.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.categoryId = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -3338,6 +3356,18 @@ $root.StatusAttributions = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(StatusTemplate.prototype, "_thumbnailUrl", {
                 get: $util.oneOfGetter($oneOfFields = ["thumbnailUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(StatusTemplate.prototype, "_isAiGenerated", {
+                get: $util.oneOfGetter($oneOfFields = ["isAiGenerated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(StatusTemplate.prototype, "_categoryId", {
+                get: $util.oneOfGetter($oneOfFields = ["categoryId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -3379,6 +3409,10 @@ $root.StatusAttributions = (function() {
                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.templateName);
                 if (message.thumbnailUrl != null && $Object.hasOwnProperty.call(message, "thumbnailUrl"))
                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.thumbnailUrl);
+                if (message.isAiGenerated != null && $Object.hasOwnProperty.call(message, "isAiGenerated"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.isAiGenerated);
+                if (message.categoryId != null && $Object.hasOwnProperty.call(message, "categoryId"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.categoryId);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -3457,6 +3491,20 @@ $root.StatusAttributions = (function() {
                             message._thumbnailUrl = "thumbnailUrl";
                             continue;
                         }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.isAiGenerated = reader.bool();
+                            message._isAiGenerated = "isAiGenerated";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 2)
+                                break;
+                            message.categoryId = reader.stringVerify();
+                            message._categoryId = "categoryId";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -3521,6 +3569,16 @@ $root.StatusAttributions = (function() {
                     if (!$util.isString(message.thumbnailUrl))
                         return "thumbnailUrl: string expected";
                 }
+                if (message.isAiGenerated != null && $Object.hasOwnProperty.call(message, "isAiGenerated")) {
+                    properties._isAiGenerated = 1;
+                    if (typeof message.isAiGenerated !== "boolean")
+                        return "isAiGenerated: boolean expected";
+                }
+                if (message.categoryId != null && $Object.hasOwnProperty.call(message, "categoryId")) {
+                    properties._categoryId = 1;
+                    if (!$util.isString(message.categoryId))
+                        return "categoryId: string expected";
+                }
                 return null;
             };
 
@@ -3548,6 +3606,10 @@ $root.StatusAttributions = (function() {
                     message.templateName = $String(object.templateName);
                 if (object.thumbnailUrl != null)
                     message.thumbnailUrl = $String(object.thumbnailUrl);
+                if (object.isAiGenerated != null)
+                    message.isAiGenerated = $Boolean(object.isAiGenerated);
+                if (object.categoryId != null)
+                    message.categoryId = $String(object.categoryId);
                 return message;
             };
 
@@ -3574,6 +3636,10 @@ $root.StatusAttributions = (function() {
                     object.templateName = message.templateName;
                 if (message.thumbnailUrl != null && $Object.hasOwnProperty.call(message, "thumbnailUrl"))
                     object.thumbnailUrl = message.thumbnailUrl;
+                if (message.isAiGenerated != null && $Object.hasOwnProperty.call(message, "isAiGenerated"))
+                    object.isAiGenerated = message.isAiGenerated;
+                if (message.categoryId != null && $Object.hasOwnProperty.call(message, "categoryId"))
+                    object.categoryId = message.categoryId;
                 return object;
             };
 
