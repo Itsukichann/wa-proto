@@ -2437,6 +2437,10 @@ $root.StatusAttributions = (function() {
                 case 3:
                     message.source = 3;
                     break;
+                case "META_GLASSES":
+                case 4:
+                    message.source = 4;
+                    break;
                 default:
                     if (typeof object.source === "number" && (object.source | 0) === object.source)
                         message.source = object.source;
@@ -2499,6 +2503,7 @@ $root.StatusAttributions = (function() {
              * @property {number} RAY_BAN_META_GLASSES=1 RAY_BAN_META_GLASSES value
              * @property {number} OAKLEY_META_GLASSES=2 OAKLEY_META_GLASSES value
              * @property {number} HYPERNOVA_GLASSES=3 HYPERNOVA_GLASSES value
+             * @property {number} META_GLASSES=4 META_GLASSES value
              */
             RLAttribution.Source = (function() {
                 var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -2506,6 +2511,7 @@ $root.StatusAttributions = (function() {
                 values[valuesById[1] = "RAY_BAN_META_GLASSES"] = 1;
                 values[valuesById[2] = "OAKLEY_META_GLASSES"] = 2;
                 values[valuesById[3] = "HYPERNOVA_GLASSES"] = 3;
+                values[valuesById[4] = "META_GLASSES"] = 4;
                 return values;
             })();
 

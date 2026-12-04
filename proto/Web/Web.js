@@ -32866,7 +32866,8 @@ $root.E2E = (function() {
          * @property {boolean|null} [embeddedAction] InteractiveAnnotation embeddedAction
          * @property {E2E.TapLinkAction.$Properties|null} [tapAction] InteractiveAnnotation tapAction
          * @property {E2E.StatusPixKey.$Properties|null} [pixKey] InteractiveAnnotation pixKey
-         * @property {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"} [action] InteractiveAnnotation action
+         * @property {E2E.Message.StickerMessage.$Properties|null} [sticker] InteractiveAnnotation sticker
+         * @property {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker"} [action] InteractiveAnnotation action
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -32890,9 +32891,10 @@ $root.E2E = (function() {
          *   embeddedAction?: boolean|null;
          *   tapAction?: E2E.TapLinkAction.$Shape|null;
          *   pixKey?: E2E.StatusPixKey.$Shape|null;
+         *   sticker?: E2E.Message.StickerMessage.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * } & (
-         *   ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "location"; location: E2E.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "newsletter"; location?: null; newsletter: E2E.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: E2E.TapLinkAction.$Shape; pixKey?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: E2E.StatusPixKey.$Shape })
+         *   ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "location"; location: E2E.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "newsletter"; location?: null; newsletter: E2E.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: E2E.TapLinkAction.$Shape; pixKey?: null; sticker?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: E2E.StatusPixKey.$Shape; sticker?: null }|{ action?: "sticker"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker: E2E.Message.StickerMessage.$Shape })
          * )} E2E.InteractiveAnnotation.$Shape
          */
 
@@ -32984,6 +32986,14 @@ $root.E2E = (function() {
          */
         InteractiveAnnotation.prototype.pixKey = null;
 
+        /**
+         * InteractiveAnnotation sticker.
+         * @member {E2E.Message.StickerMessage.$Properties|null|undefined} sticker
+         * @memberof E2E.InteractiveAnnotation
+         * @instance
+         */
+        InteractiveAnnotation.prototype.sticker = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -33007,12 +33017,12 @@ $root.E2E = (function() {
 
         /**
          * InteractiveAnnotation action.
-         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|undefined} action
+         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker"|undefined} action
          * @memberof E2E.InteractiveAnnotation
          * @instance
          */
         $Object.defineProperty(InteractiveAnnotation.prototype, "action", {
-            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey"]),
+            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey", "sticker"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -33067,6 +33077,8 @@ $root.E2E = (function() {
                 writer.uint32(/* id 8, wireType 0 =*/64).int32(message.statusLinkType);
             if (message.pixKey != null && $Object.hasOwnProperty.call(message, "pixKey"))
                 $root.E2E.StatusPixKey.encode(message.pixKey, writer.uint32(/* id 9, wireType 2 =*/74).fork(), _depth + 1).ldelim();
+            if (message.sticker != null && $Object.hasOwnProperty.call(message, "sticker"))
+                $root.E2E.Message.StickerMessage.encode(message.sticker, writer.uint32(/* id 10, wireType 2 =*/82).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -33186,6 +33198,13 @@ $root.E2E = (function() {
                             break;
                         message.pixKey = $root.E2E.StatusPixKey.decode(reader, reader.size(), $undefined, _depth + 1, message.pixKey);
                         message.action = "pixKey";
+                        continue;
+                    }
+                case 10: {
+                        if (wireType !== 2)
+                            break;
+                        message.sticker = $root.E2E.Message.StickerMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.sticker);
+                        message.action = "sticker";
                         continue;
                     }
                 }
@@ -33309,6 +33328,16 @@ $root.E2E = (function() {
                         return "pixKey." + error;
                 }
             }
+            if (message.sticker != null && $Object.hasOwnProperty.call(message, "sticker")) {
+                if (properties.action === 1)
+                    return "action: multiple values";
+                properties.action = 1;
+                {
+                    var error = $root.E2E.Message.StickerMessage.verify(message.sticker, _depth + 1);
+                    if (error)
+                        return "sticker." + error;
+                }
+            }
             return null;
         };
 
@@ -33386,6 +33415,11 @@ $root.E2E = (function() {
                     throw $TypeError(".E2E.InteractiveAnnotation.pixKey: object expected");
                 message.pixKey = $root.E2E.StatusPixKey.fromObject(object.pixKey, _depth + 1);
             }
+            if (object.sticker != null) {
+                if (!$util.isObject(object.sticker))
+                    throw $TypeError(".E2E.InteractiveAnnotation.sticker: object expected");
+                message.sticker = $root.E2E.Message.StickerMessage.fromObject(object.sticker, _depth + 1);
+            }
             return message;
         };
 
@@ -33443,6 +33477,11 @@ $root.E2E = (function() {
                 object.pixKey = $root.E2E.StatusPixKey.toObject(message.pixKey, options, _depth + 1);
                 if (options.oneofs)
                     object.action = "pixKey";
+            }
+            if (message.sticker != null && $Object.hasOwnProperty.call(message, "sticker")) {
+                object.sticker = $root.E2E.Message.StickerMessage.toObject(message.sticker, options, _depth + 1);
+                if (options.oneofs)
+                    object.action = "sticker";
             }
             return object;
         };
@@ -37622,6 +37661,10 @@ $root.E2E = (function() {
             case 24:
                 message.associationType = 24;
                 break;
+            case "STREAMED_HEVC_VIDEO_DUAL_UPLOAD":
+            case 25:
+                message.associationType = 25;
+                break;
             default:
                 if (typeof object.associationType === "number" && (object.associationType | 0) === object.associationType)
                     message.associationType = object.associationType;
@@ -37716,6 +37759,7 @@ $root.E2E = (function() {
          * @property {number} STREAMED_HD_VIDEO_DUAL_UPLOAD=22 STREAMED_HD_VIDEO_DUAL_UPLOAD value
          * @property {number} ORIGINAL_VIDEO_DUAL_UPLOAD=23 ORIGINAL_VIDEO_DUAL_UPLOAD value
          * @property {number} ORIGINAL_IMAGE_DUAL_UPLOAD=24 ORIGINAL_IMAGE_DUAL_UPLOAD value
+         * @property {number} STREAMED_HEVC_VIDEO_DUAL_UPLOAD=25 STREAMED_HEVC_VIDEO_DUAL_UPLOAD value
          */
         MessageAssociation.AssociationType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -37744,6 +37788,7 @@ $root.E2E = (function() {
             values[valuesById[22] = "STREAMED_HD_VIDEO_DUAL_UPLOAD"] = 22;
             values[valuesById[23] = "ORIGINAL_VIDEO_DUAL_UPLOAD"] = 23;
             values[valuesById[24] = "ORIGINAL_IMAGE_DUAL_UPLOAD"] = 24;
+            values[valuesById[25] = "STREAMED_HEVC_VIDEO_DUAL_UPLOAD"] = 25;
             return values;
         })();
 
@@ -40360,6 +40405,10 @@ $root.E2E = (function() {
             case "ORIGINAL_IMAGE_CHILD":
             case 14:
                 message.pairedMediaType = 14;
+                break;
+            case "STREAMED_HEVC_VIDEO_CHILD":
+            case 15:
+                message.pairedMediaType = 15;
                 break;
             default:
                 if (typeof object.pairedMediaType === "number" && (object.pairedMediaType | 0) === object.pairedMediaType)
@@ -45652,6 +45701,7 @@ $root.E2E = (function() {
              * @property {boolean|null} [canRequestFeedback] FeatureEligibilities canRequestFeedback
              * @property {boolean|null} [canBeReshared] FeatureEligibilities canBeReshared
              * @property {boolean|null} [canReceiveMultiReact] FeatureEligibilities canReceiveMultiReact
+             * @property {boolean|null} [canReceivePersonalizedQuickReplyEmojis] FeatureEligibilities canReceivePersonalizedQuickReplyEmojis
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -45723,6 +45773,14 @@ $root.E2E = (function() {
              */
             FeatureEligibilities.prototype.canReceiveMultiReact = null;
 
+            /**
+             * FeatureEligibilities canReceivePersonalizedQuickReplyEmojis.
+             * @member {boolean|null|undefined} canReceivePersonalizedQuickReplyEmojis
+             * @memberof E2E.ContextInfo.FeatureEligibilities
+             * @instance
+             */
+            FeatureEligibilities.prototype.canReceivePersonalizedQuickReplyEmojis = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -45753,6 +45811,12 @@ $root.E2E = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(FeatureEligibilities.prototype, "_canReceiveMultiReact", {
                 get: $util.oneOfGetter($oneOfFields = ["canReceiveMultiReact"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(FeatureEligibilities.prototype, "_canReceivePersonalizedQuickReplyEmojis", {
+                get: $util.oneOfGetter($oneOfFields = ["canReceivePersonalizedQuickReplyEmojis"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -45798,6 +45862,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 4, wireType 0 =*/32).bool(message.canBeReshared);
                 if (message.canReceiveMultiReact != null && $Object.hasOwnProperty.call(message, "canReceiveMultiReact"))
                     writer.uint32(/* id 5, wireType 0 =*/40).bool(message.canReceiveMultiReact);
+                if (message.canReceivePersonalizedQuickReplyEmojis != null && $Object.hasOwnProperty.call(message, "canReceivePersonalizedQuickReplyEmojis"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).bool(message.canReceivePersonalizedQuickReplyEmojis);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -45890,6 +45956,13 @@ $root.E2E = (function() {
                             message._canReceiveMultiReact = "canReceiveMultiReact";
                             continue;
                         }
+                    case 6: {
+                            if (wireType !== 0)
+                                break;
+                            message.canReceivePersonalizedQuickReplyEmojis = reader.bool();
+                            message._canReceivePersonalizedQuickReplyEmojis = "canReceivePersonalizedQuickReplyEmojis";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -45964,6 +46037,11 @@ $root.E2E = (function() {
                     if (typeof message.canReceiveMultiReact !== "boolean")
                         return "canReceiveMultiReact: boolean expected";
                 }
+                if (message.canReceivePersonalizedQuickReplyEmojis != null && $Object.hasOwnProperty.call(message, "canReceivePersonalizedQuickReplyEmojis")) {
+                    properties._canReceivePersonalizedQuickReplyEmojis = 1;
+                    if (typeof message.canReceivePersonalizedQuickReplyEmojis !== "boolean")
+                        return "canReceivePersonalizedQuickReplyEmojis: boolean expected";
+                }
                 return null;
             };
 
@@ -45995,6 +46073,8 @@ $root.E2E = (function() {
                     message.canBeReshared = $Boolean(object.canBeReshared);
                 if (object.canReceiveMultiReact != null)
                     message.canReceiveMultiReact = $Boolean(object.canReceiveMultiReact);
+                if (object.canReceivePersonalizedQuickReplyEmojis != null)
+                    message.canReceivePersonalizedQuickReplyEmojis = $Boolean(object.canReceivePersonalizedQuickReplyEmojis);
                 return message;
             };
 
@@ -46025,6 +46105,8 @@ $root.E2E = (function() {
                     object.canBeReshared = message.canBeReshared;
                 if (message.canReceiveMultiReact != null && $Object.hasOwnProperty.call(message, "canReceiveMultiReact"))
                     object.canReceiveMultiReact = message.canReceiveMultiReact;
+                if (message.canReceivePersonalizedQuickReplyEmojis != null && $Object.hasOwnProperty.call(message, "canReceivePersonalizedQuickReplyEmojis"))
+                    object.canReceivePersonalizedQuickReplyEmojis = message.canReceivePersonalizedQuickReplyEmojis;
                 return object;
             };
 
@@ -46857,6 +46939,7 @@ $root.E2E = (function() {
          * @property {number} STREAMED_VIDEO_CHILD=12 STREAMED_VIDEO_CHILD value
          * @property {number} ORIGINAL_VIDEO_CHILD=13 ORIGINAL_VIDEO_CHILD value
          * @property {number} ORIGINAL_IMAGE_CHILD=14 ORIGINAL_IMAGE_CHILD value
+         * @property {number} STREAMED_HEVC_VIDEO_CHILD=15 STREAMED_HEVC_VIDEO_CHILD value
          */
         ContextInfo.PairedMediaType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -46875,6 +46958,7 @@ $root.E2E = (function() {
             values[valuesById[12] = "STREAMED_VIDEO_CHILD"] = 12;
             values[valuesById[13] = "ORIGINAL_VIDEO_CHILD"] = 13;
             values[valuesById[14] = "ORIGINAL_IMAGE_CHILD"] = 14;
+            values[valuesById[15] = "STREAMED_HEVC_VIDEO_CHILD"] = 15;
             return values;
         })();
 
@@ -189975,6 +190059,10 @@ $root.StatusAttributions = (function() {
                 case 3:
                     message.source = 3;
                     break;
+                case "META_GLASSES":
+                case 4:
+                    message.source = 4;
+                    break;
                 default:
                     if (typeof object.source === "number" && (object.source | 0) === object.source)
                         message.source = object.source;
@@ -190037,6 +190125,7 @@ $root.StatusAttributions = (function() {
              * @property {number} RAY_BAN_META_GLASSES=1 RAY_BAN_META_GLASSES value
              * @property {number} OAKLEY_META_GLASSES=2 OAKLEY_META_GLASSES value
              * @property {number} HYPERNOVA_GLASSES=3 HYPERNOVA_GLASSES value
+             * @property {number} META_GLASSES=4 META_GLASSES value
              */
             RLAttribution.Source = (function() {
                 var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -190044,6 +190133,7 @@ $root.StatusAttributions = (function() {
                 values[valuesById[1] = "RAY_BAN_META_GLASSES"] = 1;
                 values[valuesById[2] = "OAKLEY_META_GLASSES"] = 2;
                 values[valuesById[3] = "HYPERNOVA_GLASSES"] = 3;
+                values[valuesById[4] = "META_GLASSES"] = 4;
                 return values;
             })();
 

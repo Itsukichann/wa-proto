@@ -60,6 +60,7 @@ message StatusAttribution {
             RAY_BAN_META_GLASSES = 1;
             OAKLEY_META_GLASSES = 2;
             HYPERNOVA_GLASSES = 3;
+            META_GLASSES = 4;
         }
     }
     message StatusReshare {

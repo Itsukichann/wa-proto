@@ -274,6 +274,7 @@ message HistorySync {
     repeated StickerMetadata favoriteStickers = 22;
     optional OmittedConversationMetadata omittedConversationMetadata = 25;
     optional string omittedConversationMetadataSnapshotId = 26;
+    optional bytes spieKey = 27;
     enum BotAIWaitListState {
         IN_WAITLIST = 0;
         AI_AVAILABLE = 1;
