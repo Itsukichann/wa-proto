@@ -23121,6 +23121,10 @@ $root.AICommon = (function() {
                     case 96:
                         message.capabilities[message.capabilities.length] = 96;
                         break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":
+                    case 97:
+                        message.capabilities[message.capabilities.length] = 97;
+                        break;
                     default:
                         if (typeof object.capabilities[i] === "number" && (object.capabilities[i] | 0) === object.capabilities[i])
                             message.capabilities[message.capabilities.length] = object.capabilities[i];
@@ -23282,6 +23286,7 @@ $root.AICommon = (function() {
          * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
+         * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -23382,6 +23387,7 @@ $root.AICommon = (function() {
             values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
+            values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
             return values;
         })();
 

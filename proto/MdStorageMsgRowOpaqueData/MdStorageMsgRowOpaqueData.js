@@ -88,6 +88,7 @@ $root.MdStorageMsgRowOpaqueData = (function() {
          * @property {string|null} [sharableEventInviteCoverImageHandle] MsgOpaqueData sharableEventInviteCoverImageHandle
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
          * @property {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
+         * @property {boolean|null} [pollShuffleOptions] MsgOpaqueData pollShuffleOptions
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -632,6 +633,14 @@ $root.MdStorageMsgRowOpaqueData = (function() {
          */
         MsgOpaqueData.prototype.reportingTokenContentInfo = null;
 
+        /**
+         * MsgOpaqueData pollShuffleOptions.
+         * @member {boolean|null|undefined} pollShuffleOptions
+         * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.pollShuffleOptions = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -1013,6 +1022,12 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MsgOpaqueData.prototype, "_pollShuffleOptions", {
+            get: $util.oneOfGetter($oneOfFields = ["pollShuffleOptions"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -1174,6 +1189,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                 writer.uint32(/* id 68, wireType 0 =*/544).int64(message.sharableEventInviteLastUpdatedTsUsec);
             if (message.reportingTokenContentInfo != null && $Object.hasOwnProperty.call(message, "reportingTokenContentInfo"))
                 $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork(), _depth + 1).ldelim();
+            if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
+                writer.uint32(/* id 70, wireType 0 =*/560).bool(message.pollShuffleOptions);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -1680,6 +1697,13 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                         message._reportingTokenContentInfo = "reportingTokenContentInfo";
                         continue;
                     }
+                case 70: {
+                        if (wireType !== 0)
+                            break;
+                        message.pollShuffleOptions = reader.bool();
+                        message._pollShuffleOptions = "pollShuffleOptions";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -2068,6 +2092,11 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                         return "reportingTokenContentInfo." + error;
                 }
             }
+            if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions")) {
+                properties._pollShuffleOptions = 1;
+                if (typeof message.pollShuffleOptions !== "boolean")
+                    return "pollShuffleOptions: boolean expected";
+            }
             return null;
         };
 
@@ -2342,6 +2371,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     throw $TypeError(".MdStorageMsgRowOpaqueData.MsgOpaqueData.reportingTokenContentInfo: object expected");
                 message.reportingTokenContentInfo = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.fromObject(object.reportingTokenContentInfo, _depth + 1);
             }
+            if (object.pollShuffleOptions != null)
+                message.pollShuffleOptions = $Boolean(object.pollShuffleOptions);
             return message;
         };
 
@@ -2530,6 +2561,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     object.sharableEventInviteLastUpdatedTsUsec = options.longs === $String ? $util.Long.prototype.toString.call(message.sharableEventInviteLastUpdatedTsUsec) : options.longs === $Number ? new $util.LongBits(message.sharableEventInviteLastUpdatedTsUsec.low >>> 0, message.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber() : message.sharableEventInviteLastUpdatedTsUsec;
             if (message.reportingTokenContentInfo != null && $Object.hasOwnProperty.call(message, "reportingTokenContentInfo"))
                 object.reportingTokenContentInfo = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.toObject(message.reportingTokenContentInfo, options, _depth + 1);
+            if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
+                object.pollShuffleOptions = message.pollShuffleOptions;
             return object;
         };
 
@@ -4769,6 +4802,7 @@ $root.MdStorageMsgRowOpaqueData = (function() {
              * @property {string|null} [addOptionMsgKey] PollOption addOptionMsgKey
              * @property {number|null} [localId] PollOption localId
              * @property {number|null} [addOptionMsgT] PollOption addOptionMsgT
+             * @property {number|null} [authoredIndex] PollOption authoredIndex
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -4840,6 +4874,14 @@ $root.MdStorageMsgRowOpaqueData = (function() {
              */
             PollOption.prototype.addOptionMsgT = null;
 
+            /**
+             * PollOption authoredIndex.
+             * @member {number|null|undefined} authoredIndex
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.PollOption
+             * @instance
+             */
+            PollOption.prototype.authoredIndex = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -4870,6 +4912,12 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(PollOption.prototype, "_addOptionMsgT", {
                 get: $util.oneOfGetter($oneOfFields = ["addOptionMsgT"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(PollOption.prototype, "_authoredIndex", {
+                get: $util.oneOfGetter($oneOfFields = ["authoredIndex"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -4915,6 +4963,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.localId);
                 if (message.addOptionMsgT != null && $Object.hasOwnProperty.call(message, "addOptionMsgT"))
                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.addOptionMsgT);
+                if (message.authoredIndex != null && $Object.hasOwnProperty.call(message, "authoredIndex"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.authoredIndex);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -5007,6 +5057,13 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                             message._addOptionMsgT = "addOptionMsgT";
                             continue;
                         }
+                    case 6: {
+                            if (wireType !== 0)
+                                break;
+                            message.authoredIndex = reader.uint32();
+                            message._authoredIndex = "authoredIndex";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -5081,6 +5138,11 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     if (!$util.isInteger(message.addOptionMsgT))
                         return "addOptionMsgT: integer expected";
                 }
+                if (message.authoredIndex != null && $Object.hasOwnProperty.call(message, "authoredIndex")) {
+                    properties._authoredIndex = 1;
+                    if (!$util.isInteger(message.authoredIndex))
+                        return "authoredIndex: integer expected";
+                }
                 return null;
             };
 
@@ -5112,6 +5174,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     message.localId = object.localId >>> 0;
                 if (object.addOptionMsgT != null)
                     message.addOptionMsgT = object.addOptionMsgT >>> 0;
+                if (object.authoredIndex != null)
+                    message.authoredIndex = object.authoredIndex >>> 0;
                 return message;
             };
 
@@ -5142,6 +5206,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     object.localId = message.localId;
                 if (message.addOptionMsgT != null && $Object.hasOwnProperty.call(message, "addOptionMsgT"))
                     object.addOptionMsgT = message.addOptionMsgT;
+                if (message.authoredIndex != null && $Object.hasOwnProperty.call(message, "authoredIndex"))
+                    object.authoredIndex = message.authoredIndex;
                 return object;
             };
 
@@ -22116,6 +22182,7 @@ $root.E2E = (function() {
          * @property {Uint8Array|null} [associatedPrimaryIdentityKey] MessageContextInfo associatedPrimaryIdentityKey
          * @property {string|null} [teeContextAnchorMessageId] MessageContextInfo teeContextAnchorMessageId
          * @property {Protocol.ACP2Setting.$Properties|null} [acp2Setting] MessageContextInfo acp2Setting
+         * @property {E2E.Message.ChatModeFutureProof.$Properties|null} [chatModeFutureProof] MessageContextInfo chatModeFutureProof
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -22316,6 +22383,14 @@ $root.E2E = (function() {
          */
         MessageContextInfo.prototype.acp2Setting = null;
 
+        /**
+         * MessageContextInfo chatModeFutureProof.
+         * @member {E2E.Message.ChatModeFutureProof.$Properties|null|undefined} chatModeFutureProof
+         * @memberof E2E.MessageContextInfo
+         * @instance
+         */
+        MessageContextInfo.prototype.chatModeFutureProof = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -22439,6 +22514,12 @@ $root.E2E = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MessageContextInfo.prototype, "_chatModeFutureProof", {
+            get: $util.oneOfGetter($oneOfFields = ["chatModeFutureProof"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MessageContextInfo instance using the specified properties.
          * @function create
@@ -22514,6 +22595,8 @@ $root.E2E = (function() {
                 writer.uint32(/* id 20, wireType 2 =*/162).string(message.teeContextAnchorMessageId);
             if (message.acp2Setting != null && $Object.hasOwnProperty.call(message, "acp2Setting"))
                 $root.Protocol.ACP2Setting.encode(message.acp2Setting, writer.uint32(/* id 21, wireType 2 =*/170).fork(), _depth + 1).ldelim();
+            if (message.chatModeFutureProof != null && $Object.hasOwnProperty.call(message, "chatModeFutureProof"))
+                $root.E2E.Message.ChatModeFutureProof.encode(message.chatModeFutureProof, writer.uint32(/* id 23, wireType 2 =*/186).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -22719,6 +22802,13 @@ $root.E2E = (function() {
                         message._acp2Setting = "acp2Setting";
                         continue;
                     }
+                case 23: {
+                        if (wireType !== 2)
+                            break;
+                        message.chatModeFutureProof = $root.E2E.Message.ChatModeFutureProof.decode(reader, reader.size(), $undefined, _depth + 1, message.chatModeFutureProof);
+                        message._chatModeFutureProof = "chatModeFutureProof";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -22898,6 +22988,14 @@ $root.E2E = (function() {
                         return "acp2Setting." + error;
                 }
             }
+            if (message.chatModeFutureProof != null && $Object.hasOwnProperty.call(message, "chatModeFutureProof")) {
+                properties._chatModeFutureProof = 1;
+                {
+                    var error = $root.E2E.Message.ChatModeFutureProof.verify(message.chatModeFutureProof, _depth + 1);
+                    if (error)
+                        return "chatModeFutureProof." + error;
+                }
+            }
             return null;
         };
 
@@ -23027,6 +23125,11 @@ $root.E2E = (function() {
                     throw $TypeError(".E2E.MessageContextInfo.acp2Setting: object expected");
                 message.acp2Setting = $root.Protocol.ACP2Setting.fromObject(object.acp2Setting, _depth + 1);
             }
+            if (object.chatModeFutureProof != null) {
+                if (!$util.isObject(object.chatModeFutureProof))
+                    throw $TypeError(".E2E.MessageContextInfo.chatModeFutureProof: object expected");
+                message.chatModeFutureProof = $root.E2E.Message.ChatModeFutureProof.fromObject(object.chatModeFutureProof, _depth + 1);
+            }
             return message;
         };
 
@@ -23094,6 +23197,8 @@ $root.E2E = (function() {
                 object.teeContextAnchorMessageId = message.teeContextAnchorMessageId;
             if (message.acp2Setting != null && $Object.hasOwnProperty.call(message, "acp2Setting"))
                 object.acp2Setting = $root.Protocol.ACP2Setting.toObject(message.acp2Setting, options, _depth + 1);
+            if (message.chatModeFutureProof != null && $Object.hasOwnProperty.call(message, "chatModeFutureProof"))
+                object.chatModeFutureProof = $root.E2E.Message.ChatModeFutureProof.toObject(message.chatModeFutureProof, options, _depth + 1);
             return object;
         };
 
@@ -49652,6 +49757,319 @@ $root.E2E = (function() {
             return ChatDefaultWallpaper;
         })();
 
+        Message.ChatModeFutureProof = (function() {
+
+            /**
+             * Properties of a ChatModeFutureProof.
+             * @typedef {Object} E2E.Message.ChatModeFutureProof.$Properties
+             * @property {E2E.Message.ChatModeFutureProof.ChatMode|null} [chatMode] ChatModeFutureProof chatMode
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a ChatModeFutureProof.
+             * @memberof E2E.Message
+             * @interface IChatModeFutureProof
+             * @augments E2E.Message.ChatModeFutureProof.$Properties
+             * @deprecated Use E2E.Message.ChatModeFutureProof.$Properties instead.
+             */
+
+            /**
+             * Shape of a ChatModeFutureProof.
+             * @typedef {E2E.Message.ChatModeFutureProof.$Properties} E2E.Message.ChatModeFutureProof.$Shape
+             */
+
+            /**
+             * Constructs a new ChatModeFutureProof.
+             * @memberof E2E.Message
+             * @classdesc Represents a ChatModeFutureProof.
+             * @constructor
+             * @param {E2E.Message.ChatModeFutureProof.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var ChatModeFutureProof = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * ChatModeFutureProof chatMode.
+             * @member {E2E.Message.ChatModeFutureProof.ChatMode|null|undefined} chatMode
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @instance
+             */
+            ChatModeFutureProof.prototype.chatMode = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(ChatModeFutureProof.prototype, "_chatMode", {
+                get: $util.oneOfGetter($oneOfFields = ["chatMode"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ChatModeFutureProof instance using the specified properties.
+             * @function create
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {E2E.Message.ChatModeFutureProof.$Properties=} [properties] Properties to set
+             * @returns {E2E.Message.ChatModeFutureProof} ChatModeFutureProof instance
+             * @type {{
+             *   (properties: E2E.Message.ChatModeFutureProof.$Shape): E2E.Message.ChatModeFutureProof & E2E.Message.ChatModeFutureProof.$Shape;
+             *   (properties?: E2E.Message.ChatModeFutureProof.$Properties): E2E.Message.ChatModeFutureProof;
+             * }}
+             */
+            ChatModeFutureProof.create = function(properties) {
+                return new ChatModeFutureProof(properties);
+            };
+
+            /**
+             * Encodes the specified ChatModeFutureProof message. Does not implicitly {@link E2E.Message.ChatModeFutureProof.verify|verify} messages.
+             * @function encode
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {E2E.Message.ChatModeFutureProof.$Properties} message ChatModeFutureProof message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChatModeFutureProof.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.chatMode != null && $Object.hasOwnProperty.call(message, "chatMode"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.chatMode);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ChatModeFutureProof message, length delimited. Does not implicitly {@link E2E.Message.ChatModeFutureProof.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {E2E.Message.ChatModeFutureProof.$Properties} message ChatModeFutureProof message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChatModeFutureProof.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a ChatModeFutureProof message from the specified reader or buffer.
+             * @function decode
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {E2E.Message.ChatModeFutureProof & E2E.Message.ChatModeFutureProof.$Shape} ChatModeFutureProof
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChatModeFutureProof.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.E2E.Message.ChatModeFutureProof();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.chatMode = reader.int32();
+                            message._chatMode = "chatMode";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a ChatModeFutureProof message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {E2E.Message.ChatModeFutureProof & E2E.Message.ChatModeFutureProof.$Shape} ChatModeFutureProof
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChatModeFutureProof.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a ChatModeFutureProof message.
+             * @function verify
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ChatModeFutureProof.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                var properties = {};
+                if (message.chatMode != null && $Object.hasOwnProperty.call(message, "chatMode")) {
+                    properties._chatMode = 1;
+                    if (typeof message.chatMode !== "number" || (message.chatMode | 0) !== message.chatMode)
+                        return "chatMode: enum value expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ChatModeFutureProof message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {E2E.Message.ChatModeFutureProof} ChatModeFutureProof
+             */
+            ChatModeFutureProof.fromObject = function (object, _depth) {
+                if (object instanceof $root.E2E.Message.ChatModeFutureProof)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".E2E.Message.ChatModeFutureProof: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.E2E.Message.ChatModeFutureProof();
+                switch (object.chatMode) {
+                case "NOTIFIED":
+                case 0:
+                    message.chatMode = 0;
+                    break;
+                case "READ_ONLY":
+                case 1:
+                    message.chatMode = 1;
+                    break;
+                case "BLOCKED":
+                case 2:
+                    message.chatMode = 2;
+                    break;
+                default:
+                    if (typeof object.chatMode === "number" && (object.chatMode | 0) === object.chatMode)
+                        message.chatMode = object.chatMode;
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ChatModeFutureProof message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {E2E.Message.ChatModeFutureProof} message ChatModeFutureProof
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ChatModeFutureProof.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (message.chatMode != null && $Object.hasOwnProperty.call(message, "chatMode"))
+                    object.chatMode = options.enums === $String ? $root.E2E.Message.ChatModeFutureProof.ChatMode[message.chatMode] === $undefined ? message.chatMode : $root.E2E.Message.ChatModeFutureProof.ChatMode[message.chatMode] : message.chatMode;
+                return object;
+            };
+
+            /**
+             * Converts this ChatModeFutureProof to JSON.
+             * @function toJSON
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ChatModeFutureProof.prototype.toJSON = function() {
+                return ChatModeFutureProof.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for ChatModeFutureProof
+             * @function getTypeUrl
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            ChatModeFutureProof.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/E2E.Message.ChatModeFutureProof";
+            };
+
+            /**
+             * ChatMode enum.
+             * @name E2E.Message.ChatModeFutureProof.ChatMode
+             * @enum {number}
+             * @property {number} NOTIFIED=0 NOTIFIED value
+             * @property {number} READ_ONLY=1 READ_ONLY value
+             * @property {number} BLOCKED=2 BLOCKED value
+             */
+            ChatModeFutureProof.ChatMode = (function() {
+                var valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "NOTIFIED"] = 0;
+                values[valuesById[1] = "READ_ONLY"] = 1;
+                values[valuesById[2] = "BLOCKED"] = 2;
+                return values;
+            })();
+
+            return ChatModeFutureProof;
+        })();
+
         Message.ChatSolidColorWallpaper = (function() {
 
             /**
@@ -52426,6 +52844,372 @@ $root.E2E = (function() {
             };
 
             return CommentMessage;
+        })();
+
+        Message.CompanionRecoveryKeyDistribution = (function() {
+
+            /**
+             * Properties of a CompanionRecoveryKeyDistribution.
+             * @typedef {Object} E2E.Message.CompanionRecoveryKeyDistribution.$Properties
+             * @property {Uint8Array|null} [primaryRecoveryPubKey] CompanionRecoveryKeyDistribution primaryRecoveryPubKey
+             * @property {number|Long|null} [recoveryKeyDistributionTimestamp] CompanionRecoveryKeyDistribution recoveryKeyDistributionTimestamp
+             * @property {Uint8Array|null} [primaryRecoveryKemPubKey] CompanionRecoveryKeyDistribution primaryRecoveryKemPubKey
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a CompanionRecoveryKeyDistribution.
+             * @memberof E2E.Message
+             * @interface ICompanionRecoveryKeyDistribution
+             * @augments E2E.Message.CompanionRecoveryKeyDistribution.$Properties
+             * @deprecated Use E2E.Message.CompanionRecoveryKeyDistribution.$Properties instead.
+             */
+
+            /**
+             * Shape of a CompanionRecoveryKeyDistribution.
+             * @typedef {E2E.Message.CompanionRecoveryKeyDistribution.$Properties} E2E.Message.CompanionRecoveryKeyDistribution.$Shape
+             */
+
+            /**
+             * Constructs a new CompanionRecoveryKeyDistribution.
+             * @memberof E2E.Message
+             * @classdesc Represents a CompanionRecoveryKeyDistribution.
+             * @constructor
+             * @param {E2E.Message.CompanionRecoveryKeyDistribution.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var CompanionRecoveryKeyDistribution = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * CompanionRecoveryKeyDistribution primaryRecoveryPubKey.
+             * @member {Uint8Array|null|undefined} primaryRecoveryPubKey
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             */
+            CompanionRecoveryKeyDistribution.prototype.primaryRecoveryPubKey = null;
+
+            /**
+             * CompanionRecoveryKeyDistribution recoveryKeyDistributionTimestamp.
+             * @member {number|Long|null|undefined} recoveryKeyDistributionTimestamp
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             */
+            CompanionRecoveryKeyDistribution.prototype.recoveryKeyDistributionTimestamp = null;
+
+            /**
+             * CompanionRecoveryKeyDistribution primaryRecoveryKemPubKey.
+             * @member {Uint8Array|null|undefined} primaryRecoveryKemPubKey
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             */
+            CompanionRecoveryKeyDistribution.prototype.primaryRecoveryKemPubKey = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_primaryRecoveryPubKey", {
+                get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryPubKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_recoveryKeyDistributionTimestamp", {
+                get: $util.oneOfGetter($oneOfFields = ["recoveryKeyDistributionTimestamp"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_primaryRecoveryKemPubKey", {
+                get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryKemPubKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new CompanionRecoveryKeyDistribution instance using the specified properties.
+             * @function create
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {E2E.Message.CompanionRecoveryKeyDistribution.$Properties=} [properties] Properties to set
+             * @returns {E2E.Message.CompanionRecoveryKeyDistribution} CompanionRecoveryKeyDistribution instance
+             * @type {{
+             *   (properties: E2E.Message.CompanionRecoveryKeyDistribution.$Shape): E2E.Message.CompanionRecoveryKeyDistribution & E2E.Message.CompanionRecoveryKeyDistribution.$Shape;
+             *   (properties?: E2E.Message.CompanionRecoveryKeyDistribution.$Properties): E2E.Message.CompanionRecoveryKeyDistribution;
+             * }}
+             */
+            CompanionRecoveryKeyDistribution.create = function(properties) {
+                return new CompanionRecoveryKeyDistribution(properties);
+            };
+
+            /**
+             * Encodes the specified CompanionRecoveryKeyDistribution message. Does not implicitly {@link E2E.Message.CompanionRecoveryKeyDistribution.verify|verify} messages.
+             * @function encode
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {E2E.Message.CompanionRecoveryKeyDistribution.$Properties} message CompanionRecoveryKeyDistribution message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            CompanionRecoveryKeyDistribution.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.primaryRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryPubKey"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.primaryRecoveryPubKey);
+                if (message.recoveryKeyDistributionTimestamp != null && $Object.hasOwnProperty.call(message, "recoveryKeyDistributionTimestamp"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int64(message.recoveryKeyDistributionTimestamp);
+                if (message.primaryRecoveryKemPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryKemPubKey"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.primaryRecoveryKemPubKey);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified CompanionRecoveryKeyDistribution message, length delimited. Does not implicitly {@link E2E.Message.CompanionRecoveryKeyDistribution.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {E2E.Message.CompanionRecoveryKeyDistribution.$Properties} message CompanionRecoveryKeyDistribution message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            CompanionRecoveryKeyDistribution.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a CompanionRecoveryKeyDistribution message from the specified reader or buffer.
+             * @function decode
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {E2E.Message.CompanionRecoveryKeyDistribution & E2E.Message.CompanionRecoveryKeyDistribution.$Shape} CompanionRecoveryKeyDistribution
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            CompanionRecoveryKeyDistribution.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.E2E.Message.CompanionRecoveryKeyDistribution();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            message.primaryRecoveryPubKey = reader.bytes();
+                            message._primaryRecoveryPubKey = "primaryRecoveryPubKey";
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.recoveryKeyDistributionTimestamp = reader.int64();
+                            message._recoveryKeyDistributionTimestamp = "recoveryKeyDistributionTimestamp";
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.primaryRecoveryKemPubKey = reader.bytes();
+                            message._primaryRecoveryKemPubKey = "primaryRecoveryKemPubKey";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a CompanionRecoveryKeyDistribution message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {E2E.Message.CompanionRecoveryKeyDistribution & E2E.Message.CompanionRecoveryKeyDistribution.$Shape} CompanionRecoveryKeyDistribution
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            CompanionRecoveryKeyDistribution.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a CompanionRecoveryKeyDistribution message.
+             * @function verify
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            CompanionRecoveryKeyDistribution.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                var properties = {};
+                if (message.primaryRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryPubKey")) {
+                    properties._primaryRecoveryPubKey = 1;
+                    if (!(message.primaryRecoveryPubKey && typeof message.primaryRecoveryPubKey.length === "number" || $util.isString(message.primaryRecoveryPubKey)))
+                        return "primaryRecoveryPubKey: buffer expected";
+                }
+                if (message.recoveryKeyDistributionTimestamp != null && $Object.hasOwnProperty.call(message, "recoveryKeyDistributionTimestamp")) {
+                    properties._recoveryKeyDistributionTimestamp = 1;
+                    if (!$util.isInteger(message.recoveryKeyDistributionTimestamp) && !(message.recoveryKeyDistributionTimestamp && $util.isInteger(message.recoveryKeyDistributionTimestamp.low) && $util.isInteger(message.recoveryKeyDistributionTimestamp.high)))
+                        return "recoveryKeyDistributionTimestamp: integer|Long expected";
+                }
+                if (message.primaryRecoveryKemPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryKemPubKey")) {
+                    properties._primaryRecoveryKemPubKey = 1;
+                    if (!(message.primaryRecoveryKemPubKey && typeof message.primaryRecoveryKemPubKey.length === "number" || $util.isString(message.primaryRecoveryKemPubKey)))
+                        return "primaryRecoveryKemPubKey: buffer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a CompanionRecoveryKeyDistribution message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {E2E.Message.CompanionRecoveryKeyDistribution} CompanionRecoveryKeyDistribution
+             */
+            CompanionRecoveryKeyDistribution.fromObject = function (object, _depth) {
+                if (object instanceof $root.E2E.Message.CompanionRecoveryKeyDistribution)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".E2E.Message.CompanionRecoveryKeyDistribution: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.E2E.Message.CompanionRecoveryKeyDistribution();
+                if (object.primaryRecoveryPubKey != null)
+                    if (typeof object.primaryRecoveryPubKey === "string")
+                        $util.base64.decode(object.primaryRecoveryPubKey, message.primaryRecoveryPubKey = $util.newBuffer($util.base64.length(object.primaryRecoveryPubKey)), 0);
+                    else if (object.primaryRecoveryPubKey.length >= 0)
+                        message.primaryRecoveryPubKey = object.primaryRecoveryPubKey;
+                if (object.recoveryKeyDistributionTimestamp != null)
+                    if ($util.Long)
+                        message.recoveryKeyDistributionTimestamp = $util.Long.fromValue(object.recoveryKeyDistributionTimestamp, false);
+                    else if (typeof object.recoveryKeyDistributionTimestamp === "string")
+                        message.recoveryKeyDistributionTimestamp = $parseInt(object.recoveryKeyDistributionTimestamp, 10);
+                    else if (typeof object.recoveryKeyDistributionTimestamp === "number")
+                        message.recoveryKeyDistributionTimestamp = object.recoveryKeyDistributionTimestamp;
+                    else if (typeof object.recoveryKeyDistributionTimestamp === "object")
+                        message.recoveryKeyDistributionTimestamp = new $util.LongBits(object.recoveryKeyDistributionTimestamp.low >>> 0, object.recoveryKeyDistributionTimestamp.high >>> 0).toNumber();
+                if (object.primaryRecoveryKemPubKey != null)
+                    if (typeof object.primaryRecoveryKemPubKey === "string")
+                        $util.base64.decode(object.primaryRecoveryKemPubKey, message.primaryRecoveryKemPubKey = $util.newBuffer($util.base64.length(object.primaryRecoveryKemPubKey)), 0);
+                    else if (object.primaryRecoveryKemPubKey.length >= 0)
+                        message.primaryRecoveryKemPubKey = object.primaryRecoveryKemPubKey;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a CompanionRecoveryKeyDistribution message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {E2E.Message.CompanionRecoveryKeyDistribution} message CompanionRecoveryKeyDistribution
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            CompanionRecoveryKeyDistribution.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (message.primaryRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryPubKey"))
+                    object.primaryRecoveryPubKey = options.bytes === $String ? $util.base64.encode(message.primaryRecoveryPubKey, 0, message.primaryRecoveryPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.primaryRecoveryPubKey) : message.primaryRecoveryPubKey;
+                if (message.recoveryKeyDistributionTimestamp != null && $Object.hasOwnProperty.call(message, "recoveryKeyDistributionTimestamp"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.recoveryKeyDistributionTimestamp = typeof message.recoveryKeyDistributionTimestamp === "number" ? $BigInt(message.recoveryKeyDistributionTimestamp) : $util.Long.fromBits(message.recoveryKeyDistributionTimestamp.low >>> 0, message.recoveryKeyDistributionTimestamp.high >>> 0, false).toBigInt();
+                    else if (typeof message.recoveryKeyDistributionTimestamp === "number")
+                        object.recoveryKeyDistributionTimestamp = options.longs === $String ? $String(message.recoveryKeyDistributionTimestamp) : message.recoveryKeyDistributionTimestamp;
+                    else
+                        object.recoveryKeyDistributionTimestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.recoveryKeyDistributionTimestamp) : options.longs === $Number ? new $util.LongBits(message.recoveryKeyDistributionTimestamp.low >>> 0, message.recoveryKeyDistributionTimestamp.high >>> 0).toNumber() : message.recoveryKeyDistributionTimestamp;
+                if (message.primaryRecoveryKemPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryKemPubKey"))
+                    object.primaryRecoveryKemPubKey = options.bytes === $String ? $util.base64.encode(message.primaryRecoveryKemPubKey, 0, message.primaryRecoveryKemPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.primaryRecoveryKemPubKey) : message.primaryRecoveryKemPubKey;
+                return object;
+            };
+
+            /**
+             * Converts this CompanionRecoveryKeyDistribution to JSON.
+             * @function toJSON
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            CompanionRecoveryKeyDistribution.prototype.toJSON = function() {
+                return CompanionRecoveryKeyDistribution.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for CompanionRecoveryKeyDistribution
+             * @function getTypeUrl
+             * @memberof E2E.Message.CompanionRecoveryKeyDistribution
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            CompanionRecoveryKeyDistribution.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/E2E.Message.CompanionRecoveryKeyDistribution";
+            };
+
+            return CompanionRecoveryKeyDistribution;
         })();
 
         Message.ConditionalRevealMessage = (function() {
@@ -105252,6 +106036,7 @@ $root.E2E = (function() {
              * @property {E2E.GroupRootKeyShare.$Properties|null} [groupRootKeyShare] ProtocolMessage groupRootKeyShare
              * @property {E2E.Message.ProtocolMessage.MessageEditDisplayType|null} [messageEditDisplayType] ProtocolMessage messageEditDisplayType
              * @property {E2E.DraftMessageSync.$Properties|null} [draftMessageSync] ProtocolMessage draftMessageSync
+             * @property {E2E.Message.CompanionRecoveryKeyDistribution.$Properties|null} [companionRecoveryKeyDistribution] ProtocolMessage companionRecoveryKeyDistribution
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -105305,6 +106090,7 @@ $root.E2E = (function() {
              *   groupRootKeyShare?: E2E.GroupRootKeyShare.$Shape|null;
              *   messageEditDisplayType?: E2E.Message.ProtocolMessage.MessageEditDisplayType|null;
              *   draftMessageSync?: E2E.DraftMessageSync.$Shape|null;
+             *   companionRecoveryKeyDistribution?: E2E.Message.CompanionRecoveryKeyDistribution.$Shape|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} E2E.Message.ProtocolMessage.$Shape
              */
@@ -105637,6 +106423,14 @@ $root.E2E = (function() {
              */
             ProtocolMessage.prototype.draftMessageSync = null;
 
+            /**
+             * ProtocolMessage companionRecoveryKeyDistribution.
+             * @member {E2E.Message.CompanionRecoveryKeyDistribution.$Properties|null|undefined} companionRecoveryKeyDistribution
+             * @memberof E2E.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.companionRecoveryKeyDistribution = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -105868,6 +106662,12 @@ $root.E2E = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(ProtocolMessage.prototype, "_companionRecoveryKeyDistribution", {
+                get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyDistribution"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @function create
@@ -105979,6 +106779,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 42, wireType 0 =*/336).int32(message.messageEditDisplayType);
                 if (message.draftMessageSync != null && $Object.hasOwnProperty.call(message, "draftMessageSync"))
                     $root.E2E.DraftMessageSync.encode(message.draftMessageSync, writer.uint32(/* id 43, wireType 2 =*/346).fork(), _depth + 1).ldelim();
+                if (message.companionRecoveryKeyDistribution != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyDistribution"))
+                    $root.E2E.Message.CompanionRecoveryKeyDistribution.encode(message.companionRecoveryKeyDistribution, writer.uint32(/* id 44, wireType 2 =*/354).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -106308,6 +107110,13 @@ $root.E2E = (function() {
                                 break;
                             message.draftMessageSync = $root.E2E.DraftMessageSync.decode(reader, reader.size(), $undefined, _depth + 1, message.draftMessageSync);
                             message._draftMessageSync = "draftMessageSync";
+                            continue;
+                        }
+                    case 44: {
+                            if (wireType !== 2)
+                                break;
+                            message.companionRecoveryKeyDistribution = $root.E2E.Message.CompanionRecoveryKeyDistribution.decode(reader, reader.size(), $undefined, _depth + 1, message.companionRecoveryKeyDistribution);
+                            message._companionRecoveryKeyDistribution = "companionRecoveryKeyDistribution";
                             continue;
                         }
                     }
@@ -106646,6 +107455,14 @@ $root.E2E = (function() {
                             return "draftMessageSync." + error;
                     }
                 }
+                if (message.companionRecoveryKeyDistribution != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyDistribution")) {
+                    properties._companionRecoveryKeyDistribution = 1;
+                    {
+                        var error = $root.E2E.Message.CompanionRecoveryKeyDistribution.verify(message.companionRecoveryKeyDistribution, _depth + 1);
+                        if (error)
+                            return "companionRecoveryKeyDistribution." + error;
+                    }
+                }
                 return null;
             };
 
@@ -106828,6 +107645,10 @@ $root.E2E = (function() {
                 case "DRAFT_MESSAGE_SYNC":
                 case 45:
                     message.type = 45;
+                    break;
+                case "COMPANION_RECOVERY_KEY_DISTRIBUTION":
+                case 46:
+                    message.type = 46;
                     break;
                 default:
                     if (typeof object.type === "number" && (object.type | 0) === object.type)
@@ -107027,6 +107848,11 @@ $root.E2E = (function() {
                         throw $TypeError(".E2E.Message.ProtocolMessage.draftMessageSync: object expected");
                     message.draftMessageSync = $root.E2E.DraftMessageSync.fromObject(object.draftMessageSync, _depth + 1);
                 }
+                if (object.companionRecoveryKeyDistribution != null) {
+                    if (!$util.isObject(object.companionRecoveryKeyDistribution))
+                        throw $TypeError(".E2E.Message.ProtocolMessage.companionRecoveryKeyDistribution: object expected");
+                    message.companionRecoveryKeyDistribution = $root.E2E.Message.CompanionRecoveryKeyDistribution.fromObject(object.companionRecoveryKeyDistribution, _depth + 1);
+                }
                 return message;
             };
 
@@ -107140,6 +107966,8 @@ $root.E2E = (function() {
                     object.messageEditDisplayType = options.enums === $String ? $root.E2E.Message.ProtocolMessage.MessageEditDisplayType[message.messageEditDisplayType] === $undefined ? message.messageEditDisplayType : $root.E2E.Message.ProtocolMessage.MessageEditDisplayType[message.messageEditDisplayType] : message.messageEditDisplayType;
                 if (message.draftMessageSync != null && $Object.hasOwnProperty.call(message, "draftMessageSync"))
                     object.draftMessageSync = $root.E2E.DraftMessageSync.toObject(message.draftMessageSync, options, _depth + 1);
+                if (message.companionRecoveryKeyDistribution != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyDistribution"))
+                    object.companionRecoveryKeyDistribution = $root.E2E.Message.CompanionRecoveryKeyDistribution.toObject(message.companionRecoveryKeyDistribution, options, _depth + 1);
                 return object;
             };
 
@@ -107225,6 +108053,7 @@ $root.E2E = (function() {
              * @property {number} MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION=43 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION value
              * @property {number} GROUP_ROOT_KEY_SHARE=44 GROUP_ROOT_KEY_SHARE value
              * @property {number} DRAFT_MESSAGE_SYNC=45 DRAFT_MESSAGE_SYNC value
+             * @property {number} COMPANION_RECOVERY_KEY_DISTRIBUTION=46 COMPANION_RECOVERY_KEY_DISTRIBUTION value
              */
             ProtocolMessage.Type = (function() {
                 var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -107267,6 +108096,7 @@ $root.E2E = (function() {
                 values[valuesById[43] = "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION"] = 43;
                 values[valuesById[44] = "GROUP_ROOT_KEY_SHARE"] = 44;
                 values[valuesById[45] = "DRAFT_MESSAGE_SYNC"] = 45;
+                values[valuesById[46] = "COMPANION_RECOVERY_KEY_DISTRIBUTION"] = 46;
                 return values;
             })();
 
@@ -159818,6 +160648,10 @@ $root.AICommon = (function() {
                     case 96:
                         message.capabilities[message.capabilities.length] = 96;
                         break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":
+                    case 97:
+                        message.capabilities[message.capabilities.length] = 97;
+                        break;
                     default:
                         if (typeof object.capabilities[i] === "number" && (object.capabilities[i] | 0) === object.capabilities[i])
                             message.capabilities[message.capabilities.length] = object.capabilities[i];
@@ -159979,6 +160813,7 @@ $root.AICommon = (function() {
          * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
+         * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -160079,6 +160914,7 @@ $root.AICommon = (function() {
             values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
+            values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
             return values;
         })();
 
@@ -178121,6 +178957,1026 @@ $root.CompanionReg = (function() {
         };
 
         return ClientPairingProps;
+    })();
+
+    CompanionReg.CompanionRecoverySessionSigned = (function() {
+
+        /**
+         * Properties of a CompanionRecoverySessionSigned.
+         * @typedef {Object} CompanionReg.CompanionRecoverySessionSigned.$Properties
+         * @property {Uint8Array|null} [companionRecoverySession] CompanionRecoverySessionSigned companionRecoverySession
+         * @property {Uint8Array|null} [sessionSignature] CompanionRecoverySessionSigned sessionSignature
+         * @property {Uint8Array|null} [delegationSignature] CompanionRecoverySessionSigned delegationSignature
+         * @property {Uint8Array|null} [companionRecoveryPubKey] CompanionRecoverySessionSigned companionRecoveryPubKey
+         * @property {number|Long|null} [companionRecoveryTimestamp] CompanionRecoverySessionSigned companionRecoveryTimestamp
+         * @property {Uint8Array|null} [companionRecoveryKeyOriginalSig] CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig
+         * @property {Uint8Array|null} [companionRecoveryKeyNewSig] CompanionRecoverySessionSigned companionRecoveryKeyNewSig
+         * @property {Uint8Array|null} [companionIdentityPubKey] CompanionRecoverySessionSigned companionIdentityPubKey
+         * @property {Uint8Array|null} [companionKemCiphertext] CompanionRecoverySessionSigned companionKemCiphertext
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a CompanionRecoverySessionSigned.
+         * @memberof CompanionReg
+         * @interface ICompanionRecoverySessionSigned
+         * @augments CompanionReg.CompanionRecoverySessionSigned.$Properties
+         * @deprecated Use CompanionReg.CompanionRecoverySessionSigned.$Properties instead.
+         */
+
+        /**
+         * Shape of a CompanionRecoverySessionSigned.
+         * @typedef {CompanionReg.CompanionRecoverySessionSigned.$Properties} CompanionReg.CompanionRecoverySessionSigned.$Shape
+         */
+
+        /**
+         * Constructs a new CompanionRecoverySessionSigned.
+         * @memberof CompanionReg
+         * @classdesc Represents a CompanionRecoverySessionSigned.
+         * @constructor
+         * @param {CompanionReg.CompanionRecoverySessionSigned.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var CompanionRecoverySessionSigned = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoverySession.
+         * @member {Uint8Array|null|undefined} companionRecoverySession
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoverySession = null;
+
+        /**
+         * CompanionRecoverySessionSigned sessionSignature.
+         * @member {Uint8Array|null|undefined} sessionSignature
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.sessionSignature = null;
+
+        /**
+         * CompanionRecoverySessionSigned delegationSignature.
+         * @member {Uint8Array|null|undefined} delegationSignature
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.delegationSignature = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryPubKey.
+         * @member {Uint8Array|null|undefined} companionRecoveryPubKey
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryPubKey = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryTimestamp.
+         * @member {number|Long|null|undefined} companionRecoveryTimestamp
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryTimestamp = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig.
+         * @member {Uint8Array|null|undefined} companionRecoveryKeyOriginalSig
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryKeyOriginalSig = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionRecoveryKeyNewSig.
+         * @member {Uint8Array|null|undefined} companionRecoveryKeyNewSig
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionRecoveryKeyNewSig = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionIdentityPubKey.
+         * @member {Uint8Array|null|undefined} companionIdentityPubKey
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionIdentityPubKey = null;
+
+        /**
+         * CompanionRecoverySessionSigned companionKemCiphertext.
+         * @member {Uint8Array|null|undefined} companionKemCiphertext
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         */
+        CompanionRecoverySessionSigned.prototype.companionKemCiphertext = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoverySession", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoverySession"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_sessionSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["sessionSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_delegationSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["delegationSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryKeyOriginalSig", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyOriginalSig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryKeyNewSig", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyNewSig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["companionIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionKemCiphertext", {
+            get: $util.oneOfGetter($oneOfFields = ["companionKemCiphertext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new CompanionRecoverySessionSigned instance using the specified properties.
+         * @function create
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {CompanionReg.CompanionRecoverySessionSigned.$Properties=} [properties] Properties to set
+         * @returns {CompanionReg.CompanionRecoverySessionSigned} CompanionRecoverySessionSigned instance
+         * @type {{
+         *   (properties: CompanionReg.CompanionRecoverySessionSigned.$Shape): CompanionReg.CompanionRecoverySessionSigned & CompanionReg.CompanionRecoverySessionSigned.$Shape;
+         *   (properties?: CompanionReg.CompanionRecoverySessionSigned.$Properties): CompanionReg.CompanionRecoverySessionSigned;
+         * }}
+         */
+        CompanionRecoverySessionSigned.create = function(properties) {
+            return new CompanionRecoverySessionSigned(properties);
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message. Does not implicitly {@link CompanionReg.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @function encode
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {CompanionReg.CompanionRecoverySessionSigned.$Properties} message CompanionRecoverySessionSigned message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySessionSigned.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.companionRecoverySession != null && $Object.hasOwnProperty.call(message, "companionRecoverySession"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.companionRecoverySession);
+            if (message.sessionSignature != null && $Object.hasOwnProperty.call(message, "sessionSignature"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.sessionSignature);
+            if (message.delegationSignature != null && $Object.hasOwnProperty.call(message, "delegationSignature"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.delegationSignature);
+            if (message.companionRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "companionRecoveryPubKey"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.companionRecoveryPubKey);
+            if (message.companionRecoveryTimestamp != null && $Object.hasOwnProperty.call(message, "companionRecoveryTimestamp"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.companionRecoveryTimestamp);
+            if (message.companionRecoveryKeyOriginalSig != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyOriginalSig"))
+                writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.companionRecoveryKeyOriginalSig);
+            if (message.companionRecoveryKeyNewSig != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyNewSig"))
+                writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.companionRecoveryKeyNewSig);
+            if (message.companionIdentityPubKey != null && $Object.hasOwnProperty.call(message, "companionIdentityPubKey"))
+                writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.companionIdentityPubKey);
+            if (message.companionKemCiphertext != null && $Object.hasOwnProperty.call(message, "companionKemCiphertext"))
+                writer.uint32(/* id 9, wireType 2 =*/74).bytes(message.companionKemCiphertext);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message, length delimited. Does not implicitly {@link CompanionReg.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {CompanionReg.CompanionRecoverySessionSigned.$Properties} message CompanionRecoverySessionSigned message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySessionSigned.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer.
+         * @function decode
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {CompanionReg.CompanionRecoverySessionSigned & CompanionReg.CompanionRecoverySessionSigned.$Shape} CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySessionSigned.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.CompanionReg.CompanionRecoverySessionSigned();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.companionRecoverySession = reader.bytes();
+                        message._companionRecoverySession = "companionRecoverySession";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.sessionSignature = reader.bytes();
+                        message._sessionSignature = "sessionSignature";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.delegationSignature = reader.bytes();
+                        message._delegationSignature = "delegationSignature";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.companionRecoveryPubKey = reader.bytes();
+                        message._companionRecoveryPubKey = "companionRecoveryPubKey";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.companionRecoveryTimestamp = reader.int64();
+                        message._companionRecoveryTimestamp = "companionRecoveryTimestamp";
+                        continue;
+                    }
+                case 6: {
+                        if (wireType !== 2)
+                            break;
+                        message.companionRecoveryKeyOriginalSig = reader.bytes();
+                        message._companionRecoveryKeyOriginalSig = "companionRecoveryKeyOriginalSig";
+                        continue;
+                    }
+                case 7: {
+                        if (wireType !== 2)
+                            break;
+                        message.companionRecoveryKeyNewSig = reader.bytes();
+                        message._companionRecoveryKeyNewSig = "companionRecoveryKeyNewSig";
+                        continue;
+                    }
+                case 8: {
+                        if (wireType !== 2)
+                            break;
+                        message.companionIdentityPubKey = reader.bytes();
+                        message._companionIdentityPubKey = "companionIdentityPubKey";
+                        continue;
+                    }
+                case 9: {
+                        if (wireType !== 2)
+                            break;
+                        message.companionKemCiphertext = reader.bytes();
+                        message._companionKemCiphertext = "companionKemCiphertext";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {CompanionReg.CompanionRecoverySessionSigned & CompanionReg.CompanionRecoverySessionSigned.$Shape} CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySessionSigned.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a CompanionRecoverySessionSigned message.
+         * @function verify
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CompanionRecoverySessionSigned.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.companionRecoverySession != null && $Object.hasOwnProperty.call(message, "companionRecoverySession")) {
+                properties._companionRecoverySession = 1;
+                if (!(message.companionRecoverySession && typeof message.companionRecoverySession.length === "number" || $util.isString(message.companionRecoverySession)))
+                    return "companionRecoverySession: buffer expected";
+            }
+            if (message.sessionSignature != null && $Object.hasOwnProperty.call(message, "sessionSignature")) {
+                properties._sessionSignature = 1;
+                if (!(message.sessionSignature && typeof message.sessionSignature.length === "number" || $util.isString(message.sessionSignature)))
+                    return "sessionSignature: buffer expected";
+            }
+            if (message.delegationSignature != null && $Object.hasOwnProperty.call(message, "delegationSignature")) {
+                properties._delegationSignature = 1;
+                if (!(message.delegationSignature && typeof message.delegationSignature.length === "number" || $util.isString(message.delegationSignature)))
+                    return "delegationSignature: buffer expected";
+            }
+            if (message.companionRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "companionRecoveryPubKey")) {
+                properties._companionRecoveryPubKey = 1;
+                if (!(message.companionRecoveryPubKey && typeof message.companionRecoveryPubKey.length === "number" || $util.isString(message.companionRecoveryPubKey)))
+                    return "companionRecoveryPubKey: buffer expected";
+            }
+            if (message.companionRecoveryTimestamp != null && $Object.hasOwnProperty.call(message, "companionRecoveryTimestamp")) {
+                properties._companionRecoveryTimestamp = 1;
+                if (!$util.isInteger(message.companionRecoveryTimestamp) && !(message.companionRecoveryTimestamp && $util.isInteger(message.companionRecoveryTimestamp.low) && $util.isInteger(message.companionRecoveryTimestamp.high)))
+                    return "companionRecoveryTimestamp: integer|Long expected";
+            }
+            if (message.companionRecoveryKeyOriginalSig != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyOriginalSig")) {
+                properties._companionRecoveryKeyOriginalSig = 1;
+                if (!(message.companionRecoveryKeyOriginalSig && typeof message.companionRecoveryKeyOriginalSig.length === "number" || $util.isString(message.companionRecoveryKeyOriginalSig)))
+                    return "companionRecoveryKeyOriginalSig: buffer expected";
+            }
+            if (message.companionRecoveryKeyNewSig != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyNewSig")) {
+                properties._companionRecoveryKeyNewSig = 1;
+                if (!(message.companionRecoveryKeyNewSig && typeof message.companionRecoveryKeyNewSig.length === "number" || $util.isString(message.companionRecoveryKeyNewSig)))
+                    return "companionRecoveryKeyNewSig: buffer expected";
+            }
+            if (message.companionIdentityPubKey != null && $Object.hasOwnProperty.call(message, "companionIdentityPubKey")) {
+                properties._companionIdentityPubKey = 1;
+                if (!(message.companionIdentityPubKey && typeof message.companionIdentityPubKey.length === "number" || $util.isString(message.companionIdentityPubKey)))
+                    return "companionIdentityPubKey: buffer expected";
+            }
+            if (message.companionKemCiphertext != null && $Object.hasOwnProperty.call(message, "companionKemCiphertext")) {
+                properties._companionKemCiphertext = 1;
+                if (!(message.companionKemCiphertext && typeof message.companionKemCiphertext.length === "number" || $util.isString(message.companionKemCiphertext)))
+                    return "companionKemCiphertext: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CompanionRecoverySessionSigned message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {CompanionReg.CompanionRecoverySessionSigned} CompanionRecoverySessionSigned
+         */
+        CompanionRecoverySessionSigned.fromObject = function (object, _depth) {
+            if (object instanceof $root.CompanionReg.CompanionRecoverySessionSigned)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".CompanionReg.CompanionRecoverySessionSigned: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.CompanionReg.CompanionRecoverySessionSigned();
+            if (object.companionRecoverySession != null)
+                if (typeof object.companionRecoverySession === "string")
+                    $util.base64.decode(object.companionRecoverySession, message.companionRecoverySession = $util.newBuffer($util.base64.length(object.companionRecoverySession)), 0);
+                else if (object.companionRecoverySession.length >= 0)
+                    message.companionRecoverySession = object.companionRecoverySession;
+            if (object.sessionSignature != null)
+                if (typeof object.sessionSignature === "string")
+                    $util.base64.decode(object.sessionSignature, message.sessionSignature = $util.newBuffer($util.base64.length(object.sessionSignature)), 0);
+                else if (object.sessionSignature.length >= 0)
+                    message.sessionSignature = object.sessionSignature;
+            if (object.delegationSignature != null)
+                if (typeof object.delegationSignature === "string")
+                    $util.base64.decode(object.delegationSignature, message.delegationSignature = $util.newBuffer($util.base64.length(object.delegationSignature)), 0);
+                else if (object.delegationSignature.length >= 0)
+                    message.delegationSignature = object.delegationSignature;
+            if (object.companionRecoveryPubKey != null)
+                if (typeof object.companionRecoveryPubKey === "string")
+                    $util.base64.decode(object.companionRecoveryPubKey, message.companionRecoveryPubKey = $util.newBuffer($util.base64.length(object.companionRecoveryPubKey)), 0);
+                else if (object.companionRecoveryPubKey.length >= 0)
+                    message.companionRecoveryPubKey = object.companionRecoveryPubKey;
+            if (object.companionRecoveryTimestamp != null)
+                if ($util.Long)
+                    message.companionRecoveryTimestamp = $util.Long.fromValue(object.companionRecoveryTimestamp, false);
+                else if (typeof object.companionRecoveryTimestamp === "string")
+                    message.companionRecoveryTimestamp = $parseInt(object.companionRecoveryTimestamp, 10);
+                else if (typeof object.companionRecoveryTimestamp === "number")
+                    message.companionRecoveryTimestamp = object.companionRecoveryTimestamp;
+                else if (typeof object.companionRecoveryTimestamp === "object")
+                    message.companionRecoveryTimestamp = new $util.LongBits(object.companionRecoveryTimestamp.low >>> 0, object.companionRecoveryTimestamp.high >>> 0).toNumber();
+            if (object.companionRecoveryKeyOriginalSig != null)
+                if (typeof object.companionRecoveryKeyOriginalSig === "string")
+                    $util.base64.decode(object.companionRecoveryKeyOriginalSig, message.companionRecoveryKeyOriginalSig = $util.newBuffer($util.base64.length(object.companionRecoveryKeyOriginalSig)), 0);
+                else if (object.companionRecoveryKeyOriginalSig.length >= 0)
+                    message.companionRecoveryKeyOriginalSig = object.companionRecoveryKeyOriginalSig;
+            if (object.companionRecoveryKeyNewSig != null)
+                if (typeof object.companionRecoveryKeyNewSig === "string")
+                    $util.base64.decode(object.companionRecoveryKeyNewSig, message.companionRecoveryKeyNewSig = $util.newBuffer($util.base64.length(object.companionRecoveryKeyNewSig)), 0);
+                else if (object.companionRecoveryKeyNewSig.length >= 0)
+                    message.companionRecoveryKeyNewSig = object.companionRecoveryKeyNewSig;
+            if (object.companionIdentityPubKey != null)
+                if (typeof object.companionIdentityPubKey === "string")
+                    $util.base64.decode(object.companionIdentityPubKey, message.companionIdentityPubKey = $util.newBuffer($util.base64.length(object.companionIdentityPubKey)), 0);
+                else if (object.companionIdentityPubKey.length >= 0)
+                    message.companionIdentityPubKey = object.companionIdentityPubKey;
+            if (object.companionKemCiphertext != null)
+                if (typeof object.companionKemCiphertext === "string")
+                    $util.base64.decode(object.companionKemCiphertext, message.companionKemCiphertext = $util.newBuffer($util.base64.length(object.companionKemCiphertext)), 0);
+                else if (object.companionKemCiphertext.length >= 0)
+                    message.companionKemCiphertext = object.companionKemCiphertext;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CompanionRecoverySessionSigned message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {CompanionReg.CompanionRecoverySessionSigned} message CompanionRecoverySessionSigned
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CompanionRecoverySessionSigned.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.companionRecoverySession != null && $Object.hasOwnProperty.call(message, "companionRecoverySession"))
+                object.companionRecoverySession = options.bytes === $String ? $util.base64.encode(message.companionRecoverySession, 0, message.companionRecoverySession.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionRecoverySession) : message.companionRecoverySession;
+            if (message.sessionSignature != null && $Object.hasOwnProperty.call(message, "sessionSignature"))
+                object.sessionSignature = options.bytes === $String ? $util.base64.encode(message.sessionSignature, 0, message.sessionSignature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.sessionSignature) : message.sessionSignature;
+            if (message.delegationSignature != null && $Object.hasOwnProperty.call(message, "delegationSignature"))
+                object.delegationSignature = options.bytes === $String ? $util.base64.encode(message.delegationSignature, 0, message.delegationSignature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.delegationSignature) : message.delegationSignature;
+            if (message.companionRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "companionRecoveryPubKey"))
+                object.companionRecoveryPubKey = options.bytes === $String ? $util.base64.encode(message.companionRecoveryPubKey, 0, message.companionRecoveryPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionRecoveryPubKey) : message.companionRecoveryPubKey;
+            if (message.companionRecoveryTimestamp != null && $Object.hasOwnProperty.call(message, "companionRecoveryTimestamp"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.companionRecoveryTimestamp = typeof message.companionRecoveryTimestamp === "number" ? $BigInt(message.companionRecoveryTimestamp) : $util.Long.fromBits(message.companionRecoveryTimestamp.low >>> 0, message.companionRecoveryTimestamp.high >>> 0, false).toBigInt();
+                else if (typeof message.companionRecoveryTimestamp === "number")
+                    object.companionRecoveryTimestamp = options.longs === $String ? $String(message.companionRecoveryTimestamp) : message.companionRecoveryTimestamp;
+                else
+                    object.companionRecoveryTimestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.companionRecoveryTimestamp) : options.longs === $Number ? new $util.LongBits(message.companionRecoveryTimestamp.low >>> 0, message.companionRecoveryTimestamp.high >>> 0).toNumber() : message.companionRecoveryTimestamp;
+            if (message.companionRecoveryKeyOriginalSig != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyOriginalSig"))
+                object.companionRecoveryKeyOriginalSig = options.bytes === $String ? $util.base64.encode(message.companionRecoveryKeyOriginalSig, 0, message.companionRecoveryKeyOriginalSig.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionRecoveryKeyOriginalSig) : message.companionRecoveryKeyOriginalSig;
+            if (message.companionRecoveryKeyNewSig != null && $Object.hasOwnProperty.call(message, "companionRecoveryKeyNewSig"))
+                object.companionRecoveryKeyNewSig = options.bytes === $String ? $util.base64.encode(message.companionRecoveryKeyNewSig, 0, message.companionRecoveryKeyNewSig.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionRecoveryKeyNewSig) : message.companionRecoveryKeyNewSig;
+            if (message.companionIdentityPubKey != null && $Object.hasOwnProperty.call(message, "companionIdentityPubKey"))
+                object.companionIdentityPubKey = options.bytes === $String ? $util.base64.encode(message.companionIdentityPubKey, 0, message.companionIdentityPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionIdentityPubKey) : message.companionIdentityPubKey;
+            if (message.companionKemCiphertext != null && $Object.hasOwnProperty.call(message, "companionKemCiphertext"))
+                object.companionKemCiphertext = options.bytes === $String ? $util.base64.encode(message.companionKemCiphertext, 0, message.companionKemCiphertext.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionKemCiphertext) : message.companionKemCiphertext;
+            return object;
+        };
+
+        /**
+         * Converts this CompanionRecoverySessionSigned to JSON.
+         * @function toJSON
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CompanionRecoverySessionSigned.prototype.toJSON = function() {
+            return CompanionRecoverySessionSigned.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for CompanionRecoverySessionSigned
+         * @function getTypeUrl
+         * @memberof CompanionReg.CompanionRecoverySessionSigned
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        CompanionRecoverySessionSigned.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/CompanionReg.CompanionRecoverySessionSigned";
+        };
+
+        return CompanionRecoverySessionSigned;
+    })();
+
+    CompanionReg.CompanionRecoverySession = (function() {
+
+        /**
+         * Properties of a CompanionRecoverySession.
+         * @typedef {Object} CompanionReg.CompanionRecoverySession.$Properties
+         * @property {Uint8Array|null} [recoverySessionPubKey] CompanionRecoverySession recoverySessionPubKey
+         * @property {number|Long|null} [timestamp] CompanionRecoverySession timestamp
+         * @property {Uint8Array|null} [primaryRecoveryPubKey] CompanionRecoverySession primaryRecoveryPubKey
+         * @property {Uint8Array|null} [primaryIdentityPubKey] CompanionRecoverySession primaryIdentityPubKey
+         * @property {Uint8Array|null} [originalCompanionIdentityPubKey] CompanionRecoverySession originalCompanionIdentityPubKey
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a CompanionRecoverySession.
+         * @memberof CompanionReg
+         * @interface ICompanionRecoverySession
+         * @augments CompanionReg.CompanionRecoverySession.$Properties
+         * @deprecated Use CompanionReg.CompanionRecoverySession.$Properties instead.
+         */
+
+        /**
+         * Shape of a CompanionRecoverySession.
+         * @typedef {CompanionReg.CompanionRecoverySession.$Properties} CompanionReg.CompanionRecoverySession.$Shape
+         */
+
+        /**
+         * Constructs a new CompanionRecoverySession.
+         * @memberof CompanionReg
+         * @classdesc Represents a CompanionRecoverySession.
+         * @constructor
+         * @param {CompanionReg.CompanionRecoverySession.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var CompanionRecoverySession = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * CompanionRecoverySession recoverySessionPubKey.
+         * @member {Uint8Array|null|undefined} recoverySessionPubKey
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.recoverySessionPubKey = null;
+
+        /**
+         * CompanionRecoverySession timestamp.
+         * @member {number|Long|null|undefined} timestamp
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.timestamp = null;
+
+        /**
+         * CompanionRecoverySession primaryRecoveryPubKey.
+         * @member {Uint8Array|null|undefined} primaryRecoveryPubKey
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.primaryRecoveryPubKey = null;
+
+        /**
+         * CompanionRecoverySession primaryIdentityPubKey.
+         * @member {Uint8Array|null|undefined} primaryIdentityPubKey
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.primaryIdentityPubKey = null;
+
+        /**
+         * CompanionRecoverySession originalCompanionIdentityPubKey.
+         * @member {Uint8Array|null|undefined} originalCompanionIdentityPubKey
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @instance
+         */
+        CompanionRecoverySession.prototype.originalCompanionIdentityPubKey = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySession.prototype, "_recoverySessionPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["recoverySessionPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySession.prototype, "_timestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["timestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySession.prototype, "_primaryRecoveryPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySession.prototype, "_primaryIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionRecoverySession.prototype, "_originalCompanionIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["originalCompanionIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new CompanionRecoverySession instance using the specified properties.
+         * @function create
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {CompanionReg.CompanionRecoverySession.$Properties=} [properties] Properties to set
+         * @returns {CompanionReg.CompanionRecoverySession} CompanionRecoverySession instance
+         * @type {{
+         *   (properties: CompanionReg.CompanionRecoverySession.$Shape): CompanionReg.CompanionRecoverySession & CompanionReg.CompanionRecoverySession.$Shape;
+         *   (properties?: CompanionReg.CompanionRecoverySession.$Properties): CompanionReg.CompanionRecoverySession;
+         * }}
+         */
+        CompanionRecoverySession.create = function(properties) {
+            return new CompanionRecoverySession(properties);
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySession message. Does not implicitly {@link CompanionReg.CompanionRecoverySession.verify|verify} messages.
+         * @function encode
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {CompanionReg.CompanionRecoverySession.$Properties} message CompanionRecoverySession message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySession.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.recoverySessionPubKey != null && $Object.hasOwnProperty.call(message, "recoverySessionPubKey"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.recoverySessionPubKey);
+            if (message.timestamp != null && $Object.hasOwnProperty.call(message, "timestamp"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.timestamp);
+            if (message.primaryRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryPubKey"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.primaryRecoveryPubKey);
+            if (message.primaryIdentityPubKey != null && $Object.hasOwnProperty.call(message, "primaryIdentityPubKey"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.primaryIdentityPubKey);
+            if (message.originalCompanionIdentityPubKey != null && $Object.hasOwnProperty.call(message, "originalCompanionIdentityPubKey"))
+                writer.uint32(/* id 5, wireType 2 =*/42).bytes(message.originalCompanionIdentityPubKey);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CompanionRecoverySession message, length delimited. Does not implicitly {@link CompanionReg.CompanionRecoverySession.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {CompanionReg.CompanionRecoverySession.$Properties} message CompanionRecoverySession message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CompanionRecoverySession.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer.
+         * @function decode
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {CompanionReg.CompanionRecoverySession & CompanionReg.CompanionRecoverySession.$Shape} CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySession.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.CompanionReg.CompanionRecoverySession();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.recoverySessionPubKey = reader.bytes();
+                        message._recoverySessionPubKey = "recoverySessionPubKey";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.timestamp = reader.int64();
+                        message._timestamp = "timestamp";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.primaryRecoveryPubKey = reader.bytes();
+                        message._primaryRecoveryPubKey = "primaryRecoveryPubKey";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.primaryIdentityPubKey = reader.bytes();
+                        message._primaryIdentityPubKey = "primaryIdentityPubKey";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 2)
+                            break;
+                        message.originalCompanionIdentityPubKey = reader.bytes();
+                        message._originalCompanionIdentityPubKey = "originalCompanionIdentityPubKey";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {CompanionReg.CompanionRecoverySession & CompanionReg.CompanionRecoverySession.$Shape} CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CompanionRecoverySession.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a CompanionRecoverySession message.
+         * @function verify
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CompanionRecoverySession.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.recoverySessionPubKey != null && $Object.hasOwnProperty.call(message, "recoverySessionPubKey")) {
+                properties._recoverySessionPubKey = 1;
+                if (!(message.recoverySessionPubKey && typeof message.recoverySessionPubKey.length === "number" || $util.isString(message.recoverySessionPubKey)))
+                    return "recoverySessionPubKey: buffer expected";
+            }
+            if (message.timestamp != null && $Object.hasOwnProperty.call(message, "timestamp")) {
+                properties._timestamp = 1;
+                if (!$util.isInteger(message.timestamp) && !(message.timestamp && $util.isInteger(message.timestamp.low) && $util.isInteger(message.timestamp.high)))
+                    return "timestamp: integer|Long expected";
+            }
+            if (message.primaryRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryPubKey")) {
+                properties._primaryRecoveryPubKey = 1;
+                if (!(message.primaryRecoveryPubKey && typeof message.primaryRecoveryPubKey.length === "number" || $util.isString(message.primaryRecoveryPubKey)))
+                    return "primaryRecoveryPubKey: buffer expected";
+            }
+            if (message.primaryIdentityPubKey != null && $Object.hasOwnProperty.call(message, "primaryIdentityPubKey")) {
+                properties._primaryIdentityPubKey = 1;
+                if (!(message.primaryIdentityPubKey && typeof message.primaryIdentityPubKey.length === "number" || $util.isString(message.primaryIdentityPubKey)))
+                    return "primaryIdentityPubKey: buffer expected";
+            }
+            if (message.originalCompanionIdentityPubKey != null && $Object.hasOwnProperty.call(message, "originalCompanionIdentityPubKey")) {
+                properties._originalCompanionIdentityPubKey = 1;
+                if (!(message.originalCompanionIdentityPubKey && typeof message.originalCompanionIdentityPubKey.length === "number" || $util.isString(message.originalCompanionIdentityPubKey)))
+                    return "originalCompanionIdentityPubKey: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CompanionRecoverySession message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {CompanionReg.CompanionRecoverySession} CompanionRecoverySession
+         */
+        CompanionRecoverySession.fromObject = function (object, _depth) {
+            if (object instanceof $root.CompanionReg.CompanionRecoverySession)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".CompanionReg.CompanionRecoverySession: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.CompanionReg.CompanionRecoverySession();
+            if (object.recoverySessionPubKey != null)
+                if (typeof object.recoverySessionPubKey === "string")
+                    $util.base64.decode(object.recoverySessionPubKey, message.recoverySessionPubKey = $util.newBuffer($util.base64.length(object.recoverySessionPubKey)), 0);
+                else if (object.recoverySessionPubKey.length >= 0)
+                    message.recoverySessionPubKey = object.recoverySessionPubKey;
+            if (object.timestamp != null)
+                if ($util.Long)
+                    message.timestamp = $util.Long.fromValue(object.timestamp, false);
+                else if (typeof object.timestamp === "string")
+                    message.timestamp = $parseInt(object.timestamp, 10);
+                else if (typeof object.timestamp === "number")
+                    message.timestamp = object.timestamp;
+                else if (typeof object.timestamp === "object")
+                    message.timestamp = new $util.LongBits(object.timestamp.low >>> 0, object.timestamp.high >>> 0).toNumber();
+            if (object.primaryRecoveryPubKey != null)
+                if (typeof object.primaryRecoveryPubKey === "string")
+                    $util.base64.decode(object.primaryRecoveryPubKey, message.primaryRecoveryPubKey = $util.newBuffer($util.base64.length(object.primaryRecoveryPubKey)), 0);
+                else if (object.primaryRecoveryPubKey.length >= 0)
+                    message.primaryRecoveryPubKey = object.primaryRecoveryPubKey;
+            if (object.primaryIdentityPubKey != null)
+                if (typeof object.primaryIdentityPubKey === "string")
+                    $util.base64.decode(object.primaryIdentityPubKey, message.primaryIdentityPubKey = $util.newBuffer($util.base64.length(object.primaryIdentityPubKey)), 0);
+                else if (object.primaryIdentityPubKey.length >= 0)
+                    message.primaryIdentityPubKey = object.primaryIdentityPubKey;
+            if (object.originalCompanionIdentityPubKey != null)
+                if (typeof object.originalCompanionIdentityPubKey === "string")
+                    $util.base64.decode(object.originalCompanionIdentityPubKey, message.originalCompanionIdentityPubKey = $util.newBuffer($util.base64.length(object.originalCompanionIdentityPubKey)), 0);
+                else if (object.originalCompanionIdentityPubKey.length >= 0)
+                    message.originalCompanionIdentityPubKey = object.originalCompanionIdentityPubKey;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CompanionRecoverySession message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {CompanionReg.CompanionRecoverySession} message CompanionRecoverySession
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CompanionRecoverySession.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.recoverySessionPubKey != null && $Object.hasOwnProperty.call(message, "recoverySessionPubKey"))
+                object.recoverySessionPubKey = options.bytes === $String ? $util.base64.encode(message.recoverySessionPubKey, 0, message.recoverySessionPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.recoverySessionPubKey) : message.recoverySessionPubKey;
+            if (message.timestamp != null && $Object.hasOwnProperty.call(message, "timestamp"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.timestamp = typeof message.timestamp === "number" ? $BigInt(message.timestamp) : $util.Long.fromBits(message.timestamp.low >>> 0, message.timestamp.high >>> 0, false).toBigInt();
+                else if (typeof message.timestamp === "number")
+                    object.timestamp = options.longs === $String ? $String(message.timestamp) : message.timestamp;
+                else
+                    object.timestamp = options.longs === $String ? $util.Long.prototype.toString.call(message.timestamp) : options.longs === $Number ? new $util.LongBits(message.timestamp.low >>> 0, message.timestamp.high >>> 0).toNumber() : message.timestamp;
+            if (message.primaryRecoveryPubKey != null && $Object.hasOwnProperty.call(message, "primaryRecoveryPubKey"))
+                object.primaryRecoveryPubKey = options.bytes === $String ? $util.base64.encode(message.primaryRecoveryPubKey, 0, message.primaryRecoveryPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.primaryRecoveryPubKey) : message.primaryRecoveryPubKey;
+            if (message.primaryIdentityPubKey != null && $Object.hasOwnProperty.call(message, "primaryIdentityPubKey"))
+                object.primaryIdentityPubKey = options.bytes === $String ? $util.base64.encode(message.primaryIdentityPubKey, 0, message.primaryIdentityPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.primaryIdentityPubKey) : message.primaryIdentityPubKey;
+            if (message.originalCompanionIdentityPubKey != null && $Object.hasOwnProperty.call(message, "originalCompanionIdentityPubKey"))
+                object.originalCompanionIdentityPubKey = options.bytes === $String ? $util.base64.encode(message.originalCompanionIdentityPubKey, 0, message.originalCompanionIdentityPubKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.originalCompanionIdentityPubKey) : message.originalCompanionIdentityPubKey;
+            return object;
+        };
+
+        /**
+         * Converts this CompanionRecoverySession to JSON.
+         * @function toJSON
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CompanionRecoverySession.prototype.toJSON = function() {
+            return CompanionRecoverySession.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for CompanionRecoverySession
+         * @function getTypeUrl
+         * @memberof CompanionReg.CompanionRecoverySession
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        CompanionRecoverySession.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/CompanionReg.CompanionRecoverySession";
+        };
+
+        return CompanionRecoverySession;
     })();
 
     CompanionReg.EncryptedPairingRequest = (function() {
