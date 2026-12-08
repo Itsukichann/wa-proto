@@ -25,7 +25,6 @@ message MembershipFormKeyFingerprintVerification {
 message GroupRootKeyShareEntry {
     optional bytes groupRootKey = 1;
     optional string keyId = 2;
-    optional int64 expiryTimestampMs = 3;
     optional int64 createdTimestampMs = 4;
 }
 

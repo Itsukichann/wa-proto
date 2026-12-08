@@ -89,6 +89,7 @@ $root.MdStorageMsgRowOpaqueData = (function() {
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
          * @property {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
          * @property {boolean|null} [pollShuffleOptions] MsgOpaqueData pollShuffleOptions
+         * @property {MdStorageMsgRowOpaqueData.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null} [openingEncryptionNoticeOrigin] MsgOpaqueData openingEncryptionNoticeOrigin
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -641,6 +642,14 @@ $root.MdStorageMsgRowOpaqueData = (function() {
          */
         MsgOpaqueData.prototype.pollShuffleOptions = null;
 
+        /**
+         * MsgOpaqueData openingEncryptionNoticeOrigin.
+         * @member {MdStorageMsgRowOpaqueData.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null|undefined} openingEncryptionNoticeOrigin
+         * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.openingEncryptionNoticeOrigin = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -1028,6 +1037,12 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MsgOpaqueData.prototype, "_openingEncryptionNoticeOrigin", {
+            get: $util.oneOfGetter($oneOfFields = ["openingEncryptionNoticeOrigin"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -1191,6 +1206,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                 $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork(), _depth + 1).ldelim();
             if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
                 writer.uint32(/* id 70, wireType 0 =*/560).bool(message.pollShuffleOptions);
+            if (message.openingEncryptionNoticeOrigin != null && $Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin"))
+                writer.uint32(/* id 71, wireType 0 =*/568).int32(message.openingEncryptionNoticeOrigin);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -1704,6 +1721,13 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                         message._pollShuffleOptions = "pollShuffleOptions";
                         continue;
                     }
+                case 71: {
+                        if (wireType !== 0)
+                            break;
+                        message.openingEncryptionNoticeOrigin = reader.int32();
+                        message._openingEncryptionNoticeOrigin = "openingEncryptionNoticeOrigin";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -2097,6 +2121,11 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                 if (typeof message.pollShuffleOptions !== "boolean")
                     return "pollShuffleOptions: boolean expected";
             }
+            if (message.openingEncryptionNoticeOrigin != null && $Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin")) {
+                properties._openingEncryptionNoticeOrigin = 1;
+                if (typeof message.openingEncryptionNoticeOrigin !== "number" || (message.openingEncryptionNoticeOrigin | 0) !== message.openingEncryptionNoticeOrigin)
+                    return "openingEncryptionNoticeOrigin: enum value expected";
+            }
             return null;
         };
 
@@ -2373,6 +2402,23 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             }
             if (object.pollShuffleOptions != null)
                 message.pollShuffleOptions = $Boolean(object.pollShuffleOptions);
+            switch (object.openingEncryptionNoticeOrigin) {
+            case "UNKNOWN":
+            case 0:
+                message.openingEncryptionNoticeOrigin = 0;
+                break;
+            case "WEB":
+            case 1:
+                message.openingEncryptionNoticeOrigin = 1;
+                break;
+            case "OMITTED_HISTORY":
+            case 2:
+                message.openingEncryptionNoticeOrigin = 2;
+                break;
+            default:
+                if (typeof object.openingEncryptionNoticeOrigin === "number" && (object.openingEncryptionNoticeOrigin | 0) === object.openingEncryptionNoticeOrigin)
+                    message.openingEncryptionNoticeOrigin = object.openingEncryptionNoticeOrigin;
+            }
             return message;
         };
 
@@ -2563,6 +2609,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                 object.reportingTokenContentInfo = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.toObject(message.reportingTokenContentInfo, options, _depth + 1);
             if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
                 object.pollShuffleOptions = message.pollShuffleOptions;
+            if (message.openingEncryptionNoticeOrigin != null && $Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin"))
+                object.openingEncryptionNoticeOrigin = options.enums === $String ? $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.OpeningEncryptionNoticeOrigin[message.openingEncryptionNoticeOrigin] === $undefined ? message.openingEncryptionNoticeOrigin : $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.OpeningEncryptionNoticeOrigin[message.openingEncryptionNoticeOrigin] : message.openingEncryptionNoticeOrigin;
             return object;
         };
 
@@ -4774,6 +4822,22 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             })();
 
             return MusicData;
+        })();
+
+        /**
+         * OpeningEncryptionNoticeOrigin enum.
+         * @name MdStorageMsgRowOpaqueData.MsgOpaqueData.OpeningEncryptionNoticeOrigin
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} WEB=1 WEB value
+         * @property {number} OMITTED_HISTORY=2 OMITTED_HISTORY value
+         */
+        MsgOpaqueData.OpeningEncryptionNoticeOrigin = (function() {
+            var valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "WEB"] = 1;
+            values[valuesById[2] = "OMITTED_HISTORY"] = 2;
+            return values;
         })();
 
         /**
@@ -7487,7 +7551,6 @@ $root.E2E = (function() {
          * @typedef {Object} E2E.GroupRootKeyShareEntry.$Properties
          * @property {Uint8Array|null} [groupRootKey] GroupRootKeyShareEntry groupRootKey
          * @property {string|null} [keyId] GroupRootKeyShareEntry keyId
-         * @property {number|Long|null} [expiryTimestampMs] GroupRootKeyShareEntry expiryTimestampMs
          * @property {number|Long|null} [createdTimestampMs] GroupRootKeyShareEntry createdTimestampMs
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
@@ -7537,14 +7600,6 @@ $root.E2E = (function() {
         GroupRootKeyShareEntry.prototype.keyId = null;
 
         /**
-         * GroupRootKeyShareEntry expiryTimestampMs.
-         * @member {number|Long|null|undefined} expiryTimestampMs
-         * @memberof E2E.GroupRootKeyShareEntry
-         * @instance
-         */
-        GroupRootKeyShareEntry.prototype.expiryTimestampMs = null;
-
-        /**
          * GroupRootKeyShareEntry createdTimestampMs.
          * @member {number|Long|null|undefined} createdTimestampMs
          * @memberof E2E.GroupRootKeyShareEntry
@@ -7564,12 +7619,6 @@ $root.E2E = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(GroupRootKeyShareEntry.prototype, "_keyId", {
             get: $util.oneOfGetter($oneOfFields = ["keyId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(GroupRootKeyShareEntry.prototype, "_expiryTimestampMs", {
-            get: $util.oneOfGetter($oneOfFields = ["expiryTimestampMs"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -7615,8 +7664,6 @@ $root.E2E = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.groupRootKey);
             if (message.keyId != null && $Object.hasOwnProperty.call(message, "keyId"))
                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.keyId);
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.expiryTimestampMs);
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 writer.uint32(/* id 4, wireType 0 =*/32).int64(message.createdTimestampMs);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -7690,13 +7737,6 @@ $root.E2E = (function() {
                         message._keyId = "keyId";
                         continue;
                     }
-                case 3: {
-                        if (wireType !== 0)
-                            break;
-                        message.expiryTimestampMs = reader.int64();
-                        message._expiryTimestampMs = "expiryTimestampMs";
-                        continue;
-                    }
                 case 4: {
                         if (wireType !== 0)
                             break;
@@ -7763,11 +7803,6 @@ $root.E2E = (function() {
                 if (!$util.isString(message.keyId))
                     return "keyId: string expected";
             }
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs")) {
-                properties._expiryTimestampMs = 1;
-                if (!$util.isInteger(message.expiryTimestampMs) && !(message.expiryTimestampMs && $util.isInteger(message.expiryTimestampMs.low) && $util.isInteger(message.expiryTimestampMs.high)))
-                    return "expiryTimestampMs: integer|Long expected";
-            }
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs")) {
                 properties._createdTimestampMs = 1;
                 if (!$util.isInteger(message.createdTimestampMs) && !(message.createdTimestampMs && $util.isInteger(message.createdTimestampMs.low) && $util.isInteger(message.createdTimestampMs.high)))
@@ -7801,15 +7836,6 @@ $root.E2E = (function() {
                     message.groupRootKey = object.groupRootKey;
             if (object.keyId != null)
                 message.keyId = $String(object.keyId);
-            if (object.expiryTimestampMs != null)
-                if ($util.Long)
-                    message.expiryTimestampMs = $util.Long.fromValue(object.expiryTimestampMs, false);
-                else if (typeof object.expiryTimestampMs === "string")
-                    message.expiryTimestampMs = $parseInt(object.expiryTimestampMs, 10);
-                else if (typeof object.expiryTimestampMs === "number")
-                    message.expiryTimestampMs = object.expiryTimestampMs;
-                else if (typeof object.expiryTimestampMs === "object")
-                    message.expiryTimestampMs = new $util.LongBits(object.expiryTimestampMs.low >>> 0, object.expiryTimestampMs.high >>> 0).toNumber();
             if (object.createdTimestampMs != null)
                 if ($util.Long)
                     message.createdTimestampMs = $util.Long.fromValue(object.createdTimestampMs, false);
@@ -7843,13 +7869,6 @@ $root.E2E = (function() {
                 object.groupRootKey = options.bytes === $String ? $util.base64.encode(message.groupRootKey, 0, message.groupRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.groupRootKey) : message.groupRootKey;
             if (message.keyId != null && $Object.hasOwnProperty.call(message, "keyId"))
                 object.keyId = message.keyId;
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                    object.expiryTimestampMs = typeof message.expiryTimestampMs === "number" ? $BigInt(message.expiryTimestampMs) : $util.Long.fromBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0, false).toBigInt();
-                else if (typeof message.expiryTimestampMs === "number")
-                    object.expiryTimestampMs = options.longs === $String ? $String(message.expiryTimestampMs) : message.expiryTimestampMs;
-                else
-                    object.expiryTimestampMs = options.longs === $String ? $util.Long.prototype.toString.call(message.expiryTimestampMs) : options.longs === $Number ? new $util.LongBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0).toNumber() : message.expiryTimestampMs;
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
                     object.createdTimestampMs = typeof message.createdTimestampMs === "number" ? $BigInt(message.createdTimestampMs) : $util.Long.fromBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0, false).toBigInt();

@@ -21202,7 +21202,6 @@ $root.E2E = (function() {
          * @typedef {Object} E2E.GroupRootKeyShareEntry.$Properties
          * @property {Uint8Array|null} [groupRootKey] GroupRootKeyShareEntry groupRootKey
          * @property {string|null} [keyId] GroupRootKeyShareEntry keyId
-         * @property {number|Long|null} [expiryTimestampMs] GroupRootKeyShareEntry expiryTimestampMs
          * @property {number|Long|null} [createdTimestampMs] GroupRootKeyShareEntry createdTimestampMs
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
@@ -21252,14 +21251,6 @@ $root.E2E = (function() {
         GroupRootKeyShareEntry.prototype.keyId = null;
 
         /**
-         * GroupRootKeyShareEntry expiryTimestampMs.
-         * @member {number|Long|null|undefined} expiryTimestampMs
-         * @memberof E2E.GroupRootKeyShareEntry
-         * @instance
-         */
-        GroupRootKeyShareEntry.prototype.expiryTimestampMs = null;
-
-        /**
          * GroupRootKeyShareEntry createdTimestampMs.
          * @member {number|Long|null|undefined} createdTimestampMs
          * @memberof E2E.GroupRootKeyShareEntry
@@ -21279,12 +21270,6 @@ $root.E2E = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(GroupRootKeyShareEntry.prototype, "_keyId", {
             get: $util.oneOfGetter($oneOfFields = ["keyId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(GroupRootKeyShareEntry.prototype, "_expiryTimestampMs", {
-            get: $util.oneOfGetter($oneOfFields = ["expiryTimestampMs"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -21330,8 +21315,6 @@ $root.E2E = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.groupRootKey);
             if (message.keyId != null && $Object.hasOwnProperty.call(message, "keyId"))
                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.keyId);
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.expiryTimestampMs);
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 writer.uint32(/* id 4, wireType 0 =*/32).int64(message.createdTimestampMs);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -21405,13 +21388,6 @@ $root.E2E = (function() {
                         message._keyId = "keyId";
                         continue;
                     }
-                case 3: {
-                        if (wireType !== 0)
-                            break;
-                        message.expiryTimestampMs = reader.int64();
-                        message._expiryTimestampMs = "expiryTimestampMs";
-                        continue;
-                    }
                 case 4: {
                         if (wireType !== 0)
                             break;
@@ -21478,11 +21454,6 @@ $root.E2E = (function() {
                 if (!$util.isString(message.keyId))
                     return "keyId: string expected";
             }
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs")) {
-                properties._expiryTimestampMs = 1;
-                if (!$util.isInteger(message.expiryTimestampMs) && !(message.expiryTimestampMs && $util.isInteger(message.expiryTimestampMs.low) && $util.isInteger(message.expiryTimestampMs.high)))
-                    return "expiryTimestampMs: integer|Long expected";
-            }
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs")) {
                 properties._createdTimestampMs = 1;
                 if (!$util.isInteger(message.createdTimestampMs) && !(message.createdTimestampMs && $util.isInteger(message.createdTimestampMs.low) && $util.isInteger(message.createdTimestampMs.high)))
@@ -21516,15 +21487,6 @@ $root.E2E = (function() {
                     message.groupRootKey = object.groupRootKey;
             if (object.keyId != null)
                 message.keyId = $String(object.keyId);
-            if (object.expiryTimestampMs != null)
-                if ($util.Long)
-                    message.expiryTimestampMs = $util.Long.fromValue(object.expiryTimestampMs, false);
-                else if (typeof object.expiryTimestampMs === "string")
-                    message.expiryTimestampMs = $parseInt(object.expiryTimestampMs, 10);
-                else if (typeof object.expiryTimestampMs === "number")
-                    message.expiryTimestampMs = object.expiryTimestampMs;
-                else if (typeof object.expiryTimestampMs === "object")
-                    message.expiryTimestampMs = new $util.LongBits(object.expiryTimestampMs.low >>> 0, object.expiryTimestampMs.high >>> 0).toNumber();
             if (object.createdTimestampMs != null)
                 if ($util.Long)
                     message.createdTimestampMs = $util.Long.fromValue(object.createdTimestampMs, false);
@@ -21558,13 +21520,6 @@ $root.E2E = (function() {
                 object.groupRootKey = options.bytes === $String ? $util.base64.encode(message.groupRootKey, 0, message.groupRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.groupRootKey) : message.groupRootKey;
             if (message.keyId != null && $Object.hasOwnProperty.call(message, "keyId"))
                 object.keyId = message.keyId;
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                    object.expiryTimestampMs = typeof message.expiryTimestampMs === "number" ? $BigInt(message.expiryTimestampMs) : $util.Long.fromBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0, false).toBigInt();
-                else if (typeof message.expiryTimestampMs === "number")
-                    object.expiryTimestampMs = options.longs === $String ? $String(message.expiryTimestampMs) : message.expiryTimestampMs;
-                else
-                    object.expiryTimestampMs = options.longs === $String ? $util.Long.prototype.toString.call(message.expiryTimestampMs) : options.longs === $Number ? new $util.LongBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0).toNumber() : message.expiryTimestampMs;
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
                     object.createdTimestampMs = typeof message.createdTimestampMs === "number" ? $BigInt(message.createdTimestampMs) : $util.Long.fromBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0, false).toBigInt();

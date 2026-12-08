@@ -142,6 +142,13 @@ message GroupRootKey {
     optional string keyId = 1;
     optional bytes rootKey = 2;
     optional bool isCurrent = 3;
+    optional int64 createdTimestampMs = 4;
+    optional KeySource keySource = 5;
+    enum KeySource {
+        UNKNOWN = 0;
+        TRUSTED = 1;
+        MEMBER = 2;
+    }
 }
 
 message ConversationDraft {

@@ -69,6 +69,7 @@ message MsgOpaqueData {
     optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
     optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
     optional bool pollShuffleOptions = 70;
+    optional OpeningEncryptionNoticeOrigin openingEncryptionNoticeOrigin = 71;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -110,6 +111,11 @@ message MsgOpaqueData {
                 optional int32 endOffsetMs = 4;
             }
         }
+    }
+    enum OpeningEncryptionNoticeOrigin {
+        UNKNOWN = 0;
+        WEB = 1;
+        OMITTED_HISTORY = 2;
     }
     enum PollContentType {
         UNKNOWN = 0;
