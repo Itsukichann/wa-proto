@@ -39716,6 +39716,7 @@ $root.E2E = (function() {
              * @property {E2E.MessageContextInfo.$Properties|null} [messageContextInfo] Call messageContextInfo
              * @property {number|null} [callEntryPoint] Call callEntryPoint
              * @property {string|null} [callReason] Call callReason
+             * @property {E2E.Message.Call.ReasonForCalling.$Properties|null} [reasonForCalling] Call reasonForCalling
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -39742,6 +39743,7 @@ $root.E2E = (function() {
              *   messageContextInfo?: E2E.MessageContextInfo.$Shape|null;
              *   callEntryPoint?: number|null;
              *   callReason?: string|null;
+             *   reasonForCalling?: E2E.Message.Call.ReasonForCalling.$Shape|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} E2E.Message.Call.$Shape
              */
@@ -39857,6 +39859,14 @@ $root.E2E = (function() {
              */
             Call.prototype.callReason = null;
 
+            /**
+             * Call reasonForCalling.
+             * @member {E2E.Message.Call.ReasonForCalling.$Properties|null|undefined} reasonForCalling
+             * @memberof E2E.Message.Call
+             * @instance
+             */
+            Call.prototype.reasonForCalling = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -39932,6 +39942,12 @@ $root.E2E = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Call.prototype, "_reasonForCalling", {
+                get: $util.oneOfGetter($oneOfFields = ["reasonForCalling"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new Call instance using the specified properties.
              * @function create
@@ -39988,6 +40004,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.callEntryPoint);
                 if (message.callReason != null && $Object.hasOwnProperty.call(message, "callReason"))
                     writer.uint32(/* id 12, wireType 2 =*/98).string(message.callReason);
+                if (message.reasonForCalling != null && $Object.hasOwnProperty.call(message, "reasonForCalling"))
+                    $root.E2E.Message.Call.ReasonForCalling.encode(message.reasonForCalling, writer.uint32(/* id 13, wireType 2 =*/106).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -40129,6 +40147,13 @@ $root.E2E = (function() {
                             message._callReason = "callReason";
                             continue;
                         }
+                    case 13: {
+                            if (wireType !== 2)
+                                break;
+                            message.reasonForCalling = $root.E2E.Message.Call.ReasonForCalling.decode(reader, reader.size(), $undefined, _depth + 1, message.reasonForCalling);
+                            message._reasonForCalling = "reasonForCalling";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -40244,6 +40269,14 @@ $root.E2E = (function() {
                     if (!$util.isString(message.callReason))
                         return "callReason: string expected";
                 }
+                if (message.reasonForCalling != null && $Object.hasOwnProperty.call(message, "reasonForCalling")) {
+                    properties._reasonForCalling = 1;
+                    {
+                        var error = $root.E2E.Message.Call.ReasonForCalling.verify(message.reasonForCalling, _depth + 1);
+                        if (error)
+                            return "reasonForCalling." + error;
+                    }
+                }
                 return null;
             };
 
@@ -40304,6 +40337,11 @@ $root.E2E = (function() {
                     message.callEntryPoint = object.callEntryPoint >>> 0;
                 if (object.callReason != null)
                     message.callReason = $String(object.callReason);
+                if (object.reasonForCalling != null) {
+                    if (!$util.isObject(object.reasonForCalling))
+                        throw $TypeError(".E2E.Message.Call.reasonForCalling: object expected");
+                    message.reasonForCalling = $root.E2E.Message.Call.ReasonForCalling.fromObject(object.reasonForCalling, _depth + 1);
+                }
                 return message;
             };
 
@@ -40348,6 +40386,8 @@ $root.E2E = (function() {
                     object.callEntryPoint = message.callEntryPoint;
                 if (message.callReason != null && $Object.hasOwnProperty.call(message, "callReason"))
                     object.callReason = message.callReason;
+                if (message.reasonForCalling != null && $Object.hasOwnProperty.call(message, "reasonForCalling"))
+                    object.reasonForCalling = $root.E2E.Message.Call.ReasonForCalling.toObject(message.reasonForCalling, options, _depth + 1);
                 return object;
             };
 
@@ -40375,6 +40415,354 @@ $root.E2E = (function() {
                     prefix = "type.googleapis.com";
                 return prefix + "/E2E.Message.Call";
             };
+
+            Call.ReasonForCalling = (function() {
+
+                /**
+                 * Properties of a ReasonForCalling.
+                 * @typedef {Object} E2E.Message.Call.ReasonForCalling.$Properties
+                 * @property {string|null} [callId] ReasonForCalling callId
+                 * @property {number|null} [revision] ReasonForCalling revision
+                 * @property {string|null} [reason] ReasonForCalling reason
+                 * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                 */
+
+                /**
+                 * Properties of a ReasonForCalling.
+                 * @memberof E2E.Message.Call
+                 * @interface IReasonForCalling
+                 * @augments E2E.Message.Call.ReasonForCalling.$Properties
+                 * @deprecated Use E2E.Message.Call.ReasonForCalling.$Properties instead.
+                 */
+
+                /**
+                 * Shape of a ReasonForCalling.
+                 * @typedef {E2E.Message.Call.ReasonForCalling.$Properties} E2E.Message.Call.ReasonForCalling.$Shape
+                 */
+
+                /**
+                 * Constructs a new ReasonForCalling.
+                 * @memberof E2E.Message.Call
+                 * @classdesc Represents a ReasonForCalling.
+                 * @constructor
+                 * @param {E2E.Message.Call.ReasonForCalling.$Properties=} [properties] Properties to set
+                 * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                 */
+                var ReasonForCalling = function (properties) {
+                    if (properties)
+                        for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                };
+
+                /**
+                 * ReasonForCalling callId.
+                 * @member {string|null|undefined} callId
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @instance
+                 */
+                ReasonForCalling.prototype.callId = null;
+
+                /**
+                 * ReasonForCalling revision.
+                 * @member {number|null|undefined} revision
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @instance
+                 */
+                ReasonForCalling.prototype.revision = null;
+
+                /**
+                 * ReasonForCalling reason.
+                 * @member {string|null|undefined} reason
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @instance
+                 */
+                ReasonForCalling.prototype.reason = null;
+
+                // OneOf field names bound to virtual getters and setters
+                var $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ReasonForCalling.prototype, "_callId", {
+                    get: $util.oneOfGetter($oneOfFields = ["callId"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ReasonForCalling.prototype, "_revision", {
+                    get: $util.oneOfGetter($oneOfFields = ["revision"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ReasonForCalling.prototype, "_reason", {
+                    get: $util.oneOfGetter($oneOfFields = ["reason"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                /**
+                 * Creates a new ReasonForCalling instance using the specified properties.
+                 * @function create
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {E2E.Message.Call.ReasonForCalling.$Properties=} [properties] Properties to set
+                 * @returns {E2E.Message.Call.ReasonForCalling} ReasonForCalling instance
+                 * @type {{
+                 *   (properties: E2E.Message.Call.ReasonForCalling.$Shape): E2E.Message.Call.ReasonForCalling & E2E.Message.Call.ReasonForCalling.$Shape;
+                 *   (properties?: E2E.Message.Call.ReasonForCalling.$Properties): E2E.Message.Call.ReasonForCalling;
+                 * }}
+                 */
+                ReasonForCalling.create = function(properties) {
+                    return new ReasonForCalling(properties);
+                };
+
+                /**
+                 * Encodes the specified ReasonForCalling message. Does not implicitly {@link E2E.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @function encode
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {E2E.Message.Call.ReasonForCalling.$Properties} message ReasonForCalling message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                ReasonForCalling.encode = function (message, writer, _depth) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    if (message.callId != null && $Object.hasOwnProperty.call(message, "callId"))
+                        writer.uint32(/* id 1, wireType 2 =*/10).string(message.callId);
+                    if (message.revision != null && $Object.hasOwnProperty.call(message, "revision"))
+                        writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.revision);
+                    if (message.reason != null && $Object.hasOwnProperty.call(message, "reason"))
+                        writer.uint32(/* id 3, wireType 2 =*/26).string(message.reason);
+                    if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                        for (var i = 0; i < message.$unknowns.length; ++i)
+                            writer.raw(message.$unknowns[i]);
+                    return writer;
+                };
+
+                /**
+                 * Encodes the specified ReasonForCalling message, length delimited. Does not implicitly {@link E2E.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @function encodeDelimited
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {E2E.Message.Call.ReasonForCalling.$Properties} message ReasonForCalling message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                ReasonForCalling.encodeDelimited = function(message, writer) {
+                    return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+                };
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer.
+                 * @function decode
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @param {number} [length] Message length if known beforehand
+                 * @returns {E2E.Message.Call.ReasonForCalling & E2E.Message.Call.ReasonForCalling.$Shape} ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                ReasonForCalling.decode = function (reader, length, _end, _depth, _target) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $Reader.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var end, message;
+                    if (length === $undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw $RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = _target || new $root.E2E.Message.Call.ReasonForCalling();
+                    while (reader.pos < end) {
+                        var start = reader.pos;
+                        var tag = reader.tag();
+                        if (tag === _end) {
+                            _end = $undefined;
+                            break;
+                        }
+                        var wireType = tag & 7;
+                        switch (tag >>>= 3) {
+                        case 1: {
+                                if (wireType !== 2)
+                                    break;
+                                message.callId = reader.stringVerify();
+                                message._callId = "callId";
+                                continue;
+                            }
+                        case 2: {
+                                if (wireType !== 0)
+                                    break;
+                                message.revision = reader.uint32();
+                                message._revision = "revision";
+                                continue;
+                            }
+                        case 3: {
+                                if (wireType !== 2)
+                                    break;
+                                message.reason = reader.stringVerify();
+                                message._reason = "reason";
+                                continue;
+                            }
+                        }
+                        reader.skipType(wireType, _depth, tag);
+                        if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                    }
+                    if (length !== $undefined) {
+                        if (reader.pos !== end)
+                            throw $RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    if (_end !== $undefined)
+                        throw $Error("missing end group");
+                    return message;
+                };
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer, length delimited.
+                 * @function decodeDelimited
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @returns {E2E.Message.Call.ReasonForCalling & E2E.Message.Call.ReasonForCalling.$Shape} ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                ReasonForCalling.decodeDelimited = function(reader) {
+                    if (!(reader instanceof $Reader))
+                        reader = new $Reader(reader);
+                    return this.decode(reader, reader.size());
+                };
+
+                /**
+                 * Verifies a ReasonForCalling message.
+                 * @function verify
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {Object.<string,*>} message Plain object to verify
+                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                 */
+                ReasonForCalling.verify = function (message, _depth) {
+                    if (typeof message !== "object" || message === null)
+                        return "object expected";
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        return "max depth exceeded";
+                    var properties = {};
+                    if (message.callId != null && $Object.hasOwnProperty.call(message, "callId")) {
+                        properties._callId = 1;
+                        if (!$util.isString(message.callId))
+                            return "callId: string expected";
+                    }
+                    if (message.revision != null && $Object.hasOwnProperty.call(message, "revision")) {
+                        properties._revision = 1;
+                        if (!$util.isInteger(message.revision))
+                            return "revision: integer expected";
+                    }
+                    if (message.reason != null && $Object.hasOwnProperty.call(message, "reason")) {
+                        properties._reason = 1;
+                        if (!$util.isString(message.reason))
+                            return "reason: string expected";
+                    }
+                    return null;
+                };
+
+                /**
+                 * Creates a ReasonForCalling message from a plain object. Also converts values to their respective internal types.
+                 * @function fromObject
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {Object.<string,*>} object Plain object
+                 * @returns {E2E.Message.Call.ReasonForCalling} ReasonForCalling
+                 */
+                ReasonForCalling.fromObject = function (object, _depth) {
+                    if (object instanceof $root.E2E.Message.Call.ReasonForCalling)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw $TypeError(".E2E.Message.Call.ReasonForCalling: object expected");
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var message = new $root.E2E.Message.Call.ReasonForCalling();
+                    if (object.callId != null)
+                        message.callId = $String(object.callId);
+                    if (object.revision != null)
+                        message.revision = object.revision >>> 0;
+                    if (object.reason != null)
+                        message.reason = $String(object.reason);
+                    return message;
+                };
+
+                /**
+                 * Creates a plain object from a ReasonForCalling message. Also converts values to other types if specified.
+                 * @function toObject
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {E2E.Message.Call.ReasonForCalling} message ReasonForCalling
+                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                 * @returns {Object.<string,*>} Plain object
+                 */
+                ReasonForCalling.toObject = function (message, options, _depth) {
+                    if (!options)
+                        options = {};
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var object = {};
+                    if (message.callId != null && $Object.hasOwnProperty.call(message, "callId"))
+                        object.callId = message.callId;
+                    if (message.revision != null && $Object.hasOwnProperty.call(message, "revision"))
+                        object.revision = message.revision;
+                    if (message.reason != null && $Object.hasOwnProperty.call(message, "reason"))
+                        object.reason = message.reason;
+                    return object;
+                };
+
+                /**
+                 * Converts this ReasonForCalling to JSON.
+                 * @function toJSON
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @instance
+                 * @returns {Object.<string,*>} JSON object
+                 */
+                ReasonForCalling.prototype.toJSON = function() {
+                    return ReasonForCalling.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                /**
+                 * Gets the type url for ReasonForCalling
+                 * @function getTypeUrl
+                 * @memberof E2E.Message.Call.ReasonForCalling
+                 * @static
+                 * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+                 * @returns {string} The type url
+                 */
+                ReasonForCalling.getTypeUrl = function(prefix) {
+                    if (prefix === $undefined)
+                        prefix = "type.googleapis.com";
+                    return prefix + "/E2E.Message.Call.ReasonForCalling";
+                };
+
+                return ReasonForCalling;
+            })();
 
             return Call;
         })();
