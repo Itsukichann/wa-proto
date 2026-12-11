@@ -2278,6 +2278,7 @@ message Message {
         optional LocalChatState localChatState = 1;
         optional WelcomeTrigger welcomeTrigger = 2;
         optional AICommon.BotAgentMetadata botAgentMetadata = 3;
+        optional uint32 activationVariant = 4;
         enum LocalChatState {
             EMPTY = 0;
             NON_EMPTY = 1;

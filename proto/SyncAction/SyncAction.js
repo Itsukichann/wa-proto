@@ -1231,6 +1231,7 @@ $root.SyncAction = (function() {
          * @property {SyncAction.SyncActionValue.SharedDeviceSecretAction.$Properties|null} [sharedDeviceSecretAction] SyncActionValue sharedDeviceSecretAction
          * @property {SyncAction.SyncActionValue.HatchCVMSecretAction.$Properties|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
          * @property {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
+         * @property {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties|null} [teeClusterAssignmentAction] SyncActionValue teeClusterAssignmentAction
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -1338,6 +1339,7 @@ $root.SyncAction = (function() {
          *   sharedDeviceSecretAction?: SyncAction.SyncActionValue.SharedDeviceSecretAction.$Shape|null;
          *   hatchCvmSecretAction?: SyncAction.SyncActionValue.HatchCVMSecretAction.$Shape|null;
          *   businessFolderChatPreferenceAction?: SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
+         *   teeClusterAssignmentAction?: SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} SyncAction.SyncActionValue.$Shape
          */
@@ -2101,6 +2103,14 @@ $root.SyncAction = (function() {
          */
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
 
+        /**
+         * SyncActionValue teeClusterAssignmentAction.
+         * @member {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties|null|undefined} teeClusterAssignmentAction
+         * @memberof SyncAction.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.teeClusterAssignmentAction = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -2662,6 +2672,12 @@ $root.SyncAction = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_teeClusterAssignmentAction", {
+            get: $util.oneOfGetter($oneOfFields = ["teeClusterAssignmentAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -2880,6 +2896,8 @@ $root.SyncAction = (function() {
                 $root.SyncAction.SyncActionValue.HatchCVMSecretAction.encode(message.hatchCvmSecretAction, writer.uint32(/* id 101, wireType 2 =*/810).fork(), _depth + 1).ldelim();
             if (message.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
                 $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork(), _depth + 1).ldelim();
+            if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
+                $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.encode(message.teeClusterAssignmentAction, writer.uint32(/* id 103, wireType 2 =*/826).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -3586,6 +3604,13 @@ $root.SyncAction = (function() {
                             break;
                         message.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.decode(reader, reader.size(), $undefined, _depth + 1, message.businessFolderChatPreferenceAction);
                         message._businessFolderChatPreferenceAction = "businessFolderChatPreferenceAction";
+                        continue;
+                    }
+                case 103: {
+                        if (wireType !== 2)
+                            break;
+                        message.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.decode(reader, reader.size(), $undefined, _depth + 1, message.teeClusterAssignmentAction);
+                        message._teeClusterAssignmentAction = "teeClusterAssignmentAction";
                         continue;
                     }
                 }
@@ -4378,6 +4403,14 @@ $root.SyncAction = (function() {
                         return "businessFolderChatPreferenceAction." + error;
                 }
             }
+            if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction")) {
+                properties._teeClusterAssignmentAction = 1;
+                {
+                    var error = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify(message.teeClusterAssignmentAction, _depth + 1);
+                    if (error)
+                        return "teeClusterAssignmentAction." + error;
+                }
+            }
             return null;
         };
 
@@ -4868,6 +4901,11 @@ $root.SyncAction = (function() {
                     throw $TypeError(".SyncAction.SyncActionValue.businessFolderChatPreferenceAction: object expected");
                 message.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(object.businessFolderChatPreferenceAction, _depth + 1);
             }
+            if (object.teeClusterAssignmentAction != null) {
+                if (!$util.isObject(object.teeClusterAssignmentAction))
+                    throw $TypeError(".SyncAction.SyncActionValue.teeClusterAssignmentAction: object expected");
+                message.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.fromObject(object.teeClusterAssignmentAction, _depth + 1);
+            }
             return message;
         };
 
@@ -5079,6 +5117,8 @@ $root.SyncAction = (function() {
                 object.hatchCvmSecretAction = $root.SyncAction.SyncActionValue.HatchCVMSecretAction.toObject(message.hatchCvmSecretAction, options, _depth + 1);
             if (message.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
                 object.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options, _depth + 1);
+            if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
+                object.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.toObject(message.teeClusterAssignmentAction, options, _depth + 1);
             return object;
         };
 
@@ -37471,6 +37511,360 @@ $root.SyncAction = (function() {
             return SyncActionMessageRange;
         })();
 
+        SyncActionValue.TeeClusterAssignmentAction = (function() {
+
+            /**
+             * Properties of a TeeClusterAssignmentAction.
+             * @typedef {Object} SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties
+             * @property {Uint8Array|null} [clusterId] TeeClusterAssignmentAction clusterId
+             * @property {Uint8Array|null} [membershipPublicKey] TeeClusterAssignmentAction membershipPublicKey
+             * @property {string|null} [tier] TeeClusterAssignmentAction tier
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a TeeClusterAssignmentAction.
+             * @memberof SyncAction.SyncActionValue
+             * @interface ITeeClusterAssignmentAction
+             * @augments SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties
+             * @deprecated Use SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties instead.
+             */
+
+            /**
+             * Shape of a TeeClusterAssignmentAction.
+             * @typedef {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties} SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape
+             */
+
+            /**
+             * Constructs a new TeeClusterAssignmentAction.
+             * @memberof SyncAction.SyncActionValue
+             * @classdesc Represents a TeeClusterAssignmentAction.
+             * @constructor
+             * @param {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var TeeClusterAssignmentAction = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * TeeClusterAssignmentAction clusterId.
+             * @member {Uint8Array|null|undefined} clusterId
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.clusterId = null;
+
+            /**
+             * TeeClusterAssignmentAction membershipPublicKey.
+             * @member {Uint8Array|null|undefined} membershipPublicKey
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.membershipPublicKey = null;
+
+            /**
+             * TeeClusterAssignmentAction tier.
+             * @member {string|null|undefined} tier
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.tier = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(TeeClusterAssignmentAction.prototype, "_clusterId", {
+                get: $util.oneOfGetter($oneOfFields = ["clusterId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(TeeClusterAssignmentAction.prototype, "_membershipPublicKey", {
+                get: $util.oneOfGetter($oneOfFields = ["membershipPublicKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(TeeClusterAssignmentAction.prototype, "_tier", {
+                get: $util.oneOfGetter($oneOfFields = ["tier"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new TeeClusterAssignmentAction instance using the specified properties.
+             * @function create
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties=} [properties] Properties to set
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction instance
+             * @type {{
+             *   (properties: SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape): SyncAction.SyncActionValue.TeeClusterAssignmentAction & SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape;
+             *   (properties?: SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties): SyncAction.SyncActionValue.TeeClusterAssignmentAction;
+             * }}
+             */
+            TeeClusterAssignmentAction.create = function(properties) {
+                return new TeeClusterAssignmentAction(properties);
+            };
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message. Does not implicitly {@link SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @function encode
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties} message TeeClusterAssignmentAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            TeeClusterAssignmentAction.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.clusterId != null && $Object.hasOwnProperty.call(message, "clusterId"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.clusterId);
+                if (message.membershipPublicKey != null && $Object.hasOwnProperty.call(message, "membershipPublicKey"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.membershipPublicKey);
+                if (message.tier != null && $Object.hasOwnProperty.call(message, "tier"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.tier);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties} message TeeClusterAssignmentAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            TeeClusterAssignmentAction.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction & SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape} TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            TeeClusterAssignmentAction.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            message.clusterId = reader.bytes();
+                            message._clusterId = "clusterId";
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            message.membershipPublicKey = reader.bytes();
+                            message._membershipPublicKey = "membershipPublicKey";
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.tier = reader.stringVerify();
+                            message._tier = "tier";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction & SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape} TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            TeeClusterAssignmentAction.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a TeeClusterAssignmentAction message.
+             * @function verify
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            TeeClusterAssignmentAction.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                var properties = {};
+                if (message.clusterId != null && $Object.hasOwnProperty.call(message, "clusterId")) {
+                    properties._clusterId = 1;
+                    if (!(message.clusterId && typeof message.clusterId.length === "number" || $util.isString(message.clusterId)))
+                        return "clusterId: buffer expected";
+                }
+                if (message.membershipPublicKey != null && $Object.hasOwnProperty.call(message, "membershipPublicKey")) {
+                    properties._membershipPublicKey = 1;
+                    if (!(message.membershipPublicKey && typeof message.membershipPublicKey.length === "number" || $util.isString(message.membershipPublicKey)))
+                        return "membershipPublicKey: buffer expected";
+                }
+                if (message.tier != null && $Object.hasOwnProperty.call(message, "tier")) {
+                    properties._tier = 1;
+                    if (!$util.isString(message.tier))
+                        return "tier: string expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a TeeClusterAssignmentAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             */
+            TeeClusterAssignmentAction.fromObject = function (object, _depth) {
+                if (object instanceof $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".SyncAction.SyncActionValue.TeeClusterAssignmentAction: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction();
+                if (object.clusterId != null)
+                    if (typeof object.clusterId === "string")
+                        $util.base64.decode(object.clusterId, message.clusterId = $util.newBuffer($util.base64.length(object.clusterId)), 0);
+                    else if (object.clusterId.length >= 0)
+                        message.clusterId = object.clusterId;
+                if (object.membershipPublicKey != null)
+                    if (typeof object.membershipPublicKey === "string")
+                        $util.base64.decode(object.membershipPublicKey, message.membershipPublicKey = $util.newBuffer($util.base64.length(object.membershipPublicKey)), 0);
+                    else if (object.membershipPublicKey.length >= 0)
+                        message.membershipPublicKey = object.membershipPublicKey;
+                if (object.tier != null)
+                    message.tier = $String(object.tier);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a TeeClusterAssignmentAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.TeeClusterAssignmentAction} message TeeClusterAssignmentAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            TeeClusterAssignmentAction.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (message.clusterId != null && $Object.hasOwnProperty.call(message, "clusterId"))
+                    object.clusterId = options.bytes === $String ? $util.base64.encode(message.clusterId, 0, message.clusterId.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.clusterId) : message.clusterId;
+                if (message.membershipPublicKey != null && $Object.hasOwnProperty.call(message, "membershipPublicKey"))
+                    object.membershipPublicKey = options.bytes === $String ? $util.base64.encode(message.membershipPublicKey, 0, message.membershipPublicKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.membershipPublicKey) : message.membershipPublicKey;
+                if (message.tier != null && $Object.hasOwnProperty.call(message, "tier"))
+                    object.tier = message.tier;
+                return object;
+            };
+
+            /**
+             * Converts this TeeClusterAssignmentAction to JSON.
+             * @function toJSON
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            TeeClusterAssignmentAction.prototype.toJSON = function() {
+                return TeeClusterAssignmentAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for TeeClusterAssignmentAction
+             * @function getTypeUrl
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            TeeClusterAssignmentAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/SyncAction.SyncActionValue.TeeClusterAssignmentAction";
+            };
+
+            return TeeClusterAssignmentAction;
+        })();
+
         SyncActionValue.ThreadPinAction = (function() {
 
             /**
@@ -43177,6 +43571,7 @@ $root.SyncAction = (function() {
      * @property {number} SHARED_DEVICE_SECRET_ACTION=100 SHARED_DEVICE_SECRET_ACTION value
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
      * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
+     * @property {number} TEE_CLUSTER_ASSIGNMENT_ACTION=103 TEE_CLUSTER_ASSIGNMENT_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -43279,6 +43674,7 @@ $root.SyncAction = (function() {
         values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
+        values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;

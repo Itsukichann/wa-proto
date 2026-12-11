@@ -44,14 +44,22 @@ message PairingRequest {
     optional bytes advSecret = 3;
 }
 
+message PrimaryPayload {
+    optional bytes primaryEphemeralIdentity = 16;
+    optional bytes shortcakeMessage2 = 17;
+}
+
 message PrimaryEphemeralIdentity {
     optional bytes publicKey = 1;
     optional bytes nonce = 2;
+    optional ShortcakeSuite selectedSuite = 3;
+    optional bool handoffSkip = 4;
 }
 
 message ProloguePayload {
     optional bytes companionEphemeralIdentity = 1;
     optional CompanionCommitment commitment = 2;
+    optional bytes shortcakeMessage1 = 3;
 }
 
 message CompanionCommitment {
@@ -62,6 +70,7 @@ message CompanionEphemeralIdentity {
     optional bytes publicKey = 1;
     optional DeviceProps.PlatformType deviceType = 2;
     optional string ref = 3;
+    optional ShortcakeSuite offeredSuite = 4;
 }
 
 message DeviceProps {
@@ -141,4 +150,8 @@ message DeviceProps {
         WAIL_ALEXA = 29;
         AUTOMOTIVE = 30;
     }
+}
+
+enum ShortcakeSuite {
+    XWING = 1;
 }

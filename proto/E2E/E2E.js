@@ -103850,6 +103850,7 @@ $root.E2E = (function() {
              * @property {E2E.Message.RequestWelcomeMessageMetadata.LocalChatState|null} [localChatState] RequestWelcomeMessageMetadata localChatState
              * @property {E2E.Message.RequestWelcomeMessageMetadata.WelcomeTrigger|null} [welcomeTrigger] RequestWelcomeMessageMetadata welcomeTrigger
              * @property {AICommon.BotAgentMetadata.$Properties|null} [botAgentMetadata] RequestWelcomeMessageMetadata botAgentMetadata
+             * @property {number|null} [activationVariant] RequestWelcomeMessageMetadata activationVariant
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -103905,6 +103906,14 @@ $root.E2E = (function() {
              */
             RequestWelcomeMessageMetadata.prototype.botAgentMetadata = null;
 
+            /**
+             * RequestWelcomeMessageMetadata activationVariant.
+             * @member {number|null|undefined} activationVariant
+             * @memberof E2E.Message.RequestWelcomeMessageMetadata
+             * @instance
+             */
+            RequestWelcomeMessageMetadata.prototype.activationVariant = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -103923,6 +103932,12 @@ $root.E2E = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(RequestWelcomeMessageMetadata.prototype, "_botAgentMetadata", {
                 get: $util.oneOfGetter($oneOfFields = ["botAgentMetadata"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(RequestWelcomeMessageMetadata.prototype, "_activationVariant", {
+                get: $util.oneOfGetter($oneOfFields = ["activationVariant"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -103964,6 +103979,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int32(message.welcomeTrigger);
                 if (message.botAgentMetadata != null && $Object.hasOwnProperty.call(message, "botAgentMetadata"))
                     $root.AICommon.BotAgentMetadata.encode(message.botAgentMetadata, writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
+                if (message.activationVariant != null && $Object.hasOwnProperty.call(message, "activationVariant"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.activationVariant);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -104042,6 +104059,13 @@ $root.E2E = (function() {
                             message._botAgentMetadata = "botAgentMetadata";
                             continue;
                         }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.activationVariant = reader.uint32();
+                            message._activationVariant = "activationVariant";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -104109,6 +104133,11 @@ $root.E2E = (function() {
                             return "botAgentMetadata." + error;
                     }
                 }
+                if (message.activationVariant != null && $Object.hasOwnProperty.call(message, "activationVariant")) {
+                    properties._activationVariant = 1;
+                    if (!$util.isInteger(message.activationVariant))
+                        return "activationVariant: integer expected";
+                }
                 return null;
             };
 
@@ -104165,6 +104194,8 @@ $root.E2E = (function() {
                         throw $TypeError(".E2E.Message.RequestWelcomeMessageMetadata.botAgentMetadata: object expected");
                     message.botAgentMetadata = $root.AICommon.BotAgentMetadata.fromObject(object.botAgentMetadata, _depth + 1);
                 }
+                if (object.activationVariant != null)
+                    message.activationVariant = object.activationVariant >>> 0;
                 return message;
             };
 
@@ -104191,6 +104222,8 @@ $root.E2E = (function() {
                     object.welcomeTrigger = options.enums === $String ? $root.E2E.Message.RequestWelcomeMessageMetadata.WelcomeTrigger[message.welcomeTrigger] === $undefined ? message.welcomeTrigger : $root.E2E.Message.RequestWelcomeMessageMetadata.WelcomeTrigger[message.welcomeTrigger] : message.welcomeTrigger;
                 if (message.botAgentMetadata != null && $Object.hasOwnProperty.call(message, "botAgentMetadata"))
                     object.botAgentMetadata = $root.AICommon.BotAgentMetadata.toObject(message.botAgentMetadata, options, _depth + 1);
+                if (message.activationVariant != null && $Object.hasOwnProperty.call(message, "activationVariant"))
+                    object.activationVariant = message.activationVariant;
                 return object;
             };
 
@@ -174172,6 +174205,327 @@ $root.CompanionReg = (function() {
         return PairingRequest;
     })();
 
+    CompanionReg.PrimaryPayload = (function() {
+
+        /**
+         * Properties of a PrimaryPayload.
+         * @typedef {Object} CompanionReg.PrimaryPayload.$Properties
+         * @property {Uint8Array|null} [primaryEphemeralIdentity] PrimaryPayload primaryEphemeralIdentity
+         * @property {Uint8Array|null} [shortcakeMessage2] PrimaryPayload shortcakeMessage2
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a PrimaryPayload.
+         * @memberof CompanionReg
+         * @interface IPrimaryPayload
+         * @augments CompanionReg.PrimaryPayload.$Properties
+         * @deprecated Use CompanionReg.PrimaryPayload.$Properties instead.
+         */
+
+        /**
+         * Shape of a PrimaryPayload.
+         * @typedef {CompanionReg.PrimaryPayload.$Properties} CompanionReg.PrimaryPayload.$Shape
+         */
+
+        /**
+         * Constructs a new PrimaryPayload.
+         * @memberof CompanionReg
+         * @classdesc Represents a PrimaryPayload.
+         * @constructor
+         * @param {CompanionReg.PrimaryPayload.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        var PrimaryPayload = function (properties) {
+            if (properties)
+                for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * PrimaryPayload primaryEphemeralIdentity.
+         * @member {Uint8Array|null|undefined} primaryEphemeralIdentity
+         * @memberof CompanionReg.PrimaryPayload
+         * @instance
+         */
+        PrimaryPayload.prototype.primaryEphemeralIdentity = null;
+
+        /**
+         * PrimaryPayload shortcakeMessage2.
+         * @member {Uint8Array|null|undefined} shortcakeMessage2
+         * @memberof CompanionReg.PrimaryPayload
+         * @instance
+         */
+        PrimaryPayload.prototype.shortcakeMessage2 = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PrimaryPayload.prototype, "_primaryEphemeralIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryEphemeralIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PrimaryPayload.prototype, "_shortcakeMessage2", {
+            get: $util.oneOfGetter($oneOfFields = ["shortcakeMessage2"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new PrimaryPayload instance using the specified properties.
+         * @function create
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {CompanionReg.PrimaryPayload.$Properties=} [properties] Properties to set
+         * @returns {CompanionReg.PrimaryPayload} PrimaryPayload instance
+         * @type {{
+         *   (properties: CompanionReg.PrimaryPayload.$Shape): CompanionReg.PrimaryPayload & CompanionReg.PrimaryPayload.$Shape;
+         *   (properties?: CompanionReg.PrimaryPayload.$Properties): CompanionReg.PrimaryPayload;
+         * }}
+         */
+        PrimaryPayload.create = function(properties) {
+            return new PrimaryPayload(properties);
+        };
+
+        /**
+         * Encodes the specified PrimaryPayload message. Does not implicitly {@link CompanionReg.PrimaryPayload.verify|verify} messages.
+         * @function encode
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {CompanionReg.PrimaryPayload.$Properties} message PrimaryPayload message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PrimaryPayload.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.primaryEphemeralIdentity != null && $Object.hasOwnProperty.call(message, "primaryEphemeralIdentity"))
+                writer.uint32(/* id 16, wireType 2 =*/130).bytes(message.primaryEphemeralIdentity);
+            if (message.shortcakeMessage2 != null && $Object.hasOwnProperty.call(message, "shortcakeMessage2"))
+                writer.uint32(/* id 17, wireType 2 =*/138).bytes(message.shortcakeMessage2);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (var i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PrimaryPayload message, length delimited. Does not implicitly {@link CompanionReg.PrimaryPayload.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {CompanionReg.PrimaryPayload.$Properties} message PrimaryPayload message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PrimaryPayload.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer.
+         * @function decode
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {CompanionReg.PrimaryPayload & CompanionReg.PrimaryPayload.$Shape} PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PrimaryPayload.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            var end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.CompanionReg.PrimaryPayload();
+            while (reader.pos < end) {
+                var start = reader.pos;
+                var tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                var wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 16: {
+                        if (wireType !== 2)
+                            break;
+                        message.primaryEphemeralIdentity = reader.bytes();
+                        message._primaryEphemeralIdentity = "primaryEphemeralIdentity";
+                        continue;
+                    }
+                case 17: {
+                        if (wireType !== 2)
+                            break;
+                        message.shortcakeMessage2 = reader.bytes();
+                        message._shortcakeMessage2 = "shortcakeMessage2";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {CompanionReg.PrimaryPayload & CompanionReg.PrimaryPayload.$Shape} PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PrimaryPayload.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a PrimaryPayload message.
+         * @function verify
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PrimaryPayload.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            var properties = {};
+            if (message.primaryEphemeralIdentity != null && $Object.hasOwnProperty.call(message, "primaryEphemeralIdentity")) {
+                properties._primaryEphemeralIdentity = 1;
+                if (!(message.primaryEphemeralIdentity && typeof message.primaryEphemeralIdentity.length === "number" || $util.isString(message.primaryEphemeralIdentity)))
+                    return "primaryEphemeralIdentity: buffer expected";
+            }
+            if (message.shortcakeMessage2 != null && $Object.hasOwnProperty.call(message, "shortcakeMessage2")) {
+                properties._shortcakeMessage2 = 1;
+                if (!(message.shortcakeMessage2 && typeof message.shortcakeMessage2.length === "number" || $util.isString(message.shortcakeMessage2)))
+                    return "shortcakeMessage2: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PrimaryPayload message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {CompanionReg.PrimaryPayload} PrimaryPayload
+         */
+        PrimaryPayload.fromObject = function (object, _depth) {
+            if (object instanceof $root.CompanionReg.PrimaryPayload)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".CompanionReg.PrimaryPayload: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var message = new $root.CompanionReg.PrimaryPayload();
+            if (object.primaryEphemeralIdentity != null)
+                if (typeof object.primaryEphemeralIdentity === "string")
+                    $util.base64.decode(object.primaryEphemeralIdentity, message.primaryEphemeralIdentity = $util.newBuffer($util.base64.length(object.primaryEphemeralIdentity)), 0);
+                else if (object.primaryEphemeralIdentity.length >= 0)
+                    message.primaryEphemeralIdentity = object.primaryEphemeralIdentity;
+            if (object.shortcakeMessage2 != null)
+                if (typeof object.shortcakeMessage2 === "string")
+                    $util.base64.decode(object.shortcakeMessage2, message.shortcakeMessage2 = $util.newBuffer($util.base64.length(object.shortcakeMessage2)), 0);
+                else if (object.shortcakeMessage2.length >= 0)
+                    message.shortcakeMessage2 = object.shortcakeMessage2;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PrimaryPayload message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {CompanionReg.PrimaryPayload} message PrimaryPayload
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PrimaryPayload.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            var object = {};
+            if (message.primaryEphemeralIdentity != null && $Object.hasOwnProperty.call(message, "primaryEphemeralIdentity"))
+                object.primaryEphemeralIdentity = options.bytes === $String ? $util.base64.encode(message.primaryEphemeralIdentity, 0, message.primaryEphemeralIdentity.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.primaryEphemeralIdentity) : message.primaryEphemeralIdentity;
+            if (message.shortcakeMessage2 != null && $Object.hasOwnProperty.call(message, "shortcakeMessage2"))
+                object.shortcakeMessage2 = options.bytes === $String ? $util.base64.encode(message.shortcakeMessage2, 0, message.shortcakeMessage2.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.shortcakeMessage2) : message.shortcakeMessage2;
+            return object;
+        };
+
+        /**
+         * Converts this PrimaryPayload to JSON.
+         * @function toJSON
+         * @memberof CompanionReg.PrimaryPayload
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PrimaryPayload.prototype.toJSON = function() {
+            return PrimaryPayload.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for PrimaryPayload
+         * @function getTypeUrl
+         * @memberof CompanionReg.PrimaryPayload
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        PrimaryPayload.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/CompanionReg.PrimaryPayload";
+        };
+
+        return PrimaryPayload;
+    })();
+
     CompanionReg.PrimaryEphemeralIdentity = (function() {
 
         /**
@@ -174179,6 +174533,8 @@ $root.CompanionReg = (function() {
          * @typedef {Object} CompanionReg.PrimaryEphemeralIdentity.$Properties
          * @property {Uint8Array|null} [publicKey] PrimaryEphemeralIdentity publicKey
          * @property {Uint8Array|null} [nonce] PrimaryEphemeralIdentity nonce
+         * @property {CompanionReg.ShortcakeSuite|null} [selectedSuite] PrimaryEphemeralIdentity selectedSuite
+         * @property {boolean|null} [handoffSkip] PrimaryEphemeralIdentity handoffSkip
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -174226,6 +174582,22 @@ $root.CompanionReg = (function() {
          */
         PrimaryEphemeralIdentity.prototype.nonce = null;
 
+        /**
+         * PrimaryEphemeralIdentity selectedSuite.
+         * @member {CompanionReg.ShortcakeSuite|null|undefined} selectedSuite
+         * @memberof CompanionReg.PrimaryEphemeralIdentity
+         * @instance
+         */
+        PrimaryEphemeralIdentity.prototype.selectedSuite = null;
+
+        /**
+         * PrimaryEphemeralIdentity handoffSkip.
+         * @member {boolean|null|undefined} handoffSkip
+         * @memberof CompanionReg.PrimaryEphemeralIdentity
+         * @instance
+         */
+        PrimaryEphemeralIdentity.prototype.handoffSkip = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -174238,6 +174610,18 @@ $root.CompanionReg = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_nonce", {
             get: $util.oneOfGetter($oneOfFields = ["nonce"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_selectedSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["selectedSuite"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_handoffSkip", {
+            get: $util.oneOfGetter($oneOfFields = ["handoffSkip"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -174277,6 +174661,10 @@ $root.CompanionReg = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.publicKey);
             if (message.nonce != null && $Object.hasOwnProperty.call(message, "nonce"))
                 writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.nonce);
+            if (message.selectedSuite != null && $Object.hasOwnProperty.call(message, "selectedSuite"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.selectedSuite);
+            if (message.handoffSkip != null && $Object.hasOwnProperty.call(message, "handoffSkip"))
+                writer.uint32(/* id 4, wireType 0 =*/32).bool(message.handoffSkip);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -174314,7 +174702,7 @@ $root.CompanionReg = (function() {
                 _depth = 0;
             if (_depth > $Reader.recursionLimit)
                 throw $Error("max depth exceeded");
-            var end, message;
+            var end, message, value;
             if (length === $undefined)
                 end = reader.len;
             else {
@@ -174346,6 +174734,20 @@ $root.CompanionReg = (function() {
                             break;
                         message.nonce = reader.bytes();
                         message._nonce = "nonce";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.selectedSuite = reader.int32();
+                        message._selectedSuite = "selectedSuite";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.handoffSkip = reader.bool();
+                        message._handoffSkip = "handoffSkip";
                         continue;
                     }
                 }
@@ -174407,6 +174809,16 @@ $root.CompanionReg = (function() {
                 if (!(message.nonce && typeof message.nonce.length === "number" || $util.isString(message.nonce)))
                     return "nonce: buffer expected";
             }
+            if (message.selectedSuite != null && $Object.hasOwnProperty.call(message, "selectedSuite")) {
+                properties._selectedSuite = 1;
+                if (typeof message.selectedSuite !== "number" || (message.selectedSuite | 0) !== message.selectedSuite)
+                    return "selectedSuite: enum value expected";
+            }
+            if (message.handoffSkip != null && $Object.hasOwnProperty.call(message, "handoffSkip")) {
+                properties._handoffSkip = 1;
+                if (typeof message.handoffSkip !== "boolean")
+                    return "handoffSkip: boolean expected";
+            }
             return null;
         };
 
@@ -174438,6 +174850,17 @@ $root.CompanionReg = (function() {
                     $util.base64.decode(object.nonce, message.nonce = $util.newBuffer($util.base64.length(object.nonce)), 0);
                 else if (object.nonce.length >= 0)
                     message.nonce = object.nonce;
+            switch (object.selectedSuite) {
+            case "XWING":
+            case 1:
+                message.selectedSuite = 1;
+                break;
+            default:
+                if (typeof object.selectedSuite === "number" && (object.selectedSuite | 0) === object.selectedSuite)
+                    message.selectedSuite = object.selectedSuite;
+            }
+            if (object.handoffSkip != null)
+                message.handoffSkip = $Boolean(object.handoffSkip);
             return message;
         };
 
@@ -174462,6 +174885,10 @@ $root.CompanionReg = (function() {
                 object.publicKey = options.bytes === $String ? $util.base64.encode(message.publicKey, 0, message.publicKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.publicKey) : message.publicKey;
             if (message.nonce != null && $Object.hasOwnProperty.call(message, "nonce"))
                 object.nonce = options.bytes === $String ? $util.base64.encode(message.nonce, 0, message.nonce.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.nonce) : message.nonce;
+            if (message.selectedSuite != null && $Object.hasOwnProperty.call(message, "selectedSuite"))
+                object.selectedSuite = options.enums === $String ? $root.CompanionReg.ShortcakeSuite[message.selectedSuite] === $undefined ? message.selectedSuite : $root.CompanionReg.ShortcakeSuite[message.selectedSuite] : message.selectedSuite;
+            if (message.handoffSkip != null && $Object.hasOwnProperty.call(message, "handoffSkip"))
+                object.handoffSkip = message.handoffSkip;
             return object;
         };
 
@@ -174500,6 +174927,7 @@ $root.CompanionReg = (function() {
          * @typedef {Object} CompanionReg.ProloguePayload.$Properties
          * @property {Uint8Array|null} [companionEphemeralIdentity] ProloguePayload companionEphemeralIdentity
          * @property {CompanionReg.CompanionCommitment.$Properties|null} [commitment] ProloguePayload commitment
+         * @property {Uint8Array|null} [shortcakeMessage1] ProloguePayload shortcakeMessage1
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -174547,6 +174975,14 @@ $root.CompanionReg = (function() {
          */
         ProloguePayload.prototype.commitment = null;
 
+        /**
+         * ProloguePayload shortcakeMessage1.
+         * @member {Uint8Array|null|undefined} shortcakeMessage1
+         * @memberof CompanionReg.ProloguePayload
+         * @instance
+         */
+        ProloguePayload.prototype.shortcakeMessage1 = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -174559,6 +174995,12 @@ $root.CompanionReg = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(ProloguePayload.prototype, "_commitment", {
             get: $util.oneOfGetter($oneOfFields = ["commitment"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ProloguePayload.prototype, "_shortcakeMessage1", {
+            get: $util.oneOfGetter($oneOfFields = ["shortcakeMessage1"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -174598,6 +175040,8 @@ $root.CompanionReg = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.companionEphemeralIdentity);
             if (message.commitment != null && $Object.hasOwnProperty.call(message, "commitment"))
                 $root.CompanionReg.CompanionCommitment.encode(message.commitment, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.shortcakeMessage1 != null && $Object.hasOwnProperty.call(message, "shortcakeMessage1"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.shortcakeMessage1);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -174669,6 +175113,13 @@ $root.CompanionReg = (function() {
                         message._commitment = "commitment";
                         continue;
                     }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.shortcakeMessage1 = reader.bytes();
+                        message._shortcakeMessage1 = "shortcakeMessage1";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -174731,6 +175182,11 @@ $root.CompanionReg = (function() {
                         return "commitment." + error;
                 }
             }
+            if (message.shortcakeMessage1 != null && $Object.hasOwnProperty.call(message, "shortcakeMessage1")) {
+                properties._shortcakeMessage1 = 1;
+                if (!(message.shortcakeMessage1 && typeof message.shortcakeMessage1.length === "number" || $util.isString(message.shortcakeMessage1)))
+                    return "shortcakeMessage1: buffer expected";
+            }
             return null;
         };
 
@@ -174762,6 +175218,11 @@ $root.CompanionReg = (function() {
                     throw $TypeError(".CompanionReg.ProloguePayload.commitment: object expected");
                 message.commitment = $root.CompanionReg.CompanionCommitment.fromObject(object.commitment, _depth + 1);
             }
+            if (object.shortcakeMessage1 != null)
+                if (typeof object.shortcakeMessage1 === "string")
+                    $util.base64.decode(object.shortcakeMessage1, message.shortcakeMessage1 = $util.newBuffer($util.base64.length(object.shortcakeMessage1)), 0);
+                else if (object.shortcakeMessage1.length >= 0)
+                    message.shortcakeMessage1 = object.shortcakeMessage1;
             return message;
         };
 
@@ -174786,6 +175247,8 @@ $root.CompanionReg = (function() {
                 object.companionEphemeralIdentity = options.bytes === $String ? $util.base64.encode(message.companionEphemeralIdentity, 0, message.companionEphemeralIdentity.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionEphemeralIdentity) : message.companionEphemeralIdentity;
             if (message.commitment != null && $Object.hasOwnProperty.call(message, "commitment"))
                 object.commitment = $root.CompanionReg.CompanionCommitment.toObject(message.commitment, options, _depth + 1);
+            if (message.shortcakeMessage1 != null && $Object.hasOwnProperty.call(message, "shortcakeMessage1"))
+                object.shortcakeMessage1 = options.bytes === $String ? $util.base64.encode(message.shortcakeMessage1, 0, message.shortcakeMessage1.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.shortcakeMessage1) : message.shortcakeMessage1;
             return object;
         };
 
@@ -175110,6 +175573,7 @@ $root.CompanionReg = (function() {
          * @property {Uint8Array|null} [publicKey] CompanionEphemeralIdentity publicKey
          * @property {CompanionReg.DeviceProps.PlatformType|null} [deviceType] CompanionEphemeralIdentity deviceType
          * @property {string|null} [ref] CompanionEphemeralIdentity ref
+         * @property {CompanionReg.ShortcakeSuite|null} [offeredSuite] CompanionEphemeralIdentity offeredSuite
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -175165,6 +175629,14 @@ $root.CompanionReg = (function() {
          */
         CompanionEphemeralIdentity.prototype.ref = null;
 
+        /**
+         * CompanionEphemeralIdentity offeredSuite.
+         * @member {CompanionReg.ShortcakeSuite|null|undefined} offeredSuite
+         * @memberof CompanionReg.CompanionEphemeralIdentity
+         * @instance
+         */
+        CompanionEphemeralIdentity.prototype.offeredSuite = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -175183,6 +175655,12 @@ $root.CompanionReg = (function() {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(CompanionEphemeralIdentity.prototype, "_ref", {
             get: $util.oneOfGetter($oneOfFields = ["ref"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(CompanionEphemeralIdentity.prototype, "_offeredSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["offeredSuite"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -175224,6 +175702,8 @@ $root.CompanionReg = (function() {
                 writer.uint32(/* id 2, wireType 0 =*/16).int32(message.deviceType);
             if (message.ref != null && $Object.hasOwnProperty.call(message, "ref"))
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.ref);
+            if (message.offeredSuite != null && $Object.hasOwnProperty.call(message, "offeredSuite"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.offeredSuite);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -175302,6 +175782,13 @@ $root.CompanionReg = (function() {
                         message._ref = "ref";
                         continue;
                     }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.offeredSuite = reader.int32();
+                        message._offeredSuite = "offeredSuite";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -175365,6 +175852,11 @@ $root.CompanionReg = (function() {
                 properties._ref = 1;
                 if (!$util.isString(message.ref))
                     return "ref: string expected";
+            }
+            if (message.offeredSuite != null && $Object.hasOwnProperty.call(message, "offeredSuite")) {
+                properties._offeredSuite = 1;
+                if (typeof message.offeredSuite !== "number" || (message.offeredSuite | 0) !== message.offeredSuite)
+                    return "offeredSuite: enum value expected";
             }
             return null;
         };
@@ -175523,6 +176015,15 @@ $root.CompanionReg = (function() {
             }
             if (object.ref != null)
                 message.ref = $String(object.ref);
+            switch (object.offeredSuite) {
+            case "XWING":
+            case 1:
+                message.offeredSuite = 1;
+                break;
+            default:
+                if (typeof object.offeredSuite === "number" && (object.offeredSuite | 0) === object.offeredSuite)
+                    message.offeredSuite = object.offeredSuite;
+            }
             return message;
         };
 
@@ -175549,6 +176050,8 @@ $root.CompanionReg = (function() {
                 object.deviceType = options.enums === $String ? $root.CompanionReg.DeviceProps.PlatformType[message.deviceType] === $undefined ? message.deviceType : $root.CompanionReg.DeviceProps.PlatformType[message.deviceType] : message.deviceType;
             if (message.ref != null && $Object.hasOwnProperty.call(message, "ref"))
                 object.ref = message.ref;
+            if (message.offeredSuite != null && $Object.hasOwnProperty.call(message, "offeredSuite"))
+                object.offeredSuite = options.enums === $String ? $root.CompanionReg.ShortcakeSuite[message.offeredSuite] === $undefined ? message.offeredSuite : $root.CompanionReg.ShortcakeSuite[message.offeredSuite] : message.offeredSuite;
             return object;
         };
 
@@ -177832,6 +178335,18 @@ $root.CompanionReg = (function() {
         })();
 
         return DeviceProps;
+    })();
+
+    /**
+     * ShortcakeSuite enum.
+     * @name CompanionReg.ShortcakeSuite
+     * @enum {number}
+     * @property {number} XWING=1 XWING value
+     */
+    CompanionReg.ShortcakeSuite = (function() {
+        var valuesById = $Object.create(null), values = $Object.create(valuesById);
+        values[valuesById[1] = "XWING"] = 1;
+        return values;
     })();
 
     return CompanionReg;

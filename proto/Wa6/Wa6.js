@@ -4365,6 +4365,18 @@ $root.Wa6 = (function() {
                 case 41:
                     message.platform = 41;
                     break;
+                case "WAIL_ALEXA":
+                case 42:
+                    message.platform = 42;
+                    break;
+                case "WAIL_WAI":
+                case 43:
+                    message.platform = 43;
+                    break;
+                case "WAIL_WINDOWS":
+                case 44:
+                    message.platform = 44;
+                    break;
                 default:
                     if (typeof object.platform === "number" && (object.platform | 0) === object.platform)
                         message.platform = object.platform;
@@ -5063,6 +5075,9 @@ $root.Wa6 = (function() {
              * @property {number} WORK_ANDROID=39 WORK_ANDROID value
              * @property {number} WORK_IOS=40 WORK_IOS value
              * @property {number} AUTOMOTIVE=41 AUTOMOTIVE value
+             * @property {number} WAIL_ALEXA=42 WAIL_ALEXA value
+             * @property {number} WAIL_WAI=43 WAIL_WAI value
+             * @property {number} WAIL_WINDOWS=44 WAIL_WINDOWS value
              */
             UserAgent.Platform = (function() {
                 var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -5108,6 +5123,9 @@ $root.Wa6 = (function() {
                 values[valuesById[39] = "WORK_ANDROID"] = 39;
                 values[valuesById[40] = "WORK_IOS"] = 40;
                 values[valuesById[41] = "AUTOMOTIVE"] = 41;
+                values[valuesById[42] = "WAIL_ALEXA"] = 42;
+                values[valuesById[43] = "WAIL_WAI"] = 43;
+                values[valuesById[44] = "WAIL_WINDOWS"] = 44;
                 return values;
             })();
 
