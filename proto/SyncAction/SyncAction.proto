@@ -466,7 +466,7 @@ message SyncActionValue {
     }
     message MusicUserIdAction {
         optional string musicUserId = 1;
-        map<string, string> music_user_id_map = 2;
+        map<string, string> musicUserIdMap = 2;
     }
     message MuteAction {
         optional bool muted = 1;
