@@ -1232,6 +1232,7 @@ $root.SyncAction = (function() {
          * @property {SyncAction.SyncActionValue.HatchCVMSecretAction.$Properties|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
          * @property {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
          * @property {SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Properties|null} [teeClusterAssignmentAction] SyncActionValue teeClusterAssignmentAction
+         * @property {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null} [channelsFolderChatPreferenceAction] SyncActionValue channelsFolderChatPreferenceAction
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -1340,6 +1341,7 @@ $root.SyncAction = (function() {
          *   hatchCvmSecretAction?: SyncAction.SyncActionValue.HatchCVMSecretAction.$Shape|null;
          *   businessFolderChatPreferenceAction?: SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
          *   teeClusterAssignmentAction?: SyncAction.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
+         *   channelsFolderChatPreferenceAction?: SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} SyncAction.SyncActionValue.$Shape
          */
@@ -2111,6 +2113,14 @@ $root.SyncAction = (function() {
          */
         SyncActionValue.prototype.teeClusterAssignmentAction = null;
 
+        /**
+         * SyncActionValue channelsFolderChatPreferenceAction.
+         * @member {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null|undefined} channelsFolderChatPreferenceAction
+         * @memberof SyncAction.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -2678,6 +2688,12 @@ $root.SyncAction = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_channelsFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["channelsFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -2898,6 +2914,8 @@ $root.SyncAction = (function() {
                 $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork(), _depth + 1).ldelim();
             if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
                 $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.encode(message.teeClusterAssignmentAction, writer.uint32(/* id 103, wireType 2 =*/826).fork(), _depth + 1).ldelim();
+            if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
+                $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(message.channelsFolderChatPreferenceAction, writer.uint32(/* id 104, wireType 2 =*/834).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -3611,6 +3629,13 @@ $root.SyncAction = (function() {
                             break;
                         message.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.decode(reader, reader.size(), $undefined, _depth + 1, message.teeClusterAssignmentAction);
                         message._teeClusterAssignmentAction = "teeClusterAssignmentAction";
+                        continue;
+                    }
+                case 104: {
+                        if (wireType !== 2)
+                            break;
+                        message.channelsFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.decode(reader, reader.size(), $undefined, _depth + 1, message.channelsFolderChatPreferenceAction);
+                        message._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
                         continue;
                     }
                 }
@@ -4411,6 +4436,14 @@ $root.SyncAction = (function() {
                         return "teeClusterAssignmentAction." + error;
                 }
             }
+            if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction")) {
+                properties._channelsFolderChatPreferenceAction = 1;
+                {
+                    var error = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify(message.channelsFolderChatPreferenceAction, _depth + 1);
+                    if (error)
+                        return "channelsFolderChatPreferenceAction." + error;
+                }
+            }
             return null;
         };
 
@@ -4906,6 +4939,11 @@ $root.SyncAction = (function() {
                     throw $TypeError(".SyncAction.SyncActionValue.teeClusterAssignmentAction: object expected");
                 message.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.fromObject(object.teeClusterAssignmentAction, _depth + 1);
             }
+            if (object.channelsFolderChatPreferenceAction != null) {
+                if (!$util.isObject(object.channelsFolderChatPreferenceAction))
+                    throw $TypeError(".SyncAction.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
+                message.channelsFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(object.channelsFolderChatPreferenceAction, _depth + 1);
+            }
             return message;
         };
 
@@ -5119,6 +5157,8 @@ $root.SyncAction = (function() {
                 object.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options, _depth + 1);
             if (message.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
                 object.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.toObject(message.teeClusterAssignmentAction, options, _depth + 1);
+            if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
+                object.channelsFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(message.channelsFolderChatPreferenceAction, options, _depth + 1);
             return object;
         };
 
@@ -11415,6 +11455,319 @@ $root.SyncAction = (function() {
             };
 
             return CallLogAction;
+        })();
+
+        SyncActionValue.ChannelsFolderChatPreferenceAction = (function() {
+
+            /**
+             * Properties of a ChannelsFolderChatPreferenceAction.
+             * @typedef {Object} SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties
+             * @property {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null} [preference] ChannelsFolderChatPreferenceAction preference
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a ChannelsFolderChatPreferenceAction.
+             * @memberof SyncAction.SyncActionValue
+             * @interface IChannelsFolderChatPreferenceAction
+             * @augments SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties
+             * @deprecated Use SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties instead.
+             */
+
+            /**
+             * Shape of a ChannelsFolderChatPreferenceAction.
+             * @typedef {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties} SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape
+             */
+
+            /**
+             * Constructs a new ChannelsFolderChatPreferenceAction.
+             * @memberof SyncAction.SyncActionValue
+             * @classdesc Represents a ChannelsFolderChatPreferenceAction.
+             * @constructor
+             * @param {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var ChannelsFolderChatPreferenceAction = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * ChannelsFolderChatPreferenceAction preference.
+             * @member {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null|undefined} preference
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @instance
+             */
+            ChannelsFolderChatPreferenceAction.prototype.preference = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(ChannelsFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ChannelsFolderChatPreferenceAction instance using the specified properties.
+             * @function create
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties=} [properties] Properties to set
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction instance
+             * @type {{
+             *   (properties: SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape): SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction & SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+             *   (properties?: SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties): SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction;
+             * }}
+             */
+            ChannelsFolderChatPreferenceAction.create = function(properties) {
+                return new ChannelsFolderChatPreferenceAction(properties);
+            };
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message. Does not implicitly {@link SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @function encode
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties} message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChannelsFolderChatPreferenceAction.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.preference);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties} message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChannelsFolderChatPreferenceAction.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction & SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChannelsFolderChatPreferenceAction.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.preference = reader.int32();
+                            message._preference = "preference";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction & SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChannelsFolderChatPreferenceAction.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a ChannelsFolderChatPreferenceAction message.
+             * @function verify
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ChannelsFolderChatPreferenceAction.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                var properties = {};
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference")) {
+                    properties._preference = 1;
+                    if (typeof message.preference !== "number" || (message.preference | 0) !== message.preference)
+                        return "preference: enum value expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ChannelsFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction
+             */
+            ChannelsFolderChatPreferenceAction.fromObject = function (object, _depth) {
+                if (object instanceof $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                switch (object.preference) {
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    message.preference = 0;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY":
+                case 1:
+                    message.preference = 1;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS":
+                case 2:
+                    message.preference = 2;
+                    break;
+                default:
+                    if (typeof object.preference === "number" && (object.preference | 0) === object.preference)
+                        message.preference = object.preference;
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ChannelsFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} message ChannelsFolderChatPreferenceAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ChannelsFolderChatPreferenceAction.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    object.preference = options.enums === $String ? $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[message.preference] === $undefined ? message.preference : $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[message.preference] : message.preference;
+                return object;
+            };
+
+            /**
+             * Converts this ChannelsFolderChatPreferenceAction to JSON.
+             * @function toJSON
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ChannelsFolderChatPreferenceAction.prototype.toJSON = function() {
+                return ChannelsFolderChatPreferenceAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for ChannelsFolderChatPreferenceAction
+             * @function getTypeUrl
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            ChannelsFolderChatPreferenceAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction";
+            };
+
+            /**
+             * ChannelsFolderChatPreference enum.
+             * @name SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference
+             * @enum {number}
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY=1 CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY value
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS=2 CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS value
+             */
+            ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference = (function() {
+                var valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY"] = 1;
+                values[valuesById[2] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS"] = 2;
+                return values;
+            })();
+
+            return ChannelsFolderChatPreferenceAction;
         })();
 
         SyncActionValue.ChatAssignmentAction = (function() {
@@ -43572,6 +43925,7 @@ $root.SyncAction = (function() {
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
      * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} TEE_CLUSTER_ASSIGNMENT_ACTION=103 TEE_CLUSTER_ASSIGNMENT_ACTION value
+     * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION=104 CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -43675,6 +44029,7 @@ $root.SyncAction = (function() {
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
+        values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
