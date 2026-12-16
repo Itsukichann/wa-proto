@@ -4064,6 +4064,7 @@ $root.DeviceCapabilities = (function() {
              * @property {boolean|null} [effectiveMigrated] NewsletterChatsMigration effectiveMigrated
              * @property {number|Long|null} [countdownEndsAt] NewsletterChatsMigration countdownEndsAt
              * @property {boolean|null} [rolledBack] NewsletterChatsMigration rolledBack
+             * @property {boolean|null} [channelsFolder] NewsletterChatsMigration channelsFolder
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -4119,6 +4120,14 @@ $root.DeviceCapabilities = (function() {
              */
             NewsletterChatsMigration.prototype.rolledBack = null;
 
+            /**
+             * NewsletterChatsMigration channelsFolder.
+             * @member {boolean|null|undefined} channelsFolder
+             * @memberof DeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration
+             * @instance
+             */
+            NewsletterChatsMigration.prototype.channelsFolder = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -4137,6 +4146,12 @@ $root.DeviceCapabilities = (function() {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(NewsletterChatsMigration.prototype, "_rolledBack", {
                 get: $util.oneOfGetter($oneOfFields = ["rolledBack"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(NewsletterChatsMigration.prototype, "_channelsFolder", {
+                get: $util.oneOfGetter($oneOfFields = ["channelsFolder"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -4178,6 +4193,8 @@ $root.DeviceCapabilities = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int64(message.countdownEndsAt);
                 if (message.rolledBack != null && $Object.hasOwnProperty.call(message, "rolledBack"))
                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.rolledBack);
+                if (message.channelsFolder != null && $Object.hasOwnProperty.call(message, "channelsFolder"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.channelsFolder);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -4256,6 +4273,13 @@ $root.DeviceCapabilities = (function() {
                             message._rolledBack = "rolledBack";
                             continue;
                         }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.channelsFolder = reader.bool();
+                            message._channelsFolder = "channelsFolder";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -4320,6 +4344,11 @@ $root.DeviceCapabilities = (function() {
                     if (typeof message.rolledBack !== "boolean")
                         return "rolledBack: boolean expected";
                 }
+                if (message.channelsFolder != null && $Object.hasOwnProperty.call(message, "channelsFolder")) {
+                    properties._channelsFolder = 1;
+                    if (typeof message.channelsFolder !== "boolean")
+                        return "channelsFolder: boolean expected";
+                }
                 return null;
             };
 
@@ -4354,6 +4383,8 @@ $root.DeviceCapabilities = (function() {
                         message.countdownEndsAt = new $util.LongBits(object.countdownEndsAt.low >>> 0, object.countdownEndsAt.high >>> 0).toNumber();
                 if (object.rolledBack != null)
                     message.rolledBack = $Boolean(object.rolledBack);
+                if (object.channelsFolder != null)
+                    message.channelsFolder = $Boolean(object.channelsFolder);
                 return message;
             };
 
@@ -4385,6 +4416,8 @@ $root.DeviceCapabilities = (function() {
                         object.countdownEndsAt = options.longs === $String ? $util.Long.prototype.toString.call(message.countdownEndsAt) : options.longs === $Number ? new $util.LongBits(message.countdownEndsAt.low >>> 0, message.countdownEndsAt.high >>> 0).toNumber() : message.countdownEndsAt;
                 if (message.rolledBack != null && $Object.hasOwnProperty.call(message, "rolledBack"))
                     object.rolledBack = message.rolledBack;
+                if (message.channelsFolder != null && $Object.hasOwnProperty.call(message, "channelsFolder"))
+                    object.channelsFolder = message.channelsFolder;
                 return object;
             };
 
