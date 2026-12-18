@@ -350,7 +350,7 @@ $root.Cert = (function() {
              * @typedef {Object} Cert.CertChain.NoiseCertificate.$Properties
              * @property {Uint8Array|null} [details] NoiseCertificate details
              * @property {Uint8Array|null} [signature] NoiseCertificate signature
-             * @property {Uint8Array|null} [signatureExtra] NoiseCertificate signatureExtra
+             * @property {Uint8Array|null} [altSignature] NoiseCertificate altSignature
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -399,12 +399,12 @@ $root.Cert = (function() {
             NoiseCertificate.prototype.signature = null;
 
             /**
-             * NoiseCertificate signatureExtra.
-             * @member {Uint8Array|null|undefined} signatureExtra
+             * NoiseCertificate altSignature.
+             * @member {Uint8Array|null|undefined} altSignature
              * @memberof Cert.CertChain.NoiseCertificate
              * @instance
              */
-            NoiseCertificate.prototype.signatureExtra = null;
+            NoiseCertificate.prototype.altSignature = null;
 
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
@@ -422,8 +422,8 @@ $root.Cert = (function() {
             });
 
             // Virtual OneOf for proto3 optional field
-            $Object.defineProperty(NoiseCertificate.prototype, "_signatureExtra", {
-                get: $util.oneOfGetter($oneOfFields = ["signatureExtra"]),
+            $Object.defineProperty(NoiseCertificate.prototype, "_altSignature", {
+                get: $util.oneOfGetter($oneOfFields = ["altSignature"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -463,8 +463,8 @@ $root.Cert = (function() {
                     writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.details);
                 if (message.signature != null && $Object.hasOwnProperty.call(message, "signature"))
                     writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.signature);
-                if (message.signatureExtra != null && $Object.hasOwnProperty.call(message, "signatureExtra"))
-                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.signatureExtra);
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.altSignature);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -539,8 +539,8 @@ $root.Cert = (function() {
                     case 3: {
                             if (wireType !== 2)
                                 break;
-                            message.signatureExtra = reader.bytes();
-                            message._signatureExtra = "signatureExtra";
+                            message.altSignature = reader.bytes();
+                            message._altSignature = "altSignature";
                             continue;
                         }
                     }
@@ -602,10 +602,10 @@ $root.Cert = (function() {
                     if (!(message.signature && typeof message.signature.length === "number" || $util.isString(message.signature)))
                         return "signature: buffer expected";
                 }
-                if (message.signatureExtra != null && $Object.hasOwnProperty.call(message, "signatureExtra")) {
-                    properties._signatureExtra = 1;
-                    if (!(message.signatureExtra && typeof message.signatureExtra.length === "number" || $util.isString(message.signatureExtra)))
-                        return "signatureExtra: buffer expected";
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature")) {
+                    properties._altSignature = 1;
+                    if (!(message.altSignature && typeof message.altSignature.length === "number" || $util.isString(message.altSignature)))
+                        return "altSignature: buffer expected";
                 }
                 return null;
             };
@@ -638,11 +638,11 @@ $root.Cert = (function() {
                         $util.base64.decode(object.signature, message.signature = $util.newBuffer($util.base64.length(object.signature)), 0);
                     else if (object.signature.length >= 0)
                         message.signature = object.signature;
-                if (object.signatureExtra != null)
-                    if (typeof object.signatureExtra === "string")
-                        $util.base64.decode(object.signatureExtra, message.signatureExtra = $util.newBuffer($util.base64.length(object.signatureExtra)), 0);
-                    else if (object.signatureExtra.length >= 0)
-                        message.signatureExtra = object.signatureExtra;
+                if (object.altSignature != null)
+                    if (typeof object.altSignature === "string")
+                        $util.base64.decode(object.altSignature, message.altSignature = $util.newBuffer($util.base64.length(object.altSignature)), 0);
+                    else if (object.altSignature.length >= 0)
+                        message.altSignature = object.altSignature;
                 return message;
             };
 
@@ -667,8 +667,8 @@ $root.Cert = (function() {
                     object.details = options.bytes === $String ? $util.base64.encode(message.details, 0, message.details.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.details) : message.details;
                 if (message.signature != null && $Object.hasOwnProperty.call(message, "signature"))
                     object.signature = options.bytes === $String ? $util.base64.encode(message.signature, 0, message.signature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.signature) : message.signature;
-                if (message.signatureExtra != null && $Object.hasOwnProperty.call(message, "signatureExtra"))
-                    object.signatureExtra = options.bytes === $String ? $util.base64.encode(message.signatureExtra, 0, message.signatureExtra.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.signatureExtra) : message.signatureExtra;
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature"))
+                    object.altSignature = options.bytes === $String ? $util.base64.encode(message.altSignature, 0, message.altSignature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.altSignature) : message.altSignature;
                 return object;
             };
 
@@ -707,7 +707,7 @@ $root.Cert = (function() {
                  * @property {Uint8Array|null} [key] Details key
                  * @property {number|Long|null} [notBefore] Details notBefore
                  * @property {number|Long|null} [notAfter] Details notAfter
-                 * @property {Uint8Array|null} [keyExtra] Details keyExtra
+                 * @property {Uint8Array|null} [altKey] Details altKey
                  * @property {Cert.CertChain.NoiseCertificate.Details.CertificateProfile|null} [certificateProfile] Details certificateProfile
                  * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
                  */
@@ -781,12 +781,12 @@ $root.Cert = (function() {
                 Details.prototype.notAfter = null;
 
                 /**
-                 * Details keyExtra.
-                 * @member {Uint8Array|null|undefined} keyExtra
+                 * Details altKey.
+                 * @member {Uint8Array|null|undefined} altKey
                  * @memberof Cert.CertChain.NoiseCertificate.Details
                  * @instance
                  */
-                Details.prototype.keyExtra = null;
+                Details.prototype.altKey = null;
 
                 /**
                  * Details certificateProfile.
@@ -830,8 +830,8 @@ $root.Cert = (function() {
                 });
 
                 // Virtual OneOf for proto3 optional field
-                $Object.defineProperty(Details.prototype, "_keyExtra", {
-                    get: $util.oneOfGetter($oneOfFields = ["keyExtra"]),
+                $Object.defineProperty(Details.prototype, "_altKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["altKey"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -883,8 +883,8 @@ $root.Cert = (function() {
                         writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.notBefore);
                     if (message.notAfter != null && $Object.hasOwnProperty.call(message, "notAfter"))
                         writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.notAfter);
-                    if (message.keyExtra != null && $Object.hasOwnProperty.call(message, "keyExtra"))
-                        writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.keyExtra);
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey"))
+                        writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.altKey);
                     if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile"))
                         writer.uint32(/* id 8, wireType 0 =*/64).int32(message.certificateProfile);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -982,8 +982,8 @@ $root.Cert = (function() {
                         case 6: {
                                 if (wireType !== 2)
                                     break;
-                                message.keyExtra = reader.bytes();
-                                message._keyExtra = "keyExtra";
+                                message.altKey = reader.bytes();
+                                message._altKey = "altKey";
                                 continue;
                             }
                         case 8: {
@@ -1067,10 +1067,10 @@ $root.Cert = (function() {
                         if (!$util.isInteger(message.notAfter) && !(message.notAfter && $util.isInteger(message.notAfter.low) && $util.isInteger(message.notAfter.high)))
                             return "notAfter: integer|Long expected";
                     }
-                    if (message.keyExtra != null && $Object.hasOwnProperty.call(message, "keyExtra")) {
-                        properties._keyExtra = 1;
-                        if (!(message.keyExtra && typeof message.keyExtra.length === "number" || $util.isString(message.keyExtra)))
-                            return "keyExtra: buffer expected";
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey")) {
+                        properties._altKey = 1;
+                        if (!(message.altKey && typeof message.altKey.length === "number" || $util.isString(message.altKey)))
+                            return "altKey: buffer expected";
                     }
                     if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile")) {
                         properties._certificateProfile = 1;
@@ -1125,35 +1125,39 @@ $root.Cert = (function() {
                             message.notAfter = object.notAfter;
                         else if (typeof object.notAfter === "object")
                             message.notAfter = new $util.LongBits(object.notAfter.low >>> 0, object.notAfter.high >>> 0).toNumber(true);
-                    if (object.keyExtra != null)
-                        if (typeof object.keyExtra === "string")
-                            $util.base64.decode(object.keyExtra, message.keyExtra = $util.newBuffer($util.base64.length(object.keyExtra)), 0);
-                        else if (object.keyExtra.length >= 0)
-                            message.keyExtra = object.keyExtra;
+                    if (object.altKey != null)
+                        if (typeof object.altKey === "string")
+                            $util.base64.decode(object.altKey, message.altKey = $util.newBuffer($util.base64.length(object.altKey)), 0);
+                        else if (object.altKey.length >= 0)
+                            message.altKey = object.altKey;
                     switch (object.certificateProfile) {
                     case "CERTIFICATE_PROFILE_UNSPECIFIED":
                     case 0:
                         message.certificateProfile = 0;
                         break;
-                    case "P_384_X25519_ML_KEM_512":
+                    case "XED25519_X25519":
                     case 1:
                         message.certificateProfile = 1;
                         break;
-                    case "RSA_3072_X25519_ML_KEM_512":
+                    case "P_384_X25519_ML_KEM_512":
                     case 2:
                         message.certificateProfile = 2;
                         break;
-                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                    case "RSA_3072_X25519_ML_KEM_512":
                     case 3:
                         message.certificateProfile = 3;
                         break;
-                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
                     case 4:
                         message.certificateProfile = 4;
                         break;
-                    case "XED25519_X25519_ML_KEM_512":
+                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
                     case 5:
                         message.certificateProfile = 5;
+                        break;
+                    case "XED25519_X25519_ML_KEM_512":
+                    case 6:
+                        message.certificateProfile = 6;
                         break;
                     default:
                         if (typeof object.certificateProfile === "number" && (object.certificateProfile | 0) === object.certificateProfile)
@@ -1199,8 +1203,8 @@ $root.Cert = (function() {
                             object.notAfter = options.longs === $String ? $String(message.notAfter) : message.notAfter;
                         else
                             object.notAfter = options.longs === $String ? $util.Long.prototype.toString.call(message.notAfter) : options.longs === $Number ? new $util.LongBits(message.notAfter.low >>> 0, message.notAfter.high >>> 0).toNumber(true) : message.notAfter;
-                    if (message.keyExtra != null && $Object.hasOwnProperty.call(message, "keyExtra"))
-                        object.keyExtra = options.bytes === $String ? $util.base64.encode(message.keyExtra, 0, message.keyExtra.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.keyExtra) : message.keyExtra;
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey"))
+                        object.altKey = options.bytes === $String ? $util.base64.encode(message.altKey, 0, message.altKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.altKey) : message.altKey;
                     if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile"))
                         object.certificateProfile = options.enums === $String ? $root.Cert.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] === $undefined ? message.certificateProfile : $root.Cert.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] : message.certificateProfile;
                     return object;
@@ -1236,20 +1240,22 @@ $root.Cert = (function() {
                  * @name Cert.CertChain.NoiseCertificate.Details.CertificateProfile
                  * @enum {number}
                  * @property {number} CERTIFICATE_PROFILE_UNSPECIFIED=0 CERTIFICATE_PROFILE_UNSPECIFIED value
-                 * @property {number} P_384_X25519_ML_KEM_512=1 P_384_X25519_ML_KEM_512 value
-                 * @property {number} RSA_3072_X25519_ML_KEM_512=2 RSA_3072_X25519_ML_KEM_512 value
-                 * @property {number} XED25519_ML_DSA_44_X25519_ML_KEM_512=3 XED25519_ML_DSA_44_X25519_ML_KEM_512 value
-                 * @property {number} XED25519_ML_DSA_65_X25519_ML_KEM_512=4 XED25519_ML_DSA_65_X25519_ML_KEM_512 value
-                 * @property {number} XED25519_X25519_ML_KEM_512=5 XED25519_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_X25519=1 XED25519_X25519 value
+                 * @property {number} P_384_X25519_ML_KEM_512=2 P_384_X25519_ML_KEM_512 value
+                 * @property {number} RSA_3072_X25519_ML_KEM_512=3 RSA_3072_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_ML_DSA_44_X25519_ML_KEM_512=4 XED25519_ML_DSA_44_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_ML_DSA_65_X25519_ML_KEM_512=5 XED25519_ML_DSA_65_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_X25519_ML_KEM_512=6 XED25519_X25519_ML_KEM_512 value
                  */
                 Details.CertificateProfile = (function() {
                     var valuesById = $Object.create(null), values = $Object.create(valuesById);
                     values[valuesById[0] = "CERTIFICATE_PROFILE_UNSPECIFIED"] = 0;
-                    values[valuesById[1] = "P_384_X25519_ML_KEM_512"] = 1;
-                    values[valuesById[2] = "RSA_3072_X25519_ML_KEM_512"] = 2;
-                    values[valuesById[3] = "XED25519_ML_DSA_44_X25519_ML_KEM_512"] = 3;
-                    values[valuesById[4] = "XED25519_ML_DSA_65_X25519_ML_KEM_512"] = 4;
-                    values[valuesById[5] = "XED25519_X25519_ML_KEM_512"] = 5;
+                    values[valuesById[1] = "XED25519_X25519"] = 1;
+                    values[valuesById[2] = "P_384_X25519_ML_KEM_512"] = 2;
+                    values[valuesById[3] = "RSA_3072_X25519_ML_KEM_512"] = 3;
+                    values[valuesById[4] = "XED25519_ML_DSA_44_X25519_ML_KEM_512"] = 4;
+                    values[valuesById[5] = "XED25519_ML_DSA_65_X25519_ML_KEM_512"] = 5;
+                    values[valuesById[6] = "XED25519_X25519_ML_KEM_512"] = 6;
                     return values;
                 })();
 

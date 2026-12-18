@@ -265,7 +265,14 @@ message BotMetadata {
     optional BotInterjectionMetadata interjectionMetadata = 45;
     optional BotResponsePartMetadata responsePartMetadata = 46;
     optional BotPromptTemplateMetadata promptTemplateMetadata = 47;
+    optional StreamPhase streamPhase = 48;
     optional bytes internalMetadata = 999;
+    enum StreamPhase {
+        UNSPECIFIED = 0;
+        FIRST = 1;
+        INNER = 2;
+        LAST = 3;
+    }
 }
 
 message BotPromptTemplateMetadata {
@@ -567,6 +574,7 @@ message BotCapabilityMetadata {
         AI_MUSE_WALLET_SETUP_UR_ENABLED = 98;
         AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99;
         AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100;
+        HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101;
     }
 }
 

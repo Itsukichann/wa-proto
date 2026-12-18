@@ -162506,6 +162506,7 @@ $root.AICommon = (function() {
          * @property {AICommon.BotInterjectionMetadata.$Properties|null} [interjectionMetadata] BotMetadata interjectionMetadata
          * @property {AICommon.BotResponsePartMetadata.$Properties|null} [responsePartMetadata] BotMetadata responsePartMetadata
          * @property {AICommon.BotPromptTemplateMetadata.$Properties|null} [promptTemplateMetadata] BotMetadata promptTemplateMetadata
+         * @property {AICommon.BotMetadata.StreamPhase|null} [streamPhase] BotMetadata streamPhase
          * @property {Uint8Array|null} [internalMetadata] BotMetadata internalMetadata
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
@@ -162907,6 +162908,14 @@ $root.AICommon = (function() {
         BotMetadata.prototype.promptTemplateMetadata = null;
 
         /**
+         * BotMetadata streamPhase.
+         * @member {AICommon.BotMetadata.StreamPhase|null|undefined} streamPhase
+         * @memberof AICommon.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.streamPhase = null;
+
+        /**
          * BotMetadata internalMetadata.
          * @member {Uint8Array|null|undefined} internalMetadata
          * @memberof AICommon.BotMetadata
@@ -163194,6 +163203,12 @@ $root.AICommon = (function() {
         });
 
         // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(BotMetadata.prototype, "_streamPhase", {
+            get: $util.oneOfGetter($oneOfFields = ["streamPhase"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         $Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -163323,6 +163338,8 @@ $root.AICommon = (function() {
                 $root.AICommon.BotResponsePartMetadata.encode(message.responsePartMetadata, writer.uint32(/* id 46, wireType 2 =*/370).fork(), _depth + 1).ldelim();
             if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
                 $root.AICommon.BotPromptTemplateMetadata.encode(message.promptTemplateMetadata, writer.uint32(/* id 47, wireType 2 =*/378).fork(), _depth + 1).ldelim();
+            if (message.streamPhase != null && $Object.hasOwnProperty.call(message, "streamPhase"))
+                writer.uint32(/* id 48, wireType 0 =*/384).int32(message.streamPhase);
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata"))
                 writer.uint32(/* id 999, wireType 2 =*/7994).bytes(message.internalMetadata);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -163362,7 +163379,7 @@ $root.AICommon = (function() {
                 _depth = 0;
             if (_depth > $Reader.recursionLimit)
                 throw $Error("max depth exceeded");
-            var end, message;
+            var end, message, value;
             if (length === $undefined)
                 end = reader.len;
             else {
@@ -163702,6 +163719,13 @@ $root.AICommon = (function() {
                             break;
                         message.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.decode(reader, reader.size(), $undefined, _depth + 1, message.promptTemplateMetadata);
                         message._promptTemplateMetadata = "promptTemplateMetadata";
+                        continue;
+                    }
+                case 48: {
+                        if (wireType !== 0)
+                            break;
+                        message.streamPhase = reader.int32();
+                        message._streamPhase = "streamPhase";
                         continue;
                     }
                 case 999: {
@@ -164104,6 +164128,11 @@ $root.AICommon = (function() {
                         return "promptTemplateMetadata." + error;
                 }
             }
+            if (message.streamPhase != null && $Object.hasOwnProperty.call(message, "streamPhase")) {
+                properties._streamPhase = 1;
+                if (typeof message.streamPhase !== "number" || (message.streamPhase | 0) !== message.streamPhase)
+                    return "streamPhase: enum value expected";
+            }
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata")) {
                 properties._internalMetadata = 1;
                 if (!(message.internalMetadata && typeof message.internalMetadata.length === "number" || $util.isString(message.internalMetadata)))
@@ -164339,6 +164368,27 @@ $root.AICommon = (function() {
                     throw $TypeError(".AICommon.BotMetadata.promptTemplateMetadata: object expected");
                 message.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.fromObject(object.promptTemplateMetadata, _depth + 1);
             }
+            switch (object.streamPhase) {
+            case "UNSPECIFIED":
+            case 0:
+                message.streamPhase = 0;
+                break;
+            case "FIRST":
+            case 1:
+                message.streamPhase = 1;
+                break;
+            case "INNER":
+            case 2:
+                message.streamPhase = 2;
+                break;
+            case "LAST":
+            case 3:
+                message.streamPhase = 3;
+                break;
+            default:
+                if (typeof object.streamPhase === "number" && (object.streamPhase | 0) === object.streamPhase)
+                    message.streamPhase = object.streamPhase;
+            }
             if (object.internalMetadata != null)
                 if (typeof object.internalMetadata === "string")
                     $util.base64.decode(object.internalMetadata, message.internalMetadata = $util.newBuffer($util.base64.length(object.internalMetadata)), 0);
@@ -164456,6 +164506,8 @@ $root.AICommon = (function() {
                 object.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.toObject(message.responsePartMetadata, options, _depth + 1);
             if (message.promptTemplateMetadata != null && $Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
                 object.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.toObject(message.promptTemplateMetadata, options, _depth + 1);
+            if (message.streamPhase != null && $Object.hasOwnProperty.call(message, "streamPhase"))
+                object.streamPhase = options.enums === $String ? $root.AICommon.BotMetadata.StreamPhase[message.streamPhase] === $undefined ? message.streamPhase : $root.AICommon.BotMetadata.StreamPhase[message.streamPhase] : message.streamPhase;
             if (message.internalMetadata != null && $Object.hasOwnProperty.call(message, "internalMetadata"))
                 object.internalMetadata = options.bytes === $String ? $util.base64.encode(message.internalMetadata, 0, message.internalMetadata.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.internalMetadata) : message.internalMetadata;
             return object;
@@ -164485,6 +164537,24 @@ $root.AICommon = (function() {
                 prefix = "type.googleapis.com";
             return prefix + "/AICommon.BotMetadata";
         };
+
+        /**
+         * StreamPhase enum.
+         * @name AICommon.BotMetadata.StreamPhase
+         * @enum {number}
+         * @property {number} UNSPECIFIED=0 UNSPECIFIED value
+         * @property {number} FIRST=1 FIRST value
+         * @property {number} INNER=2 INNER value
+         * @property {number} LAST=3 LAST value
+         */
+        BotMetadata.StreamPhase = (function() {
+            var valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNSPECIFIED"] = 0;
+            values[valuesById[1] = "FIRST"] = 1;
+            values[valuesById[2] = "INNER"] = 2;
+            values[valuesById[3] = "LAST"] = 3;
+            return values;
+        })();
 
         return BotMetadata;
     })();
@@ -175409,6 +175479,10 @@ $root.AICommon = (function() {
                     case 100:
                         message.capabilities[message.capabilities.length] = 100;
                         break;
+                    case "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED":
+                    case 101:
+                        message.capabilities[message.capabilities.length] = 101;
+                        break;
                     default:
                         if (typeof object.capabilities[i] === "number" && (object.capabilities[i] | 0) === object.capabilities[i])
                             message.capabilities[message.capabilities.length] = object.capabilities[i];
@@ -175574,6 +175648,7 @@ $root.AICommon = (function() {
          * @property {number} AI_MUSE_WALLET_SETUP_UR_ENABLED=98 AI_MUSE_WALLET_SETUP_UR_ENABLED value
          * @property {number} AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED=99 AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value
          * @property {number} AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED=100 AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED value
+         * @property {number} HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED=101 HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -175678,6 +175753,7 @@ $root.AICommon = (function() {
             values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
             values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
             values[valuesById[100] = "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED"] = 100;
+            values[valuesById[101] = "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED"] = 101;
             return values;
         })();
 
