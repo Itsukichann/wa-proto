@@ -35866,7 +35866,31 @@ $root.E2E = (function() {
 
         /**
          * Shape of a MessageContextInfo.
-         * @typedef {E2E.MessageContextInfo.$Properties} E2E.MessageContextInfo.$Shape
+         * @typedef {{
+         *   deviceListMetadata?: E2E.DeviceListMetadata.$Shape|null;
+         *   deviceListMetadataVersion?: number|null;
+         *   messageSecret?: Uint8Array|null;
+         *   paddingBytes?: Uint8Array|null;
+         *   messageAddOnDurationInSecs?: number|null;
+         *   botMessageSecret?: Uint8Array|null;
+         *   botMetadata?: AICommon.BotMetadata.$Shape|null;
+         *   reportingTokenVersion?: number|null;
+         *   messageAddOnExpiryType?: E2E.MessageContextInfo.MessageAddonExpiryType|null;
+         *   messageAssociation?: E2E.MessageAssociation.$Shape|null;
+         *   capiCreatedGroup?: boolean|null;
+         *   supportPayload?: string|null;
+         *   limitSharing?: Protocol.LimitSharing.$Shape|null;
+         *   limitSharingV2?: Protocol.LimitSharing.$Shape|null;
+         *   threadId?: Array.<E2E.ThreadID.$Shape>|null;
+         *   weblinkRenderConfig?: E2E.WebLinkRenderConfig|null;
+         *   teeBotMetadata?: Uint8Array|null;
+         *   accountEncryptionAttestation?: Aea.NonE2EEAttestation.$Shape|null;
+         *   associatedPrimaryIdentityKey?: Uint8Array|null;
+         *   teeContextAnchorMessageId?: string|null;
+         *   acp2Setting?: Protocol.ACP2Setting.$Shape|null;
+         *   chatModeFutureProof?: E2E.Message.ChatModeFutureProof.$Shape|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * }} E2E.MessageContextInfo.$Shape
          */
 
         /**
@@ -48866,6 +48890,7 @@ $root.E2E = (function() {
          * @property {E2E.Message.VideoMessage.$Properties|null} [instantVideoMessage] Message instantVideoMessage
          * @property {E2E.Message.PaymentDetailsMessage.$Properties|null} [paymentDetailsMessage] Message paymentDetailsMessage
          * @property {E2E.Message.FutureProofMessage.$Properties|null} [audioStickerPackMessage] Message audioStickerPackMessage
+         * @property {E2E.Message.UpiQrImageMessage.$Properties|null} [upiQrImageMessage] Message upiQrImageMessage
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -49001,6 +49026,7 @@ $root.E2E = (function() {
          *   instantVideoMessage?: E2E.Message.VideoMessage.$Shape|null;
          *   paymentDetailsMessage?: E2E.Message.PaymentDetailsMessage.$Shape|null;
          *   audioStickerPackMessage?: E2E.Message.FutureProofMessage.$Shape|null;
+         *   upiQrImageMessage?: E2E.Message.UpiQrImageMessage.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} E2E.Message.$Shape
          */
@@ -49988,6 +50014,14 @@ $root.E2E = (function() {
          */
         Message.prototype.audioStickerPackMessage = null;
 
+        /**
+         * Message upiQrImageMessage.
+         * @member {E2E.Message.UpiQrImageMessage.$Properties|null|undefined} upiQrImageMessage
+         * @memberof E2E.Message
+         * @instance
+         */
+        Message.prototype.upiQrImageMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -50717,6 +50751,12 @@ $root.E2E = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Message.prototype, "_upiQrImageMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["upiQrImageMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -50991,6 +51031,8 @@ $root.E2E = (function() {
                 $root.E2E.Message.PaymentDetailsMessage.encode(message.paymentDetailsMessage, writer.uint32(/* id 141, wireType 2 =*/1130).fork(), _depth + 1).ldelim();
             if (message.audioStickerPackMessage != null && $Object.hasOwnProperty.call(message, "audioStickerPackMessage"))
                 $root.E2E.Message.FutureProofMessage.encode(message.audioStickerPackMessage, writer.uint32(/* id 142, wireType 2 =*/1138).fork(), _depth + 1).ldelim();
+            if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage"))
+                $root.E2E.Message.UpiQrImageMessage.encode(message.upiQrImageMessage, writer.uint32(/* id 143, wireType 2 =*/1146).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -51893,6 +51935,13 @@ $root.E2E = (function() {
                             break;
                         message.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.audioStickerPackMessage);
                         message._audioStickerPackMessage = "audioStickerPackMessage";
+                        continue;
+                    }
+                case 143: {
+                        if (wireType !== 2)
+                            break;
+                        message.upiQrImageMessage = $root.E2E.Message.UpiQrImageMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.upiQrImageMessage);
+                        message._upiQrImageMessage = "upiQrImageMessage";
                         continue;
                     }
                 }
@@ -52909,6 +52958,14 @@ $root.E2E = (function() {
                         return "audioStickerPackMessage." + error;
                 }
             }
+            if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage")) {
+                properties._upiQrImageMessage = 1;
+                {
+                    var error = $root.E2E.Message.UpiQrImageMessage.verify(message.upiQrImageMessage, _depth + 1);
+                    if (error)
+                        return "upiQrImageMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -53532,6 +53589,11 @@ $root.E2E = (function() {
                     throw $TypeError(".E2E.Message.audioStickerPackMessage: object expected");
                 message.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.fromObject(object.audioStickerPackMessage, _depth + 1);
             }
+            if (object.upiQrImageMessage != null) {
+                if (!$util.isObject(object.upiQrImageMessage))
+                    throw $TypeError(".E2E.Message.upiQrImageMessage: object expected");
+                message.upiQrImageMessage = $root.E2E.Message.UpiQrImageMessage.fromObject(object.upiQrImageMessage, _depth + 1);
+            }
             return message;
         };
 
@@ -53794,6 +53856,8 @@ $root.E2E = (function() {
                 object.paymentDetailsMessage = $root.E2E.Message.PaymentDetailsMessage.toObject(message.paymentDetailsMessage, options, _depth + 1);
             if (message.audioStickerPackMessage != null && $Object.hasOwnProperty.call(message, "audioStickerPackMessage"))
                 object.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.toObject(message.audioStickerPackMessage, options, _depth + 1);
+            if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage"))
+                object.upiQrImageMessage = $root.E2E.Message.UpiQrImageMessage.toObject(message.upiQrImageMessage, options, _depth + 1);
             return object;
         };
 
@@ -63833,6 +63897,8 @@ $root.E2E = (function() {
              * Properties of a ChatModeFutureProof.
              * @typedef {Object} E2E.Message.ChatModeFutureProof.$Properties
              * @property {E2E.Message.ChatModeFutureProof.ChatMode|null} [chatMode] ChatModeFutureProof chatMode
+             * @property {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties|null} [internalPilot] ChatModeFutureProof internalPilot
+             * @property {"internalPilot"} [trigger] ChatModeFutureProof trigger
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -63845,8 +63911,14 @@ $root.E2E = (function() {
              */
 
             /**
-             * Shape of a ChatModeFutureProof.
-             * @typedef {E2E.Message.ChatModeFutureProof.$Properties} E2E.Message.ChatModeFutureProof.$Shape
+             * Narrowed shape of a ChatModeFutureProof.
+             * @typedef {{
+             *   chatMode?: E2E.Message.ChatModeFutureProof.ChatMode|null;
+             *   internalPilot?: E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape|null;
+             *   $unknowns?: Array.<Uint8Array>;
+             * } & (
+             *   ({ trigger?: undefined; internalPilot?: null }|{ trigger?: "internalPilot"; internalPilot: E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape })
+             * )} E2E.Message.ChatModeFutureProof.$Shape
              */
 
             /**
@@ -63872,12 +63944,31 @@ $root.E2E = (function() {
              */
             ChatModeFutureProof.prototype.chatMode = null;
 
+            /**
+             * ChatModeFutureProof internalPilot.
+             * @member {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties|null|undefined} internalPilot
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @instance
+             */
+            ChatModeFutureProof.prototype.internalPilot = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(ChatModeFutureProof.prototype, "_chatMode", {
                 get: $util.oneOfGetter($oneOfFields = ["chatMode"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * ChatModeFutureProof trigger.
+             * @member {"internalPilot"|undefined} trigger
+             * @memberof E2E.Message.ChatModeFutureProof
+             * @instance
+             */
+            $Object.defineProperty(ChatModeFutureProof.prototype, "trigger", {
+                get: $util.oneOfGetter($oneOfFields = ["internalPilot"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -63915,6 +64006,8 @@ $root.E2E = (function() {
                     throw $Error("max depth exceeded");
                 if (message.chatMode != null && $Object.hasOwnProperty.call(message, "chatMode"))
                     writer.uint32(/* id 1, wireType 0 =*/8).int32(message.chatMode);
+                if (message.internalPilot != null && $Object.hasOwnProperty.call(message, "internalPilot"))
+                    $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger.encode(message.internalPilot, writer.uint32(/* id 20, wireType 2 =*/162).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -63979,6 +64072,13 @@ $root.E2E = (function() {
                             message._chatMode = "chatMode";
                             continue;
                         }
+                    case 20: {
+                            if (wireType !== 2)
+                                break;
+                            message.internalPilot = $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger.decode(reader, reader.size(), $undefined, _depth + 1, message.internalPilot);
+                            message.trigger = "internalPilot";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -64033,6 +64133,14 @@ $root.E2E = (function() {
                     if (typeof message.chatMode !== "number" || (message.chatMode | 0) !== message.chatMode)
                         return "chatMode: enum value expected";
                 }
+                if (message.internalPilot != null && $Object.hasOwnProperty.call(message, "internalPilot")) {
+                    properties.trigger = 1;
+                    {
+                        var error = $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger.verify(message.internalPilot, _depth + 1);
+                        if (error)
+                            return "internalPilot." + error;
+                    }
+                }
                 return null;
             };
 
@@ -64071,6 +64179,11 @@ $root.E2E = (function() {
                     if (typeof object.chatMode === "number" && (object.chatMode | 0) === object.chatMode)
                         message.chatMode = object.chatMode;
                 }
+                if (object.internalPilot != null) {
+                    if (!$util.isObject(object.internalPilot))
+                        throw $TypeError(".E2E.Message.ChatModeFutureProof.internalPilot: object expected");
+                    message.internalPilot = $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger.fromObject(object.internalPilot, _depth + 1);
+                }
                 return message;
             };
 
@@ -64093,6 +64206,11 @@ $root.E2E = (function() {
                 var object = {};
                 if (message.chatMode != null && $Object.hasOwnProperty.call(message, "chatMode"))
                     object.chatMode = options.enums === $String ? $root.E2E.Message.ChatModeFutureProof.ChatMode[message.chatMode] === $undefined ? message.chatMode : $root.E2E.Message.ChatModeFutureProof.ChatMode[message.chatMode] : message.chatMode;
+                if (message.internalPilot != null && $Object.hasOwnProperty.call(message, "internalPilot")) {
+                    object.internalPilot = $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger.toObject(message.internalPilot, options, _depth + 1);
+                    if (options.oneofs)
+                        object.trigger = "internalPilot";
+                }
                 return object;
             };
 
@@ -64135,6 +64253,240 @@ $root.E2E = (function() {
                 values[valuesById[1] = "READ_ONLY"] = 1;
                 values[valuesById[2] = "BLOCKED"] = 2;
                 return values;
+            })();
+
+            ChatModeFutureProof.InternalPilotTrigger = (function() {
+
+                /**
+                 * Properties of an InternalPilotTrigger.
+                 * @typedef {Object} E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties
+                 * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                 */
+
+                /**
+                 * Properties of an InternalPilotTrigger.
+                 * @memberof E2E.Message.ChatModeFutureProof
+                 * @interface IInternalPilotTrigger
+                 * @augments E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties
+                 * @deprecated Use E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties instead.
+                 */
+
+                /**
+                 * Shape of an InternalPilotTrigger.
+                 * @typedef {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties} E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape
+                 */
+
+                /**
+                 * Constructs a new InternalPilotTrigger.
+                 * @memberof E2E.Message.ChatModeFutureProof
+                 * @classdesc Represents an InternalPilotTrigger.
+                 * @constructor
+                 * @param {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties=} [properties] Properties to set
+                 * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                 */
+                var InternalPilotTrigger = function (properties) {
+                    if (properties)
+                        for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                };
+
+                /**
+                 * Creates a new InternalPilotTrigger instance using the specified properties.
+                 * @function create
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties=} [properties] Properties to set
+                 * @returns {E2E.Message.ChatModeFutureProof.InternalPilotTrigger} InternalPilotTrigger instance
+                 * @type {{
+                 *   (properties: E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape): E2E.Message.ChatModeFutureProof.InternalPilotTrigger & E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape;
+                 *   (properties?: E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties): E2E.Message.ChatModeFutureProof.InternalPilotTrigger;
+                 * }}
+                 */
+                InternalPilotTrigger.create = function(properties) {
+                    return new InternalPilotTrigger(properties);
+                };
+
+                /**
+                 * Encodes the specified InternalPilotTrigger message. Does not implicitly {@link E2E.Message.ChatModeFutureProof.InternalPilotTrigger.verify|verify} messages.
+                 * @function encode
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties} message InternalPilotTrigger message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                InternalPilotTrigger.encode = function (message, writer, _depth) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                        for (var i = 0; i < message.$unknowns.length; ++i)
+                            writer.raw(message.$unknowns[i]);
+                    return writer;
+                };
+
+                /**
+                 * Encodes the specified InternalPilotTrigger message, length delimited. Does not implicitly {@link E2E.Message.ChatModeFutureProof.InternalPilotTrigger.verify|verify} messages.
+                 * @function encodeDelimited
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Properties} message InternalPilotTrigger message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                InternalPilotTrigger.encodeDelimited = function(message, writer) {
+                    return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+                };
+
+                /**
+                 * Decodes an InternalPilotTrigger message from the specified reader or buffer.
+                 * @function decode
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @param {number} [length] Message length if known beforehand
+                 * @returns {E2E.Message.ChatModeFutureProof.InternalPilotTrigger & E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape} InternalPilotTrigger
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                InternalPilotTrigger.decode = function (reader, length, _end, _depth, _target) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $Reader.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    var end, message;
+                    if (length === $undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw $RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = _target || new $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger();
+                    while (reader.pos < end) {
+                        var start = reader.pos;
+                        var tag = reader.tag();
+                        if (tag === _end) {
+                            _end = $undefined;
+                            break;
+                        }
+                        reader.skipType(tag & 7, _depth, tag);
+                        if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                    }
+                    if (length !== $undefined) {
+                        if (reader.pos !== end)
+                            throw $RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    if (_end !== $undefined)
+                        throw $Error("missing end group");
+                    return message;
+                };
+
+                /**
+                 * Decodes an InternalPilotTrigger message from the specified reader or buffer, length delimited.
+                 * @function decodeDelimited
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @returns {E2E.Message.ChatModeFutureProof.InternalPilotTrigger & E2E.Message.ChatModeFutureProof.InternalPilotTrigger.$Shape} InternalPilotTrigger
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                InternalPilotTrigger.decodeDelimited = function(reader) {
+                    if (!(reader instanceof $Reader))
+                        reader = new $Reader(reader);
+                    return this.decode(reader, reader.size());
+                };
+
+                /**
+                 * Verifies an InternalPilotTrigger message.
+                 * @function verify
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {Object.<string,*>} message Plain object to verify
+                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                 */
+                InternalPilotTrigger.verify = function (message, _depth) {
+                    if (typeof message !== "object" || message === null)
+                        return "object expected";
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        return "max depth exceeded";
+                    return null;
+                };
+
+                /**
+                 * Creates an InternalPilotTrigger message from a plain object. Also converts values to their respective internal types.
+                 * @function fromObject
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {Object.<string,*>} object Plain object
+                 * @returns {E2E.Message.ChatModeFutureProof.InternalPilotTrigger} InternalPilotTrigger
+                 */
+                InternalPilotTrigger.fromObject = function (object, _depth) {
+                    if (object instanceof $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw $TypeError(".E2E.Message.ChatModeFutureProof.InternalPilotTrigger: object expected");
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    return new $root.E2E.Message.ChatModeFutureProof.InternalPilotTrigger();
+                };
+
+                /**
+                 * Creates a plain object from an InternalPilotTrigger message. Also converts values to other types if specified.
+                 * @function toObject
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {E2E.Message.ChatModeFutureProof.InternalPilotTrigger} message InternalPilotTrigger
+                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                 * @returns {Object.<string,*>} Plain object
+                 */
+                InternalPilotTrigger.toObject = function () {
+                    return {};
+                };
+
+                /**
+                 * Converts this InternalPilotTrigger to JSON.
+                 * @function toJSON
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @instance
+                 * @returns {Object.<string,*>} JSON object
+                 */
+                InternalPilotTrigger.prototype.toJSON = function() {
+                    return InternalPilotTrigger.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                /**
+                 * Gets the type url for InternalPilotTrigger
+                 * @function getTypeUrl
+                 * @memberof E2E.Message.ChatModeFutureProof.InternalPilotTrigger
+                 * @static
+                 * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+                 * @returns {string} The type url
+                 */
+                InternalPilotTrigger.getTypeUrl = function(prefix) {
+                    if (prefix === $undefined)
+                        prefix = "type.googleapis.com";
+                    return prefix + "/E2E.Message.ChatModeFutureProof.InternalPilotTrigger";
+                };
+
+                return InternalPilotTrigger;
             })();
 
             return ChatModeFutureProof;
@@ -137020,6 +137372,331 @@ $root.E2E = (function() {
             };
 
             return URLMetadata;
+        })();
+
+        Message.UpiQrImageMessage = (function() {
+
+            /**
+             * Properties of an UpiQrImageMessage.
+             * @typedef {Object} E2E.Message.UpiQrImageMessage.$Properties
+             * @property {E2E.Message.ImageMessage.$Properties|null} [imageMessage] UpiQrImageMessage imageMessage
+             * @property {boolean|null} [isPaymentRequest] UpiQrImageMessage isPaymentRequest
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of an UpiQrImageMessage.
+             * @memberof E2E.Message
+             * @interface IUpiQrImageMessage
+             * @augments E2E.Message.UpiQrImageMessage.$Properties
+             * @deprecated Use E2E.Message.UpiQrImageMessage.$Properties instead.
+             */
+
+            /**
+             * Shape of an UpiQrImageMessage.
+             * @typedef {{
+             *   imageMessage?: E2E.Message.ImageMessage.$Shape|null;
+             *   isPaymentRequest?: boolean|null;
+             *   $unknowns?: Array.<Uint8Array>;
+             * }} E2E.Message.UpiQrImageMessage.$Shape
+             */
+
+            /**
+             * Constructs a new UpiQrImageMessage.
+             * @memberof E2E.Message
+             * @classdesc Represents an UpiQrImageMessage.
+             * @constructor
+             * @param {E2E.Message.UpiQrImageMessage.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            var UpiQrImageMessage = function (properties) {
+                if (properties)
+                    for (var keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * UpiQrImageMessage imageMessage.
+             * @member {E2E.Message.ImageMessage.$Properties|null|undefined} imageMessage
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @instance
+             */
+            UpiQrImageMessage.prototype.imageMessage = null;
+
+            /**
+             * UpiQrImageMessage isPaymentRequest.
+             * @member {boolean|null|undefined} isPaymentRequest
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @instance
+             */
+            UpiQrImageMessage.prototype.isPaymentRequest = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(UpiQrImageMessage.prototype, "_imageMessage", {
+                get: $util.oneOfGetter($oneOfFields = ["imageMessage"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(UpiQrImageMessage.prototype, "_isPaymentRequest", {
+                get: $util.oneOfGetter($oneOfFields = ["isPaymentRequest"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new UpiQrImageMessage instance using the specified properties.
+             * @function create
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {E2E.Message.UpiQrImageMessage.$Properties=} [properties] Properties to set
+             * @returns {E2E.Message.UpiQrImageMessage} UpiQrImageMessage instance
+             * @type {{
+             *   (properties: E2E.Message.UpiQrImageMessage.$Shape): E2E.Message.UpiQrImageMessage & E2E.Message.UpiQrImageMessage.$Shape;
+             *   (properties?: E2E.Message.UpiQrImageMessage.$Properties): E2E.Message.UpiQrImageMessage;
+             * }}
+             */
+            UpiQrImageMessage.create = function(properties) {
+                return new UpiQrImageMessage(properties);
+            };
+
+            /**
+             * Encodes the specified UpiQrImageMessage message. Does not implicitly {@link E2E.Message.UpiQrImageMessage.verify|verify} messages.
+             * @function encode
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {E2E.Message.UpiQrImageMessage.$Properties} message UpiQrImageMessage message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            UpiQrImageMessage.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.imageMessage != null && $Object.hasOwnProperty.call(message, "imageMessage"))
+                    $root.E2E.Message.ImageMessage.encode(message.imageMessage, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+                if (message.isPaymentRequest != null && $Object.hasOwnProperty.call(message, "isPaymentRequest"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.isPaymentRequest);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (var i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified UpiQrImageMessage message, length delimited. Does not implicitly {@link E2E.Message.UpiQrImageMessage.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {E2E.Message.UpiQrImageMessage.$Properties} message UpiQrImageMessage message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            UpiQrImageMessage.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes an UpiQrImageMessage message from the specified reader or buffer.
+             * @function decode
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {E2E.Message.UpiQrImageMessage & E2E.Message.UpiQrImageMessage.$Shape} UpiQrImageMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            UpiQrImageMessage.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.E2E.Message.UpiQrImageMessage();
+                while (reader.pos < end) {
+                    var start = reader.pos;
+                    var tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    var wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            message.imageMessage = $root.E2E.Message.ImageMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.imageMessage);
+                            message._imageMessage = "imageMessage";
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.isPaymentRequest = reader.bool();
+                            message._isPaymentRequest = "isPaymentRequest";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes an UpiQrImageMessage message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {E2E.Message.UpiQrImageMessage & E2E.Message.UpiQrImageMessage.$Shape} UpiQrImageMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            UpiQrImageMessage.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies an UpiQrImageMessage message.
+             * @function verify
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            UpiQrImageMessage.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                var properties = {};
+                if (message.imageMessage != null && $Object.hasOwnProperty.call(message, "imageMessage")) {
+                    properties._imageMessage = 1;
+                    {
+                        var error = $root.E2E.Message.ImageMessage.verify(message.imageMessage, _depth + 1);
+                        if (error)
+                            return "imageMessage." + error;
+                    }
+                }
+                if (message.isPaymentRequest != null && $Object.hasOwnProperty.call(message, "isPaymentRequest")) {
+                    properties._isPaymentRequest = 1;
+                    if (typeof message.isPaymentRequest !== "boolean")
+                        return "isPaymentRequest: boolean expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates an UpiQrImageMessage message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {E2E.Message.UpiQrImageMessage} UpiQrImageMessage
+             */
+            UpiQrImageMessage.fromObject = function (object, _depth) {
+                if (object instanceof $root.E2E.Message.UpiQrImageMessage)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".E2E.Message.UpiQrImageMessage: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var message = new $root.E2E.Message.UpiQrImageMessage();
+                if (object.imageMessage != null) {
+                    if (!$util.isObject(object.imageMessage))
+                        throw $TypeError(".E2E.Message.UpiQrImageMessage.imageMessage: object expected");
+                    message.imageMessage = $root.E2E.Message.ImageMessage.fromObject(object.imageMessage, _depth + 1);
+                }
+                if (object.isPaymentRequest != null)
+                    message.isPaymentRequest = $Boolean(object.isPaymentRequest);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from an UpiQrImageMessage message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {E2E.Message.UpiQrImageMessage} message UpiQrImageMessage
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            UpiQrImageMessage.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var object = {};
+                if (message.imageMessage != null && $Object.hasOwnProperty.call(message, "imageMessage"))
+                    object.imageMessage = $root.E2E.Message.ImageMessage.toObject(message.imageMessage, options, _depth + 1);
+                if (message.isPaymentRequest != null && $Object.hasOwnProperty.call(message, "isPaymentRequest"))
+                    object.isPaymentRequest = message.isPaymentRequest;
+                return object;
+            };
+
+            /**
+             * Converts this UpiQrImageMessage to JSON.
+             * @function toJSON
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            UpiQrImageMessage.prototype.toJSON = function() {
+                return UpiQrImageMessage.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for UpiQrImageMessage
+             * @function getTypeUrl
+             * @memberof E2E.Message.UpiQrImageMessage
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            UpiQrImageMessage.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/E2E.Message.UpiQrImageMessage";
+            };
+
+            return UpiQrImageMessage;
         })();
 
         Message.VideoEndCard = (function() {
