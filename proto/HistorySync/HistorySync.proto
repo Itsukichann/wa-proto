@@ -257,6 +257,17 @@ message OmittedConversationMetadata {
     repeated Conversation conversations = 6;
 }
 
+message ChatModeFutureProofRecord {
+    optional uint32 fpVersion = 1;
+    optional uint32 fpType = 2;
+    optional bytes fpBlob = 3;
+}
+
+message ChatModeFutureProofState {
+    optional string chatId = 1;
+    repeated ChatModeFutureProofRecord records = 2;
+}
+
 message HistorySync {
     optional HistorySyncType syncType = 1;
     repeated Conversation conversations = 2;
@@ -282,6 +293,7 @@ message HistorySync {
     optional OmittedConversationMetadata omittedConversationMetadata = 25;
     optional string omittedConversationMetadataSnapshotId = 26;
     optional bytes spieKey = 27;
+    repeated ChatModeFutureProofState chatModeFutureProofStates = 33;
     enum BotAIWaitListState {
         IN_WAITLIST = 0;
         AI_AVAILABLE = 1;

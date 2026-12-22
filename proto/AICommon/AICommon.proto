@@ -34,6 +34,28 @@ message AIProvenance {
 message BotAgentDeepLinkMetadata {
     optional string token = 1;
     optional bytes clientPublicKey = 2;
+    optional bytes pqPairingCiphertext = 5;
+    optional WasaPairingSuite pairingSuite = 6;
+}
+
+message WasaPairingConfirm {
+    optional WasaPairingSuite pairingSuite = 1;
+    optional string pairingRoutingToken = 2;
+    optional bytes offerDigest = 3;
+    optional bytes confirmTag = 4;
+}
+
+message WasaPairingOffer {
+    optional uint32 version = 1;
+    optional string pairingRoutingToken = 2;
+    repeated WasaPairingSuiteOffer suites = 3;
+}
+
+message WasaPairingSuiteOffer {
+    optional WasaPairingSuite suite = 1;
+    optional bytes classicalPublicKey = 2;
+    optional bytes pqPublicKey = 3;
+    optional bytes pqKeyHash = 4;
 }
 
 message BotAgentMetadata {
@@ -575,6 +597,7 @@ message BotCapabilityMetadata {
         AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99;
         AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100;
         HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101;
+        AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED = 102;
     }
 }
 
@@ -800,6 +823,18 @@ message BotPluginMetadata {
         GOOGLE = 2;
         SUPPORT = 3;
     }
+}
+
+enum WasaPairingSuite {
+    WASA_PAIRING_SUITE_UNSPECIFIED = 0;
+    WASA_PAIRING_SUITE_X25519 = 1;
+    WASA_PAIRING_SUITE_P384 = 2;
+    WASA_PAIRING_SUITE_MLKEM_768 = 3;
+    WASA_PAIRING_SUITE_MLKEM_1024 = 4;
+    WASA_PAIRING_SUITE_XWING_MLKEM768_X25519 = 5;
+    WASA_PAIRING_SUITE_MLKEM1024_P384 = 6;
+    WASA_PAIRING_SUITE_MLKEM768_P384 = 7;
+    WASA_PAIRING_SUITE_MLKEM1024_X25519 = 8;
 }
 
 enum SessionTransparencyType {

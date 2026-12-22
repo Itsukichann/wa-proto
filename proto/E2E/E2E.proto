@@ -968,10 +968,17 @@ message Message {
         optional uint32 callEntryPoint = 11;
         optional string callReason = 12;
         optional ReasonForCalling reasonForCalling = 13;
+        optional ServiceCallContext serviceCallContext = 14;
         message ReasonForCalling {
             optional string callId = 1;
             optional uint32 revision = 2;
             optional string reason = 3;
+        }
+        message ServiceCallContext {
+            optional uint32 version = 1;
+            optional string businessLid = 2;
+            optional string callerDeviceJid = 3;
+            optional string nativeCallId = 4;
         }
     }
     message CallLogMessage {
@@ -2201,6 +2208,7 @@ message Message {
         optional MessageEditDisplayType messageEditDisplayType = 42;
         optional DraftMessageSync draftMessageSync = 43;
         optional Message.CompanionRecoveryKeyDistribution companionRecoveryKeyDistribution = 44;
+        optional AICommon.WasaPairingConfirm wasaPairingConfirm = 45;
         enum MessageEditDisplayType {
             DEFAULT = 0;
             LINK_PREVIEW_ONLY = 1;
@@ -2246,6 +2254,7 @@ message Message {
             GROUP_ROOT_KEY_SHARE = 44;
             DRAFT_MESSAGE_SYNC = 45;
             COMPANION_RECOVERY_KEY_DISTRIBUTION = 46;
+            WASA_PAIRING_CONFIRM = 47;
         }
     }
     message QuestionResponseMessage {
