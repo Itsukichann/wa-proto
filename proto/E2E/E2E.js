@@ -51482,6 +51482,7 @@ $root.E2E = (function() {
              * @property {string|null} [locationName] EventInviteMessage locationName
              * @property {number|Long|null} [lastUpdatedTsUsec] EventInviteMessage lastUpdatedTsUsec
              * @property {E2E.Message.EventInviteMessage.EventStatus|null} [status] EventInviteMessage status
+             * @property {E2E.Message.EventInviteMessage.CoverImageOrigin|null} [coverImageOrigin] EventInviteMessage coverImageOrigin
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -51509,6 +51510,7 @@ $root.E2E = (function() {
              *   locationName?: string|null;
              *   lastUpdatedTsUsec?: number|Long|null;
              *   status?: E2E.Message.EventInviteMessage.EventStatus|null;
+             *   coverImageOrigin?: E2E.Message.EventInviteMessage.CoverImageOrigin|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} E2E.Message.EventInviteMessage.$Shape
              */
@@ -51632,6 +51634,14 @@ $root.E2E = (function() {
              */
             EventInviteMessage.prototype.status = null;
 
+            /**
+             * EventInviteMessage coverImageOrigin.
+             * @member {E2E.Message.EventInviteMessage.CoverImageOrigin|null|undefined} coverImageOrigin
+             * @memberof E2E.Message.EventInviteMessage
+             * @instance
+             */
+            EventInviteMessage.prototype.coverImageOrigin = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -51713,6 +51723,12 @@ $root.E2E = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(EventInviteMessage.prototype, "_coverImageOrigin", {
+                get: $util.oneOfGetter($oneOfFields = ["coverImageOrigin"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new EventInviteMessage instance using the specified properties.
              * @function create
@@ -51771,6 +51787,8 @@ $root.E2E = (function() {
                     writer.uint32(/* id 12, wireType 0 =*/96).int64(message.lastUpdatedTsUsec);
                 if (message.status != null && $Object.hasOwnProperty.call(message, "status"))
                     writer.uint32(/* id 13, wireType 0 =*/104).int32(message.status);
+                if (message.coverImageOrigin != null && $Object.hasOwnProperty.call(message, "coverImageOrigin"))
+                    writer.uint32(/* id 14, wireType 0 =*/112).int32(message.coverImageOrigin);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -51919,6 +51937,13 @@ $root.E2E = (function() {
                             message._status = "status";
                             continue;
                         }
+                    case 14: {
+                            if (wireType !== 0)
+                                break;
+                            message.coverImageOrigin = reader.int32();
+                            message._coverImageOrigin = "coverImageOrigin";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -52036,6 +52061,11 @@ $root.E2E = (function() {
                     if (typeof message.status !== "number" || (message.status | 0) !== message.status)
                         return "status: enum value expected";
                 }
+                if (message.coverImageOrigin != null && $Object.hasOwnProperty.call(message, "coverImageOrigin")) {
+                    properties._coverImageOrigin = 1;
+                    if (typeof message.coverImageOrigin !== "number" || (message.coverImageOrigin | 0) !== message.coverImageOrigin)
+                        return "coverImageOrigin: enum value expected";
+                }
                 return null;
             };
 
@@ -52141,6 +52171,27 @@ $root.E2E = (function() {
                     if (typeof object.status === "number" && (object.status | 0) === object.status)
                         message.status = object.status;
                 }
+                switch (object.coverImageOrigin) {
+                case "COVER_IMAGE_ORIGIN_UNKNOWN":
+                case 0:
+                    message.coverImageOrigin = 0;
+                    break;
+                case "COVER_IMAGE_ORIGIN_USER_IMAGE":
+                case 1:
+                    message.coverImageOrigin = 1;
+                    break;
+                case "COVER_IMAGE_ORIGIN_AI_GENERATED":
+                case 2:
+                    message.coverImageOrigin = 2;
+                    break;
+                case "COVER_IMAGE_ORIGIN_PRESET_LIBRARY":
+                case 3:
+                    message.coverImageOrigin = 3;
+                    break;
+                default:
+                    if (typeof object.coverImageOrigin === "number" && (object.coverImageOrigin | 0) === object.coverImageOrigin)
+                        message.coverImageOrigin = object.coverImageOrigin;
+                }
                 return message;
             };
 
@@ -52202,6 +52253,8 @@ $root.E2E = (function() {
                         object.lastUpdatedTsUsec = options.longs === $String ? $util.Long.prototype.toString.call(message.lastUpdatedTsUsec) : options.longs === $Number ? new $util.LongBits(message.lastUpdatedTsUsec.low >>> 0, message.lastUpdatedTsUsec.high >>> 0).toNumber() : message.lastUpdatedTsUsec;
                 if (message.status != null && $Object.hasOwnProperty.call(message, "status"))
                     object.status = options.enums === $String ? $root.E2E.Message.EventInviteMessage.EventStatus[message.status] === $undefined ? message.status : $root.E2E.Message.EventInviteMessage.EventStatus[message.status] : message.status;
+                if (message.coverImageOrigin != null && $Object.hasOwnProperty.call(message, "coverImageOrigin"))
+                    object.coverImageOrigin = options.enums === $String ? $root.E2E.Message.EventInviteMessage.CoverImageOrigin[message.coverImageOrigin] === $undefined ? message.coverImageOrigin : $root.E2E.Message.EventInviteMessage.CoverImageOrigin[message.coverImageOrigin] : message.coverImageOrigin;
                 return object;
             };
 
@@ -52229,6 +52282,24 @@ $root.E2E = (function() {
                     prefix = "type.googleapis.com";
                 return prefix + "/E2E.Message.EventInviteMessage";
             };
+
+            /**
+             * CoverImageOrigin enum.
+             * @name E2E.Message.EventInviteMessage.CoverImageOrigin
+             * @enum {number}
+             * @property {number} COVER_IMAGE_ORIGIN_UNKNOWN=0 COVER_IMAGE_ORIGIN_UNKNOWN value
+             * @property {number} COVER_IMAGE_ORIGIN_USER_IMAGE=1 COVER_IMAGE_ORIGIN_USER_IMAGE value
+             * @property {number} COVER_IMAGE_ORIGIN_AI_GENERATED=2 COVER_IMAGE_ORIGIN_AI_GENERATED value
+             * @property {number} COVER_IMAGE_ORIGIN_PRESET_LIBRARY=3 COVER_IMAGE_ORIGIN_PRESET_LIBRARY value
+             */
+            EventInviteMessage.CoverImageOrigin = (function() {
+                var valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "COVER_IMAGE_ORIGIN_UNKNOWN"] = 0;
+                values[valuesById[1] = "COVER_IMAGE_ORIGIN_USER_IMAGE"] = 1;
+                values[valuesById[2] = "COVER_IMAGE_ORIGIN_AI_GENERATED"] = 2;
+                values[valuesById[3] = "COVER_IMAGE_ORIGIN_PRESET_LIBRARY"] = 3;
+                return values;
+            })();
 
             /**
              * EventStatus enum.
