@@ -748,6 +748,7 @@ message BotSignatureVerificationUseCaseProof {
         P2P_PILLS = 3;
         WA_WAFFLE = 4;
         WA_FEATURE_PKI = 5;
+        WA_CAPI_CARD = 6;
     }
     message CertificateSKI {
         optional BotSignatureVerificationUseCaseProof.BotSignatureUseCase useCase = 1;

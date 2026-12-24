@@ -29262,6 +29262,7 @@ $root.E2E = (function() {
              * Properties of a BusinessMessageForwardInfo.
              * @typedef {Object} E2E.ContextInfo.BusinessMessageForwardInfo.$Properties
              * @property {string|null} [businessOwnerJid] BusinessMessageForwardInfo businessOwnerJid
+             * @property {string|null} [originalMessageId] BusinessMessageForwardInfo originalMessageId
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -29301,12 +29302,26 @@ $root.E2E = (function() {
              */
             BusinessMessageForwardInfo.prototype.businessOwnerJid = null;
 
+            /**
+             * BusinessMessageForwardInfo originalMessageId.
+             * @member {string|null|undefined} originalMessageId
+             * @memberof E2E.ContextInfo.BusinessMessageForwardInfo
+             * @instance
+             */
+            BusinessMessageForwardInfo.prototype.originalMessageId = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(BusinessMessageForwardInfo.prototype, "_businessOwnerJid", {
                 get: $util.oneOfGetter($oneOfFields = ["businessOwnerJid"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(BusinessMessageForwardInfo.prototype, "_originalMessageId", {
+                get: $util.oneOfGetter($oneOfFields = ["originalMessageId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -29344,6 +29359,8 @@ $root.E2E = (function() {
                     throw $Error("max depth exceeded");
                 if (message.businessOwnerJid != null && $Object.hasOwnProperty.call(message, "businessOwnerJid"))
                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.businessOwnerJid);
+                if (message.originalMessageId != null && $Object.hasOwnProperty.call(message, "originalMessageId"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.originalMessageId);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -29408,6 +29425,13 @@ $root.E2E = (function() {
                             message._businessOwnerJid = "businessOwnerJid";
                             continue;
                         }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            message.originalMessageId = reader.stringVerify();
+                            message._originalMessageId = "originalMessageId";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -29462,6 +29486,11 @@ $root.E2E = (function() {
                     if (!$util.isString(message.businessOwnerJid))
                         return "businessOwnerJid: string expected";
                 }
+                if (message.originalMessageId != null && $Object.hasOwnProperty.call(message, "originalMessageId")) {
+                    properties._originalMessageId = 1;
+                    if (!$util.isString(message.originalMessageId))
+                        return "originalMessageId: string expected";
+                }
                 return null;
             };
 
@@ -29485,6 +29514,8 @@ $root.E2E = (function() {
                 var message = new $root.E2E.ContextInfo.BusinessMessageForwardInfo();
                 if (object.businessOwnerJid != null)
                     message.businessOwnerJid = $String(object.businessOwnerJid);
+                if (object.originalMessageId != null)
+                    message.originalMessageId = $String(object.originalMessageId);
                 return message;
             };
 
@@ -29507,6 +29538,8 @@ $root.E2E = (function() {
                 var object = {};
                 if (message.businessOwnerJid != null && $Object.hasOwnProperty.call(message, "businessOwnerJid"))
                     object.businessOwnerJid = message.businessOwnerJid;
+                if (message.originalMessageId != null && $Object.hasOwnProperty.call(message, "originalMessageId"))
+                    object.originalMessageId = message.originalMessageId;
                 return object;
             };
 
@@ -35240,6 +35273,7 @@ $root.E2E = (function() {
          * @property {E2E.Message.PaymentDetailsMessage.$Properties|null} [paymentDetailsMessage] Message paymentDetailsMessage
          * @property {E2E.Message.FutureProofMessage.$Properties|null} [audioStickerPackMessage] Message audioStickerPackMessage
          * @property {E2E.Message.UpiQrImageMessage.$Properties|null} [upiQrImageMessage] Message upiQrImageMessage
+         * @property {E2E.Message.FutureProofMessage.$Properties|null} [forwardedInteractiveA2UiMessage] Message forwardedInteractiveA2UiMessage
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -35376,6 +35410,7 @@ $root.E2E = (function() {
          *   paymentDetailsMessage?: E2E.Message.PaymentDetailsMessage.$Shape|null;
          *   audioStickerPackMessage?: E2E.Message.FutureProofMessage.$Shape|null;
          *   upiQrImageMessage?: E2E.Message.UpiQrImageMessage.$Shape|null;
+         *   forwardedInteractiveA2UiMessage?: E2E.Message.FutureProofMessage.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} E2E.Message.$Shape
          */
@@ -36371,6 +36406,14 @@ $root.E2E = (function() {
          */
         Message.prototype.upiQrImageMessage = null;
 
+        /**
+         * Message forwardedInteractiveA2UiMessage.
+         * @member {E2E.Message.FutureProofMessage.$Properties|null|undefined} forwardedInteractiveA2UiMessage
+         * @memberof E2E.Message
+         * @instance
+         */
+        Message.prototype.forwardedInteractiveA2UiMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -37106,6 +37149,12 @@ $root.E2E = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Message.prototype, "_forwardedInteractiveA2UiMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["forwardedInteractiveA2UiMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -37382,6 +37431,8 @@ $root.E2E = (function() {
                 $root.E2E.Message.FutureProofMessage.encode(message.audioStickerPackMessage, writer.uint32(/* id 142, wireType 2 =*/1138).fork(), _depth + 1).ldelim();
             if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage"))
                 $root.E2E.Message.UpiQrImageMessage.encode(message.upiQrImageMessage, writer.uint32(/* id 143, wireType 2 =*/1146).fork(), _depth + 1).ldelim();
+            if (message.forwardedInteractiveA2UiMessage != null && $Object.hasOwnProperty.call(message, "forwardedInteractiveA2UiMessage"))
+                $root.E2E.Message.FutureProofMessage.encode(message.forwardedInteractiveA2UiMessage, writer.uint32(/* id 144, wireType 2 =*/1154).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -38291,6 +38342,13 @@ $root.E2E = (function() {
                             break;
                         message.upiQrImageMessage = $root.E2E.Message.UpiQrImageMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.upiQrImageMessage);
                         message._upiQrImageMessage = "upiQrImageMessage";
+                        continue;
+                    }
+                case 144: {
+                        if (wireType !== 2)
+                            break;
+                        message.forwardedInteractiveA2UiMessage = $root.E2E.Message.FutureProofMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.forwardedInteractiveA2UiMessage);
+                        message._forwardedInteractiveA2UiMessage = "forwardedInteractiveA2UiMessage";
                         continue;
                     }
                 }
@@ -39315,6 +39373,14 @@ $root.E2E = (function() {
                         return "upiQrImageMessage." + error;
                 }
             }
+            if (message.forwardedInteractiveA2UiMessage != null && $Object.hasOwnProperty.call(message, "forwardedInteractiveA2UiMessage")) {
+                properties._forwardedInteractiveA2UiMessage = 1;
+                {
+                    var error = $root.E2E.Message.FutureProofMessage.verify(message.forwardedInteractiveA2UiMessage, _depth + 1);
+                    if (error)
+                        return "forwardedInteractiveA2UiMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -39943,6 +40009,11 @@ $root.E2E = (function() {
                     throw $TypeError(".E2E.Message.upiQrImageMessage: object expected");
                 message.upiQrImageMessage = $root.E2E.Message.UpiQrImageMessage.fromObject(object.upiQrImageMessage, _depth + 1);
             }
+            if (object.forwardedInteractiveA2UiMessage != null) {
+                if (!$util.isObject(object.forwardedInteractiveA2UiMessage))
+                    throw $TypeError(".E2E.Message.forwardedInteractiveA2UiMessage: object expected");
+                message.forwardedInteractiveA2UiMessage = $root.E2E.Message.FutureProofMessage.fromObject(object.forwardedInteractiveA2UiMessage, _depth + 1);
+            }
             return message;
         };
 
@@ -40207,6 +40278,8 @@ $root.E2E = (function() {
                 object.audioStickerPackMessage = $root.E2E.Message.FutureProofMessage.toObject(message.audioStickerPackMessage, options, _depth + 1);
             if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage"))
                 object.upiQrImageMessage = $root.E2E.Message.UpiQrImageMessage.toObject(message.upiQrImageMessage, options, _depth + 1);
+            if (message.forwardedInteractiveA2UiMessage != null && $Object.hasOwnProperty.call(message, "forwardedInteractiveA2UiMessage"))
+                object.forwardedInteractiveA2UiMessage = $root.E2E.Message.FutureProofMessage.toObject(message.forwardedInteractiveA2UiMessage, options, _depth + 1);
             return object;
         };
 
@@ -170740,6 +170813,10 @@ $root.AICommon = (function() {
             case 5:
                 message.useCase = 5;
                 break;
+            case "WA_CAPI_CARD":
+            case 6:
+                message.useCase = 6;
+                break;
             default:
                 if (typeof object.useCase === "number" && (object.useCase | 0) === object.useCase)
                     message.useCase = object.useCase;
@@ -170847,6 +170924,7 @@ $root.AICommon = (function() {
          * @property {number} P2P_PILLS=3 P2P_PILLS value
          * @property {number} WA_WAFFLE=4 WA_WAFFLE value
          * @property {number} WA_FEATURE_PKI=5 WA_FEATURE_PKI value
+         * @property {number} WA_CAPI_CARD=6 WA_CAPI_CARD value
          */
         BotSignatureVerificationUseCaseProof.BotSignatureUseCase = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -170856,6 +170934,7 @@ $root.AICommon = (function() {
             values[valuesById[3] = "P2P_PILLS"] = 3;
             values[valuesById[4] = "WA_WAFFLE"] = 4;
             values[valuesById[5] = "WA_FEATURE_PKI"] = 5;
+            values[valuesById[6] = "WA_CAPI_CARD"] = 6;
             return values;
         })();
 
@@ -171139,6 +171218,10 @@ $root.AICommon = (function() {
                 case "WA_FEATURE_PKI":
                 case 5:
                     message.useCase = 5;
+                    break;
+                case "WA_CAPI_CARD":
+                case 6:
+                    message.useCase = 6;
                     break;
                 default:
                     if (typeof object.useCase === "number" && (object.useCase | 0) === object.useCase)

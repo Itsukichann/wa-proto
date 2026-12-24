@@ -31546,6 +31546,10 @@ $root.AICommon = (function() {
             case 5:
                 message.useCase = 5;
                 break;
+            case "WA_CAPI_CARD":
+            case 6:
+                message.useCase = 6;
+                break;
             default:
                 if (typeof object.useCase === "number" && (object.useCase | 0) === object.useCase)
                     message.useCase = object.useCase;
@@ -31653,6 +31657,7 @@ $root.AICommon = (function() {
          * @property {number} P2P_PILLS=3 P2P_PILLS value
          * @property {number} WA_WAFFLE=4 WA_WAFFLE value
          * @property {number} WA_FEATURE_PKI=5 WA_FEATURE_PKI value
+         * @property {number} WA_CAPI_CARD=6 WA_CAPI_CARD value
          */
         BotSignatureVerificationUseCaseProof.BotSignatureUseCase = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -31662,6 +31667,7 @@ $root.AICommon = (function() {
             values[valuesById[3] = "P2P_PILLS"] = 3;
             values[valuesById[4] = "WA_WAFFLE"] = 4;
             values[valuesById[5] = "WA_FEATURE_PKI"] = 5;
+            values[valuesById[6] = "WA_CAPI_CARD"] = 6;
             return values;
         })();
 
@@ -31945,6 +31951,10 @@ $root.AICommon = (function() {
                 case "WA_FEATURE_PKI":
                 case 5:
                     message.useCase = 5;
+                    break;
+                case "WA_CAPI_CARD":
+                case 6:
+                    message.useCase = 6;
                     break;
                 default:
                     if (typeof object.useCase === "number" && (object.useCase | 0) === object.useCase)
