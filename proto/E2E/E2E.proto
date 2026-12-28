@@ -1,16 +1,15 @@
 syntax = "proto3";
 package E2E;
 
-import "../SignalLocalStorageProtocol/SignalLocalStorageProtocol.proto";
-import "../AICommonDeprecated/AICommonDeprecated.proto";
 import "../AICommon/AICommon.proto";
+import "../AICommonDeprecated/AICommonDeprecated.proto";
 import "../Adv/Adv.proto";
-import "../Protocol/Protocol.proto";
 import "../Aea/Aea.proto";
-import "../StatusAttributions/StatusAttributions.proto";
 import "../CompanionReg/CompanionReg.proto";
 import "../MmsRetry/MmsRetry.proto";
+import "../Protocol/Protocol.proto";
 import "../ServerSync/ServerSync.proto";
+import "../StatusAttributions/StatusAttributions.proto";
 
 message GroupRootKeyRequest {
     optional string keyId = 1;
@@ -33,7 +32,7 @@ message GroupRootKeyShare {
 }
 
 message AIQueryFanout {
-    optional SignalLocalStorageProtocol.MessageKey messageKey = 1;
+    optional Protocol.MessageKey messageKey = 1;
     optional Message message = 2;
     optional int64 timestamp = 3;
 }
@@ -325,8 +324,8 @@ message DeviceListMetadata {
     optional bytes senderKeyHash = 1;
     optional uint64 senderTimestamp = 2;
     repeated uint32 senderKeyIndexes = 3 [packed=true];
-    optional Adv.ADVEncryptionType senderAccountType = 4;
-    optional Adv.ADVEncryptionType receiverAccountType = 5;
+    optional Adv.ADVEncryptionType senderAccountType = 4; // default: E2EE
+    optional Adv.ADVEncryptionType receiverAccountType = 5; // default: E2EE
     optional bytes recipientKeyHash = 8;
     optional uint64 recipientTimestamp = 9;
     repeated uint32 recipientKeyIndexes = 10 [packed=true];
@@ -363,7 +362,7 @@ message MessageContextInfo {
 
 message ThreadID {
     optional ThreadType threadType = 1;
-    optional SignalLocalStorageProtocol.MessageKey threadKey = 2;
+    optional Protocol.MessageKey threadKey = 2;
     enum ThreadType {
         UNKNOWN = 0;
         VIEW_REPLIES = 1;
@@ -373,7 +372,7 @@ message ThreadID {
 
 message MessageAssociation {
     optional AssociationType associationType = 1;
-    optional SignalLocalStorageProtocol.MessageKey parentMessageKey = 2;
+    optional Protocol.MessageKey parentMessageKey = 2;
     optional int32 messageIndex = 3;
     enum AssociationType {
         UNKNOWN = 0;
@@ -418,7 +417,7 @@ message ContextInfo {
     optional uint32 forwardingScore = 21;
     optional bool isForwarded = 22;
     optional AdReplyInfo quotedAd = 23;
-    optional SignalLocalStorageProtocol.MessageKey placeholderKey = 24;
+    optional Protocol.MessageKey placeholderKey = 24;
     optional uint32 expiration = 25;
     optional int64 ephemeralSettingTimestamp = 26;
     optional bytes ephemeralSharedSecret = 27;
@@ -1010,7 +1009,7 @@ message Message {
         }
     }
     message CancelPaymentRequestMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
     }
     message Chat {
         optional string displayName = 1;
@@ -1090,7 +1089,7 @@ message Message {
     }
     message CommentMessage {
         optional Message message = 1;
-        optional SignalLocalStorageProtocol.MessageKey targetMessageKey = 2;
+        optional Protocol.MessageKey targetMessageKey = 2;
     }
     message CompanionRecoveryKeyDistribution {
         optional bytes primaryRecoveryPubKey = 1;
@@ -1119,7 +1118,7 @@ message Message {
         optional ContextInfo contextInfo = 17;
     }
     message DeclinePaymentRequestMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
     }
     message DeviceSentMessage {
         optional string destinationJid = 1;
@@ -1151,17 +1150,17 @@ message Message {
         optional string qrUrl = 23;
     }
     message EncCommentMessage {
-        optional SignalLocalStorageProtocol.MessageKey targetMessageKey = 1;
+        optional Protocol.MessageKey targetMessageKey = 1;
         optional bytes encPayload = 2;
         optional bytes encIv = 3;
     }
     message EncEventResponseMessage {
-        optional SignalLocalStorageProtocol.MessageKey eventCreationMessageKey = 1;
+        optional Protocol.MessageKey eventCreationMessageKey = 1;
         optional bytes encPayload = 2;
         optional bytes encIv = 3;
     }
     message EncReactionMessage {
-        optional SignalLocalStorageProtocol.MessageKey targetMessageKey = 1;
+        optional Protocol.MessageKey targetMessageKey = 1;
         optional bytes encPayload = 2;
         optional bytes encIv = 3;
     }
@@ -1468,8 +1467,8 @@ message Message {
         }
         message CarouselMessage {
             repeated Message.InteractiveMessage cards = 1;
-            optional int32 messageVersion = 2;
-            optional CarouselCardType carouselCardType = 3;
+            optional int32 messageVersion = 2; // default: 1
+            optional CarouselCardType carouselCardType = 3; // default: HSCROLL_CARDS
             enum CarouselCardType {
                 UNKNOWN = 0;
                 HSCROLL_CARDS = 1;
@@ -1479,7 +1478,7 @@ message Message {
         message CollectionMessage {
             optional string bizJid = 1;
             optional string id = 2;
-            optional int32 messageVersion = 3;
+            optional int32 messageVersion = 3; // default: 1
         }
         message Footer {
             optional string text = 1;
@@ -1505,7 +1504,7 @@ message Message {
         message NativeFlowMessage {
             repeated NativeFlowButton buttons = 1;
             optional string messageParamsJson = 2;
-            optional int32 messageVersion = 3;
+            optional int32 messageVersion = 3; // default: 1
             message NativeFlowButton {
                 optional string name = 1;
                 optional string buttonParamsJson = 2;
@@ -1514,7 +1513,7 @@ message Message {
         message ShopMessage {
             optional string id = 1;
             optional Surface surface = 2;
-            optional int32 messageVersion = 3;
+            optional int32 messageVersion = 3; // default: 1
             enum Surface {
                 UNKNOWN_SURFACE = 0;
                 FB = 1;
@@ -1531,7 +1530,7 @@ message Message {
         }
         message Body {
             optional string text = 1;
-            optional Format format = 2;
+            optional Format format = 2; // default: DEFAULT
             enum Format {
                 DEFAULT = 0;
                 EXTENSIONS_1 = 1;
@@ -1540,7 +1539,7 @@ message Message {
         message NativeFlowResponseMessage {
             optional string name = 1;
             optional string paramsJson = 2;
-            optional int32 version = 3;
+            optional int32 version = 3; // default: 1
         }
     }
     message InvoiceMessage {
@@ -1560,7 +1559,7 @@ message Message {
         }
     }
     message KeepInChatMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional KeepType keepType = 2;
         optional int64 timestampMs = 3;
     }
@@ -1759,8 +1758,8 @@ message Message {
         optional int64 totalAmount1000 = 10;
         optional string totalCurrencyCode = 11;
         optional ContextInfo contextInfo = 17;
-        optional int32 messageVersion = 12;
-        optional SignalLocalStorageProtocol.MessageKey orderRequestMessageId = 13;
+        optional int32 messageVersion = 12; // default: 1
+        optional Protocol.MessageKey orderRequestMessageId = 13;
         optional string catalogType = 15;
         enum OrderStatus {
             INQUIRY = 1;
@@ -1916,7 +1915,7 @@ message Message {
             }
         }
         message PlaceholderMessageResendRequest {
-            optional SignalLocalStorageProtocol.MessageKey messageKey = 1;
+            optional Protocol.MessageKey messageKey = 1;
         }
         message RecentConversationsOnDemandRequest {
             optional uint32 conversationCount = 1;
@@ -2074,7 +2073,7 @@ message Message {
         RECENT_CONVERSATIONS_ON_DEMAND_REQUEST = 15;
     }
     message PinInChatMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional Type type = 2;
         optional int64 senderTimestampMs = 3;
         enum Type {
@@ -2090,7 +2089,7 @@ message Message {
         }
     }
     message PollAddOptionMessage {
-        optional SignalLocalStorageProtocol.MessageKey pollCreationMessageKey = 1;
+        optional Protocol.MessageKey pollCreationMessageKey = 1;
         optional Message.PollCreationMessage.Option addOption = 2;
         optional Message.PollUpdateMessageMetadata metadata = 3;
     }
@@ -2137,7 +2136,7 @@ message Message {
         QUIZ = 1;
     }
     message PollUpdateMessage {
-        optional SignalLocalStorageProtocol.MessageKey pollCreationMessageKey = 1;
+        optional Protocol.MessageKey pollCreationMessageKey = 1;
         optional Message.PollEncValue vote = 2;
         optional Message.PollUpdateMessageMetadata metadata = 3;
         optional int64 senderTimestampMs = 4;
@@ -2177,7 +2176,7 @@ message Message {
         }
     }
     message ProtocolMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional Type type = 2;
         optional uint32 ephemeralExpiration = 4;
         optional int64 ephemeralSettingTimestamp = 5;
@@ -2267,11 +2266,11 @@ message Message {
         }
     }
     message QuestionResponseMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional string text = 2;
     }
     message ReactionMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional string text = 2;
         optional string groupingKey = 3;
         optional int64 senderTimestampMs = 4;
@@ -2280,7 +2279,7 @@ message Message {
         optional ContextInfo contextInfo = 1;
     }
     message RequestLocationUpdateMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional UpdateType updateType = 2;
         optional int64 senderTimestampMs = 3;
         enum UpdateType {
@@ -2329,7 +2328,7 @@ message Message {
         }
     }
     message ScheduledCallEditMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional EditType editType = 2;
         enum EditType {
             UNKNOWN = 0;
@@ -2337,7 +2336,7 @@ message Message {
         }
     }
     message SecretEncryptedMessage {
-        optional SignalLocalStorageProtocol.MessageKey targetMessageKey = 1;
+        optional Protocol.MessageKey targetMessageKey = 1;
         optional bytes encPayload = 2;
         optional bytes encIv = 3;
         optional SecretEncType secretEncType = 4;
@@ -2353,7 +2352,7 @@ message Message {
     }
     message SendPaymentMessage {
         optional Message noteMessage = 2;
-        optional SignalLocalStorageProtocol.MessageKey requestMessageKey = 3;
+        optional Protocol.MessageKey requestMessageKey = 3;
         optional PaymentBackground background = 4;
         optional string transactionData = 5;
         optional PaymentGift gift = 6;
@@ -2410,8 +2409,8 @@ message Message {
         }
     }
     message StatusNotificationMessage {
-        optional SignalLocalStorageProtocol.MessageKey responseMessageKey = 1;
-        optional SignalLocalStorageProtocol.MessageKey originalMessageKey = 2;
+        optional Protocol.MessageKey responseMessageKey = 1;
+        optional Protocol.MessageKey originalMessageKey = 2;
         optional StatusNotificationType type = 3;
         enum StatusNotificationType {
             UNKNOWN = 0;
@@ -2422,20 +2421,20 @@ message Message {
         }
     }
     message StatusQuestionAnswerMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional string text = 2;
     }
     message StatusQuotedMessage {
         optional StatusQuotedMessageType type = 1;
         optional string text = 2;
         optional bytes thumbnail = 3;
-        optional SignalLocalStorageProtocol.MessageKey originalStatusId = 4;
+        optional Protocol.MessageKey originalStatusId = 4;
         enum StatusQuotedMessageType {
             QUESTION_ANSWER = 1;
         }
     }
     message StatusStickerInteractionMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional string stickerKey = 2;
         optional StatusStickerType type = 3;
         enum StatusStickerType {
@@ -2571,10 +2570,10 @@ message Message {
         optional bool isPaymentRequest = 2;
     }
     message VideoEndCard {
-        optional string username = 1;
-        optional string caption = 2;
-        optional string thumbnailImageUrl = 3;
-        optional string profilePictureUrl = 4;
+        optional string username = 1; // required
+        optional string caption = 2; // required
+        optional string thumbnailImageUrl = 3; // required
+        optional string profilePictureUrl = 4; // required
     }
     message VideoMessage {
         optional string url = 1;

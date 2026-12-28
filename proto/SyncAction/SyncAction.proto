@@ -3,7 +3,7 @@ package SyncAction;
 
 import "../ChatLockSettings/ChatLockSettings.proto";
 import "../DeviceCapabilities/DeviceCapabilities.proto";
-import "../SignalLocalStorageProtocol/SignalLocalStorageProtocol.proto";
+import "../Protocol/Protocol.proto";
 
 message PatchDebugData {
     optional bytes currentLthash = 1;
@@ -185,7 +185,7 @@ message SyncActionValue {
         optional bool isSent = 1;
     }
     message BroadcastListParticipant {
-        optional string lidJid = 1;
+        optional string lidJid = 1; // required
         optional string pnJid = 2;
     }
     message BubbleLockMessageAction {
@@ -304,14 +304,14 @@ message SyncActionValue {
         optional bool isCtwaPerCustomerDataSharingEnabled = 1;
     }
     message CustomPaymentMethod {
-        optional string credentialId = 1;
-        optional string country = 2;
-        optional string type = 3;
+        optional string credentialId = 1; // required
+        optional string country = 2; // required
+        optional string type = 3; // required
         repeated SyncActionValue.CustomPaymentMethodMetadata metadata = 4;
     }
     message CustomPaymentMethodMetadata {
-        optional string key = 1;
-        optional string value = 2;
+        optional string key = 1; // required
+        optional string value = 2; // required
     }
     message CustomPaymentMethodsAction {
         repeated SyncActionValue.CustomPaymentMethod customPaymentMethods = 1;
@@ -365,7 +365,7 @@ message SyncActionValue {
         optional int64 generation = 2;
     }
     message InteractiveMessageAction {
-        optional InteractiveMessageActionMode type = 1;
+        optional InteractiveMessageActionMode type = 1; // required
         optional string agmId = 2;
         enum InteractiveMessageActionMode {
             DISABLE_CTA = 1;
@@ -478,8 +478,8 @@ message SyncActionValue {
         optional int32 repliedCount = 1;
     }
     message MerchantPaymentPartnerAction {
-        optional Status status = 1;
-        optional string country = 2;
+        optional Status status = 1; // required
+        optional string country = 2; // required
         optional string gatewayName = 3;
         optional string credentialId = 4;
         enum Status {
@@ -534,8 +534,8 @@ message SyncActionValue {
         optional string cpi = 1;
     }
     message PaymentTosAction {
-        optional PaymentNotice paymentNotice = 1;
-        optional bool accepted = 2;
+        optional PaymentNotice paymentNotice = 1; // required
+        optional bool accepted = 2; // required
         enum PaymentNotice {
             BR_PAY_PRIVACY_POLICY = 0;
         }
@@ -762,7 +762,7 @@ message SyncActionValue {
         }
     }
     message SyncActionMessage {
-        optional SignalLocalStorageProtocol.MessageKey key = 1;
+        optional Protocol.MessageKey key = 1;
         optional int64 timestamp = 2;
     }
     message SyncActionMessageRange {

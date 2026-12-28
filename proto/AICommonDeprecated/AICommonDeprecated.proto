@@ -1,8 +1,6 @@
 syntax = "proto3";
 package AICommonDeprecated;
 
-import "../AICommon/AICommon.proto";
-
 message AIRichResponseSubMessage {
     optional AIRichResponseSubMessageType messageType = 1;
     optional AIRichResponseGridImageMetadata gridImageMetadata = 2;

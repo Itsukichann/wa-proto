@@ -1,8 +1,6 @@
 syntax = "proto3";
 package MdStorageMsgRowOpaqueData;
 
-import "../E2E/E2E.proto";
-
 message MsgOpaqueData {
     optional string body = 1;
     optional string caption = 3;
@@ -24,7 +22,7 @@ message MsgOpaqueData {
     optional string originalSelfAuthor = 51;
     optional int64 senderTimestampMs = 22;
     optional string pollUpdateParentKey = 23;
-    optional E2E.PollEncValue encPollVote = 24;
+    optional PollEncValue encPollVote = 24;
     optional bool isSentCagPollCreation = 28;
     optional PollContentType pollContentType = 42;
     optional PollType pollType = 46;

@@ -1,12 +1,12 @@
 syntax = "proto3";
 package HistorySync;
 
-import "../SyncAction/SyncAction.proto";
+import "../Aea/Aea.proto";
 import "../ChatLockSettings/ChatLockSettings.proto";
 import "../E2E/E2E.proto";
-import "../Web/Web.proto";
 import "../Protocol/Protocol.proto";
-import "../Aea/Aea.proto";
+import "../SyncAction/SyncAction.proto";
+import "../Web/Web.proto";
 
 message NotificationSettings {
     optional string messageVibrate = 1;
@@ -92,7 +92,7 @@ message WallpaperSettings {
 }
 
 message GroupParticipant {
-    optional string userJid = 1;
+    optional string userJid = 1; // required
     optional Rank rank = 2;
     optional E2E.MemberLabel memberLabel = 3;
     enum Rank {
@@ -163,7 +163,7 @@ message IdentityVerificationState {
 }
 
 message Conversation {
-    optional string id = 1;
+    optional string id = 1; // required
     repeated HistorySyncMsg messages = 2;
     optional string newJid = 3;
     optional string oldJid = 4;
@@ -214,7 +214,7 @@ message Conversation {
     optional string accountLid = 49;
     optional bool limitSharing = 50;
     optional int64 limitSharingSettingTimestamp = 51;
-    optional Protocol.LimitSharing.TriggerType limitSharingTrigger = 52;
+    optional Protocol.LimitSharing.Trigger limitSharingTrigger = 52;
     optional bool limitSharingInitiatedByMe = 53;
     optional bool maibaAiThreadEnabled = 54;
     optional bool isMarketingMessageThread = 55;
@@ -259,7 +259,7 @@ message OmittedConversationMetadata {
 
 message ChatModeFutureProofRecord {
     optional uint32 fpVersion = 1;
-    optional uint32 fpType = 2;
+    optional uint32 fpType = 2; // default: 1
     optional bytes fpBlob = 3;
 }
 
@@ -269,7 +269,7 @@ message ChatModeFutureProofState {
 }
 
 message HistorySync {
-    optional HistorySyncType syncType = 1;
+    optional HistorySyncType syncType = 1; // required
     repeated Conversation conversations = 2;
     repeated Web.WebMessageInfo statusV3Messages = 3;
     optional uint32 chunkOrder = 5;

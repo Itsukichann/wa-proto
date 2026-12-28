@@ -3,17 +3,17 @@ package Protocol;
 
 message ACP2Setting {
     optional bool enabled = 1;
-    optional LimitSharing.TriggerType trigger = 2;
+    optional LimitSharing.Trigger trigger = 2; // default: UNKNOWN
     optional int64 settingTimestamp = 3;
     optional bool initiatedByMe = 4;
 }
 
 message LimitSharing {
     optional bool sharingLimited = 1;
-    optional TriggerType trigger = 2;
+    optional Trigger trigger = 2; // default: UNKNOWN
     optional int64 limitSharingSettingTimestamp = 3;
     optional bool initiatedByMe = 4;
-    enum TriggerType {
+    enum Trigger {
         UNKNOWN = 0;
         CHAT_SETTING = 1;
         BIZ_SUPPORTS_FB_HOSTING = 2;

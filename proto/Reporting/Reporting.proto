@@ -2,7 +2,7 @@ syntax = "proto3";
 package Reporting;
 
 message Field {
-    optional uint32 minVersion = 1;
+    optional uint32 minVersion = 1; // default: 1
     optional uint32 maxVersion = 2;
     optional bool isMessage = 4;
     map<uint32, Field> subfield = 5;

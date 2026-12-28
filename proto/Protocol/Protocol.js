@@ -25,7 +25,7 @@ $root.Protocol = (function() {
          * Properties of a ACP2Setting.
          * @typedef {Object} Protocol.ACP2Setting.$Properties
          * @property {boolean|null} [enabled] ACP2Setting enabled
-         * @property {Protocol.LimitSharing.TriggerType|null} [trigger] ACP2Setting trigger
+         * @property {Protocol.LimitSharing.Trigger|null} [trigger] ACP2Setting trigger
          * @property {number|Long|null} [settingTimestamp] ACP2Setting settingTimestamp
          * @property {boolean|null} [initiatedByMe] ACP2Setting initiatedByMe
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
@@ -69,7 +69,7 @@ $root.Protocol = (function() {
 
         /**
          * ACP2Setting trigger.
-         * @member {Protocol.LimitSharing.TriggerType|null|undefined} trigger
+         * @member {Protocol.LimitSharing.Trigger|null|undefined} trigger
          * @memberof Protocol.ACP2Setting
          * @instance
          */
@@ -390,7 +390,7 @@ $root.Protocol = (function() {
             if (message.enabled != null && $Object.hasOwnProperty.call(message, "enabled"))
                 object.enabled = message.enabled;
             if (message.trigger != null && $Object.hasOwnProperty.call(message, "trigger"))
-                object.trigger = options.enums === $String ? $root.Protocol.LimitSharing.TriggerType[message.trigger] === $undefined ? message.trigger : $root.Protocol.LimitSharing.TriggerType[message.trigger] : message.trigger;
+                object.trigger = options.enums === $String ? $root.Protocol.LimitSharing.Trigger[message.trigger] === $undefined ? message.trigger : $root.Protocol.LimitSharing.Trigger[message.trigger] : message.trigger;
             if (message.settingTimestamp != null && $Object.hasOwnProperty.call(message, "settingTimestamp"))
                 if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
                     object.settingTimestamp = typeof message.settingTimestamp === "number" ? $BigInt(message.settingTimestamp) : $util.Long.fromBits(message.settingTimestamp.low >>> 0, message.settingTimestamp.high >>> 0, false).toBigInt();
@@ -437,7 +437,7 @@ $root.Protocol = (function() {
          * Properties of a LimitSharing.
          * @typedef {Object} Protocol.LimitSharing.$Properties
          * @property {boolean|null} [sharingLimited] LimitSharing sharingLimited
-         * @property {Protocol.LimitSharing.TriggerType|null} [trigger] LimitSharing trigger
+         * @property {Protocol.LimitSharing.Trigger|null} [trigger] LimitSharing trigger
          * @property {number|Long|null} [limitSharingSettingTimestamp] LimitSharing limitSharingSettingTimestamp
          * @property {boolean|null} [initiatedByMe] LimitSharing initiatedByMe
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
@@ -481,7 +481,7 @@ $root.Protocol = (function() {
 
         /**
          * LimitSharing trigger.
-         * @member {Protocol.LimitSharing.TriggerType|null|undefined} trigger
+         * @member {Protocol.LimitSharing.Trigger|null|undefined} trigger
          * @memberof Protocol.LimitSharing
          * @instance
          */
@@ -802,7 +802,7 @@ $root.Protocol = (function() {
             if (message.sharingLimited != null && $Object.hasOwnProperty.call(message, "sharingLimited"))
                 object.sharingLimited = message.sharingLimited;
             if (message.trigger != null && $Object.hasOwnProperty.call(message, "trigger"))
-                object.trigger = options.enums === $String ? $root.Protocol.LimitSharing.TriggerType[message.trigger] === $undefined ? message.trigger : $root.Protocol.LimitSharing.TriggerType[message.trigger] : message.trigger;
+                object.trigger = options.enums === $String ? $root.Protocol.LimitSharing.Trigger[message.trigger] === $undefined ? message.trigger : $root.Protocol.LimitSharing.Trigger[message.trigger] : message.trigger;
             if (message.limitSharingSettingTimestamp != null && $Object.hasOwnProperty.call(message, "limitSharingSettingTimestamp"))
                 if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
                     object.limitSharingSettingTimestamp = typeof message.limitSharingSettingTimestamp === "number" ? $BigInt(message.limitSharingSettingTimestamp) : $util.Long.fromBits(message.limitSharingSettingTimestamp.low >>> 0, message.limitSharingSettingTimestamp.high >>> 0, false).toBigInt();
@@ -841,15 +841,15 @@ $root.Protocol = (function() {
         };
 
         /**
-         * TriggerType enum.
-         * @name Protocol.LimitSharing.TriggerType
+         * Trigger enum.
+         * @name Protocol.LimitSharing.Trigger
          * @enum {number}
          * @property {number} UNKNOWN=0 UNKNOWN value
          * @property {number} CHAT_SETTING=1 CHAT_SETTING value
          * @property {number} BIZ_SUPPORTS_FB_HOSTING=2 BIZ_SUPPORTS_FB_HOSTING value
          * @property {number} UNKNOWN_GROUP=3 UNKNOWN_GROUP value
          */
-        LimitSharing.TriggerType = (function() {
+        LimitSharing.Trigger = (function() {
             var valuesById = $Object.create(null), values = $Object.create(valuesById);
             values[valuesById[0] = "UNKNOWN"] = 0;
             values[valuesById[1] = "CHAT_SETTING"] = 1;
