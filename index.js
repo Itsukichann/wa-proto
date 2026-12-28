@@ -1,11 +1,17 @@
 const protobuf = require('protobufjs');
-const request = require('request-promise-native');
 const acorn = require('acorn');
 const walk = require('acorn-walk');
 const fs = require('fs/promises');
-const { existsSync } = require('fs');
+const path = require('path');
 
 const addPrefix = (lines, prefix) => lines.map((line) => prefix + line);
+const unspecName = (name) => (name.endsWith('Spec') ? name.slice(0, -4) : name);
+const unnestName = (name) => name.split('$').slice(-1)[0];
+const getNesting = (name) => name.split('$').slice(0, -1).join('$');
+const protoNameForModule = (moduleName) =>
+   moduleName
+      .replace(/^(WAWebProtobufs|WAWebProtobuf|WAProtobufs|WA)/, '')
+      .replace(/\.pb$/, '');
 
 const extractAllExpressions = (node) => {
    const expressions = [node];
@@ -14,34 +20,54 @@ const extractAllExpressions = (node) => {
       expressions.push(exp);
    }
    if (node?.expression?.arguments?.length) {
-      for (const arg of node?.expression?.arguments) {
+      for (const arg of node.expression.arguments) {
          if (arg?.body?.body?.length) {
-            for (const exp of arg?.body.body) {
-               expressions.push(...extractAllExpressions(exp));
+            for (const child of arg.body.body) {
+               expressions.push(...extractAllExpressions(child));
             }
          }
       }
    }
    if (node?.body?.body?.length) {
-      for (const exp of node?.body?.body) {
-         if (exp.expression) {
-            expressions.push(...extractAllExpressions(exp.expression));
+      for (const child of node.body.body) {
+         if (child.expression) {
+            expressions.push(...extractAllExpressions(child.expression));
          }
       }
    }
-
    if (node.expression?.expressions?.length) {
-      for (const exp of node.expression?.expressions) {
-         expressions.push(...extractAllExpressions(exp));
+      for (const child of node.expression.expressions) {
+         expressions.push(...extractAllExpressions(child));
       }
    }
-
    return expressions;
 };
 
+async function fetchText(url, headers) {
+   const response = await fetch(url, {
+      headers,
+      signal: AbortSignal.timeout(60000),
+   });
+   if (!response.ok) {
+      throw new Error(`GET ${url} failed with HTTP ${response.status}`);
+   }
+   return response.text();
+}
+
 async function findAppModules() {
-   const ua = {
-      headers: {
+   let version = process.env.WA_PROTO_VERSION;
+   let bundle;
+
+   if (process.env.WA_PROTO_BUNDLE_FILE) {
+      bundle = await fs.readFile(process.env.WA_PROTO_BUNDLE_FILE, 'utf8');
+      version = version || 'local';
+      console.log(`Current version: ${version}`);
+      console.info(
+         'Reading source JS from local file:',
+         process.env.WA_PROTO_BUNDLE_FILE
+      );
+   } else {
+      const headers = {
          'User-Agent':
             'Mozilla/5.0 (X11; Linux x86_64; rv:100.0) Gecko/20100101 Firefox/100.0',
          'Sec-Fetch-Dest': 'script',
@@ -49,573 +75,567 @@ async function findAppModules() {
          'Sec-Fetch-Site': 'same-origin',
          Referer: 'https://web.whatsapp.com/',
          Accept: '*/*',
-         'Accept-Language': 'Accept-Language: en-US,en;q=0.5',
-      },
-   };
-   const baseURL = 'https://web.whatsapp.com';
-   const serviceworker = await request.get(`${baseURL}/sw.js`, ua);
+         'Accept-Language': 'en-US,en;q=0.5',
+      };
+      const baseURL = 'https://web.whatsapp.com';
+      const serviceWorker = await fetchText(`${baseURL}/sw.js`, headers);
 
-   const versions = [
-      ...serviceworker.matchAll(/client_revision\\":([\d\.]+),/g),
-   ].map((r) => r[1]);
-   const version = versions[0];
-   console.log(`Current version: 2.3000.${version}`);
+      const versions = [
+         ...serviceWorker.matchAll(/client_revision\\":([\d.]+),/g),
+      ].map((match) => match[1]);
+      if (!versions.length) {
+         throw new Error('Unable to find client_revision in sw.js');
+      }
+      version = `2.3000.${versions[0]}`;
+      console.log(`Current version: ${version}`);
 
-   let bootstrapQRURL = '';
-   const clearString = serviceworker.replaceAll('/*BTDS*/', '');
-   const URLScript = clearString.match(
-      /(?<=importScripts\(["'])(.*?)(?=["']\);)/g
-   );
-   bootstrapQRURL = new URL(URLScript[0].replaceAll('\\', '')).href;
+      const scripts = serviceWorker
+         .replaceAll('/*BTDS*/', '')
+         .match(/(?<=importScripts\(["'])(.*?)(?=["']\);)/g);
+      if (!scripts?.length) {
+         throw new Error('Unable to find bootstrap script URL in sw.js');
+      }
+      const bootstrapURL = new URL(scripts[0].replaceAll('\\', '')).href;
+      console.info('Found source JS URL:', bootstrapURL);
+      bundle = await fetchText(bootstrapURL, headers);
+   }
 
-   console.info('Found source JS URL:', bootstrapQRURL);
+   const modules = acorn
+      .parse(bundle, { ecmaVersion: 'latest' })
+      .body.filter((module) =>
+         extractAllExpressions(module).some(
+            (expression) => expression?.left?.property?.name === 'internalSpec'
+         )
+      );
+   if (!modules.length) {
+      throw new Error('No protobuf modules found in the WhatsApp Web bundle');
+   }
+   return { version, modules };
+}
 
-   const qrData = await request.get(bootstrapQRURL, ua);
-
-   // This one list of types is so long that it's split into two JavaScript declarations.
-   // The module finder below can't handle it, so just patch it manually here.
-   const patchedQrData = qrData.replaceAll(
-      'LimitSharing$Trigger',
-      'LimitSharing$TriggerType'
-   );
-   //const patchedQrData = qrData.replace("Spec=void 0,t.", "Spec=t.")
-
-   const qrModules = acorn.parse(patchedQrData).body;
-
-   const result = qrModules.filter((m) => {
-      const expressions = extractAllExpressions(m);
-      return expressions?.find((e) => {
-         return e?.left?.property?.name === 'internalSpec';
-      });
-   });
-   return result;
+function literalValue(node) {
+   if (!node) return undefined;
+   if (node.type === 'Literal') return String(node.value);
+   if (
+      node.type === 'UnaryExpression' &&
+      (node.operator === '-' || node.operator === '+')
+   ) {
+      const value = literalValue(node.argument);
+      return value === undefined ? undefined : `${node.operator}${value}`;
+   }
+   if (node.type === 'MemberExpression') {
+      return node.property?.name ?? node.property?.value;
+   }
+   if (node.type === 'Identifier') return node.name;
+   return undefined;
 }
 
 (async () => {
-   const unspecName = (name) =>
-      name.endsWith('Spec') ? name.slice(0, -4) : name;
-   const unnestName = (name) => name.split('$').slice(-1)[0];
-   const getNesting = (name) => name.split('$').slice(0, -1).join('$');
-   const makeRenameFunc = () => (name) => {
-      name = unspecName(name);
-      return name; // .replaceAll('$', '__')
-      //  return renames[name] ?? unnestName(name)
-   };
-   // The constructor IDs that can be used for enum types
+   const { version, modules } = await findAppModules();
 
-   const modules = await findAppModules();
-
-   // find aliases of cross references between the wanted modules
-   const modulesInfo = {};
-   const moduleIndentationMap = {};
-   modules.forEach((module) => {
+   const modulesInfo = new Map();
+   for (const module of modules) {
       const moduleName = module.expression.arguments[0].value;
-      modulesInfo[moduleName] = { crossRefs: [] };
-      walk.simple(module, {
+      if (!modulesInfo.has(moduleName)) {
+         modulesInfo.set(moduleName, {
+            moduleName,
+            protoName: protoNameForModule(moduleName),
+            crossRefs: new Map(),
+            identifiers: new Map(),
+            aliasToIdent: new Map(),
+            indentation: new Map(),
+            externalProtos: new Set(),
+            specNodes: [],
+            defaultsNodes: [],
+            aliasAssignments: [],
+            assignments: [],
+            enumAliases: new Map(),
+         });
+      }
+   }
+
+   // One walk per module collects cross references, assignments, enum values,
+   // defaults and message specifications.
+   for (const module of modules) {
+      const moduleName = module.expression.arguments[0].value;
+      const modInfo = modulesInfo.get(moduleName);
+
+      walk.ancestor(module, {
          AssignmentExpression(node) {
             if (
-               node &&
-               node?.right?.type == 'CallExpression' &&
-               node?.right?.arguments?.length == 1 &&
-               node?.right?.arguments[0].type !== 'ObjectExpression'
+               node.right?.type === 'CallExpression' &&
+               node.right.arguments?.length === 1 &&
+               node.right.arguments[0].type !== 'ObjectExpression' &&
+               node.left?.type === 'Identifier' &&
+               typeof node.right.arguments[0].value === 'string'
             ) {
-               /*if(node.right.arguments[0].value == '$InternalEnum') {
-            console.log(node);
-            console.log(node.right.arguments[0]);
-            exit;
-          }*/
-               modulesInfo[moduleName].crossRefs.push({
-                  alias: node.left.name,
-                  module: node.right.arguments[0].value,
-               });
+               modInfo.crossRefs.set(
+                  node.left.name,
+                  node.right.arguments[0].value
+               );
             }
-         },
-      });
-   });
 
-   // find all identifiers and, for enums, their array of values
-   for (const mod of modules) {
-      const modInfo = modulesInfo[mod.expression.arguments[0].value];
-      const rename = makeRenameFunc(mod.expression.arguments[0].value);
-
-      const assignments = [];
-      walk.simple(mod, {
-         AssignmentExpression(node) {
             const left = node.left;
-            if (
-               left.property?.name &&
-               left.property?.name !== 'internalSpec' &&
-               left.property?.name !== 'internalDefaults' &&
-               left.property?.name !== 'name'
-            ) {
-               assignments.push(left);
+            if (left?.type !== 'MemberExpression') return;
+            const propertyName = left.property?.name;
+            if (!propertyName) return;
+            if (propertyName === 'internalSpec') {
+               if (node.right?.type === 'ObjectExpression') {
+                  modInfo.specNodes.push(node);
+               }
+            } else if (propertyName === 'internalDefaults') {
+               if (node.right?.type === 'ObjectExpression') {
+                  modInfo.defaultsNodes.push(node);
+               }
+            } else if (propertyName !== 'name') {
+               modInfo.assignments.push(left);
+               modInfo.aliasAssignments.push(node);
             }
          },
-      });
-
-      const makeBlankIdent = (a) => {
-         const key = rename(a?.property?.name);
-         const indentation = getNesting(key);
-         const value = { name: key };
-
-         moduleIndentationMap[key] = moduleIndentationMap[key] || {};
-         moduleIndentationMap[key].indentation = indentation;
-
-         if (indentation.length) {
-            moduleIndentationMap[indentation] =
-               moduleIndentationMap[indentation] || {};
-            moduleIndentationMap[indentation].members =
-               moduleIndentationMap[indentation].members || new Set();
-            moduleIndentationMap[indentation].members.add(key);
-         }
-
-         return [key, value];
-      };
-
-      modInfo.identifiers = Object.fromEntries(
-         assignments.map(makeBlankIdent).reverse()
-      );
-      const enumAliases = {};
-      // enums are defined directly, and both enums and messages get a one-letter alias
-      walk.ancestor(mod, {
-         Property(node, anc) {
-            const fatherNode = anc[anc.length - 3];
-            const fatherFather = anc[anc.length - 4];
+         Property(node, ancestors) {
+            const fatherNode = ancestors[ancestors.length - 3];
+            const fatherFather = ancestors[ancestors.length - 4];
             if (
                fatherNode?.type === 'AssignmentExpression' &&
-               fatherNode?.left?.property?.name == 'internalSpec' &&
-               fatherNode?.right?.properties.length
+               fatherNode.left?.property?.name === 'internalSpec' &&
+               fatherNode.right?.properties?.length
             ) {
-               const values = fatherNode?.right?.properties.map((p) => ({
-                  name: p.key.name,
-                  id: p.value.value,
+               const values = fatherNode.right.properties.map((property) => ({
+                  name: property.key.name ?? property.key.value,
+                  id: property.value.value,
                }));
-               const nameAlias = fatherNode?.left?.name;
-               enumAliases[nameAlias] = values;
+               modInfo.enumAliases.set(fatherNode.left.name, values);
             } else if (
-               node?.key &&
-               node?.key?.name &&
-               fatherNode.arguments?.length > 0
+               node.key?.name &&
+               fatherNode?.arguments?.length > 0 &&
+               fatherNode.arguments[0]?.properties
             ) {
-               const values = fatherNode.arguments?.[0]?.properties.map(
-                  (p) => ({
-                     name: p.key.name,
-                     id: p.value.value,
+               const values = fatherNode.arguments[0].properties.map(
+                  (property) => ({
+                     name: property.key.name ?? property.key.value,
+                     id: property.value.value,
                   })
                );
                const nameAlias =
-                  fatherFather?.left?.name || fatherFather.id.name;
-               enumAliases[nameAlias] = values;
-            }
-         },
-      });
-      walk.simple(mod, {
-         AssignmentExpression(node) {
-            if (
-               node.left.type === 'MemberExpression' &&
-               modInfo.identifiers?.[rename(node.left.property.name)]
-            ) {
-               const ident =
-                  modInfo.identifiers[rename(node.left.property.name)];
-               ident.alias = node.right.name;
-               ident.enumValues = enumAliases[ident.alias];
+                  fatherFather?.left?.name || fatherFather?.id?.name;
+               if (nameAlias) modInfo.enumAliases.set(nameAlias, values);
             }
          },
       });
    }
 
-   // find the contents for all protobuf messages
-   for (const mod of modules) {
-      const modInfo = modulesInfo[mod.expression.arguments[0].value];
-      const rename = makeRenameFunc(mod.expression.arguments[0].value);
-      const findByAliasInIdentifier = (obj, alias) => {
-         return Object.values(obj).find((item) => item.alias === alias);
+   // Build identifier and alias indexes for every module before resolving
+   // references, so inline cross-module references can be checked directly.
+   for (const modInfo of modulesInfo.values()) {
+      for (const assignment of modInfo.assignments) {
+         const key = unspecName(assignment.property.name);
+         if (modInfo.identifiers.has(key)) continue;
+         const indentation = getNesting(key);
+         modInfo.identifiers.set(key, {
+            name: key,
+            defaults: new Map(),
+         });
+         if (!modInfo.indentation.has(key)) {
+            modInfo.indentation.set(key, { indentation, members: new Set() });
+         }
+         if (indentation) {
+            if (!modInfo.indentation.has(indentation)) {
+               modInfo.indentation.set(indentation, {
+                  indentation: getNesting(indentation),
+                  members: new Set(),
+               });
+            }
+            modInfo.indentation.get(indentation).members.add(key);
+         }
+      }
+
+      for (const node of modInfo.aliasAssignments) {
+         const ident = modInfo.identifiers.get(
+            unspecName(node.left.property.name)
+         );
+         if (!ident || node.right?.type !== 'Identifier') continue;
+         ident.alias = node.right.name;
+         ident.enumValues = modInfo.enumAliases.get(ident.alias);
+         if (!modInfo.aliasToIdent.has(ident.alias)) {
+            modInfo.aliasToIdent.set(ident.alias, ident);
+         }
+      }
+
+      for (const node of modInfo.defaultsNodes) {
+         const ident = modInfo.aliasToIdent.get(node.left.object?.name);
+         if (!ident) continue;
+         for (const property of node.right.properties) {
+            const field = property.key.name ?? property.key.value;
+            const value = literalValue(property.value);
+            if (field && value !== undefined) ident.defaults.set(field, value);
+         }
+      }
+   }
+
+   const resolveReference = (modInfo, node, context) => {
+      while (node?.type === 'AssignmentExpression') node = node.right;
+      if (node?.type === 'Identifier') {
+         const ident = modInfo.aliasToIdent.get(node.name);
+         if (!ident) {
+            throw new Error(
+               `Unable to find reference of alias '${node.name}' ${context}`
+            );
+         }
+         return { name: ident.name, externalProto: null };
+      }
+
+      if (node?.type === 'MemberExpression') {
+         const propertyName = node.property?.name ?? node.property?.value;
+         if (!propertyName) {
+            throw new Error(`Unable to resolve reference ${context}`);
+         }
+         const identName = unspecName(propertyName);
+         let targetInfo = null;
+         let object = node.object;
+         while (object?.type === 'AssignmentExpression') object = object.right;
+
+         if (
+            object?.type === 'CallExpression' &&
+            typeof object.arguments?.[0]?.value === 'string'
+         ) {
+            targetInfo = modulesInfo.get(object.arguments[0].value);
+         } else if (object?.type === 'Identifier') {
+            const targetModule = modInfo.crossRefs.get(object.name);
+            if (targetModule && targetModule !== '$InternalEnum') {
+               targetInfo = modulesInfo.get(targetModule);
+            }
+         }
+
+         if (targetInfo?.identifiers.has(identName)) {
+            return {
+               name: identName,
+               externalProto:
+                  targetInfo.protoName === modInfo.protoName
+                     ? null
+                     : targetInfo.protoName,
+            };
+         }
+         if (modInfo.identifiers.has(identName)) {
+            return { name: identName, externalProto: null };
+         }
+         throw new Error(
+            `Unable to find reference '${propertyName}' ${context}`
+         );
+      }
+
+      throw new Error(`Unable to resolve reference ${context}`);
+   };
+
+   // Resolve message contents.
+   for (const modInfo of modulesInfo.values()) {
+      for (const node of modInfo.specNodes) {
+         const targetIdent = modInfo.aliasToIdent.get(node.left.object?.name);
+         if (!targetIdent) {
+            throw new Error(
+               `Found message specification for unknown identifier alias '${node.left.object?.name}' in ${modInfo.moduleName}`
+            );
+         }
+
+         const constraints = [];
+         let members = [];
+         for (const property of node.right.properties) {
+            const keyName =
+               property.key.type === 'Identifier'
+                  ? property.key.name
+                  : property.key.value;
+            const target = keyName.startsWith('__') ? constraints : members;
+            target.push({ ...property, keyName });
+         }
+
+         members = members.map(({ keyName: name, value }) => {
+            const elements = value.elements;
+            const context = `from member '${name}' of message '${targetIdent.name}' in ${modInfo.moduleName}`;
+            let type;
+            let externalProto = null;
+            let mapValue = null;
+            const flags = [];
+            const unwrapBinaryOr = (current) =>
+               current.type === 'BinaryExpression' && current.operator === '|'
+                  ? [
+                       ...unwrapBinaryOr(current.left),
+                       ...unwrapBinaryOr(current.right),
+                    ]
+                  : [current];
+
+            for (const part of unwrapBinaryOr(elements[1])) {
+               if (
+                  part.type !== 'MemberExpression' ||
+                  part.object?.type !== 'MemberExpression'
+               ) {
+                  continue;
+               }
+               if (part.object.property?.name === 'TYPES') {
+                  type = part.property.name.toLowerCase();
+               } else if (part.object.property?.name === 'FLAGS') {
+                  flags.push(part.property.name.toLowerCase());
+               }
+            }
+
+            if (!type) throw new Error(`Missing type ${context}`);
+
+            if (type === 'map') {
+               if (elements[2]?.type !== 'ArrayExpression') {
+                  throw new Error(`Missing map element types ${context}`);
+               }
+               const [keyElement, valueElement] = elements[2].elements;
+               const mapKey =
+                  keyElement?.property?.name?.toLowerCase() ??
+                  resolveReference(modInfo, keyElement, context).name;
+               if (valueElement?.property?.name) {
+                  mapValue = {
+                     name: valueElement.property.name.toLowerCase(),
+                     externalProto: null,
+                  };
+               } else {
+                  mapValue = resolveReference(modInfo, valueElement, context);
+               }
+               if (mapValue.externalProto) {
+                  modInfo.externalProtos.add(mapValue.externalProto);
+               }
+               type = `map<${mapKey}, ${mapValue.name}>`;
+               externalProto = mapValue.externalProto;
+            } else if (type === 'message' || type === 'enum') {
+               const resolved = resolveReference(modInfo, elements[2], context);
+               type = resolved.name;
+               externalProto = resolved.externalProto;
+               if (externalProto) modInfo.externalProtos.add(externalProto);
+            }
+
+            return {
+               name,
+               id: elements[0].value,
+               type,
+               externalProto,
+               mapValue,
+               flags,
+               required: flags.includes('required'),
+               defaultValue: targetIdent.defaults.get(name),
+            };
+         });
+
+         for (const constraint of constraints) {
+            if (constraint.keyName !== '__oneofs__') {
+               throw new Error(
+                  `Unsupported constraint '${constraint.keyName}' in message '${targetIdent.name}' in ${modInfo.moduleName}`
+               );
+            }
+            if (constraint.value.type !== 'ObjectExpression') continue;
+            const oneofs = constraint.value.properties.map((property) => ({
+               name: property.key.name ?? property.key.value,
+               type: '__oneof__',
+               members: property.value.elements.map((element) => {
+                  const index = members.findIndex(
+                     (member) => member.name === element.value
+                  );
+                  if (index === -1) {
+                     throw new Error(
+                        `Oneof '${property.key.name}' references unknown member '${element.value}' in message '${targetIdent.name}'`
+                     );
+                  }
+                  return members.splice(index, 1)[0];
+               }),
+            }));
+            members.push(...oneofs);
+         }
+
+         targetIdent.members = members;
+      }
+   }
+
+   const decodedProtoMap = new Map();
+
+   for (const modInfo of modulesInfo.values()) {
+      const spaceIndent = ' '.repeat(4);
+
+      const stringifyEnum = (ident, overrideName = null) => [
+         `enum ${overrideName || ident.displayName || ident.name} {`,
+         ...addPrefix(
+            ident.enumValues.map((value) => `${value.name} = ${value.id};`),
+            spaceIndent
+         ),
+         '}',
+      ];
+
+      const qualifiedTypeName = (info, parentName) => {
+         if (info.mapValue) {
+            const valueName = qualifiedTypeName(
+               {
+                  type: info.mapValue.name,
+                  externalProto: info.mapValue.externalProto,
+               },
+               parentName
+            );
+            return info.type.replace(/, [^>]+>$/, `, ${valueName}>`);
+         }
+         const indentation = getNesting(info.type);
+         let typeName = unnestName(info.type);
+         if (indentation && indentation !== parentName) {
+            typeName = `${indentation.replaceAll('$', '.')}.${typeName}`;
+         }
+         if (info.externalProto) {
+            typeName = `${info.externalProto}.${typeName}`;
+         }
+         return typeName;
       };
 
-      // message specifications are stored in a "internalSpec" attribute of the respective identifier alias
-      walk.simple(mod, {
-         AssignmentExpression(node) {
-            if (
-               node.left.type === 'MemberExpression' &&
-               node.left.property.name === 'internalSpec' &&
-               node.right.type === 'ObjectExpression'
-            ) {
-               const targetIdent = Object.values(modInfo.identifiers).find(
-                  (v) => v.alias === node.left.object.name
-               );
-               if (!targetIdent) {
-                  console.warn(
-                     `found message specification for unknown identifier alias: ${node.left.object.name}`
-                  );
-                  return;
-               }
-
-               // partition spec properties by normal members and constraints (like "__oneofs__") which will be processed afterwards
-               const constraints = [];
-               let members = [];
-               for (const p of node.right.properties) {
-                  p.key.name =
-                     p.key.type === 'Identifier' ? p.key.name : p.key.value;
-                  const arr =
-                     p.key.name.substr(0, 2) === '__' ? constraints : members;
-                  arr.push(p);
-               }
-
-               members = members.map(
-                  ({ key: { name }, value: { elements } }) => {
-                     let type;
-                     const flags = [];
-                     const unwrapBinaryOr = (n) =>
-                        n.type === 'BinaryExpression' && n.operator === '|'
-                           ? [].concat(
-                                unwrapBinaryOr(n.left),
-                                unwrapBinaryOr(n.right)
-                             )
-                           : [n];
-
-                     // find type and flags
-                     unwrapBinaryOr(elements[1]).forEach((m) => {
-                        if (
-                           m.type === 'MemberExpression' &&
-                           m.object.type === 'MemberExpression'
-                        ) {
-                           if (m.object.property.name === 'TYPES') {
-                              type = m.property.name.toLowerCase();
-                              if (type == 'map') {
-                                 let typeStr = 'map<';
-                                 if (elements[2]?.type === 'ArrayExpression') {
-                                    const subElements = elements[2].elements;
-                                    subElements.forEach((element, index) => {
-                                       if (element?.property?.name) {
-                                          typeStr +=
-                                             element?.property?.name?.toLowerCase();
-                                       } else {
-                                          const ref = findByAliasInIdentifier(
-                                             modInfo.identifiers,
-                                             element.name
-                                          );
-                                          typeStr += ref.name;
-                                       }
-                                       if (index < subElements.length - 1) {
-                                          typeStr += ', ';
-                                       }
-                                    });
-                                    typeStr += '>';
-                                    type = typeStr;
-                                 }
-                              }
-                           } else if (m.object.property.name === 'FLAGS') {
-                              flags.push(m.property.name.toLowerCase());
-                           }
-                        }
-                     });
-
-                     // determine cross reference name from alias if this member has type "message" or "enum"
-
-                     if (type === 'message' || type === 'enum') {
-                        const currLoc = ` from member '${name}' of message ${targetIdent.name}'`;
-                        if (elements[2].type === 'Identifier') {
-                           type = Object.values(modInfo.identifiers).find(
-                              (v) => v.alias === elements[2].name
-                           )?.name;
-                           if (!type) {
-                              console.warn(
-                                 `unable to find reference of alias '${elements[2].name}'` +
-                                    currLoc
-                              );
-                           }
-                        } else if (elements[2].type === 'MemberExpression') {
-                           let crossRef = modInfo.crossRefs.find(
-                              (r) =>
-                                 r.alias === elements[2]?.object?.name ||
-                                 elements[2]?.object?.left?.name ||
-                                 elements[2]?.object?.callee?.name
-                           );
-                           if (
-                              elements[1]?.property?.name === 'ENUM' &&
-                              elements[2]?.property?.name?.includes('Type')
-                           ) {
-                              type = rename(elements[2]?.property?.name);
-                           } else if (
-                              elements[2]?.property?.name.includes('Spec')
-                           ) {
-                              type = rename(elements[2].property.name);
-                           } else if (
-                              crossRef &&
-                              crossRef.module !== '$InternalEnum' &&
-                              modulesInfo[crossRef.module].identifiers[
-                                 rename(elements[2].property.name)
-                              ]
-                           ) {
-                              type = rename(elements[2].property.name);
-                           } else {
-                              console.warn(
-                                 `unable to find reference of alias to other module '${elements[2].object.name}' or to message ${elements[2].property.name} of this module` +
-                                    currLoc
-                              );
-                           }
-                        }
-                     }
-
-                     return { name, id: elements[0].value, type, flags };
-                  }
-               );
-
-               // resolve constraints for members
-               constraints.forEach((c) => {
-                  if (
-                     c.key.name === '__oneofs__' &&
-                     c.value.type === 'ObjectExpression'
-                  ) {
-                     const newOneOfs = c.value.properties.map((p) => ({
-                        name: p.key.name,
-                        type: '__oneof__',
-                        members: p.value.elements.map((e) => {
-                           const idx = members.findIndex(
-                              (m) => m.name === e.value
-                           );
-                           const member = members[idx];
-                           members.splice(idx, 1);
-                           return member;
-                        }),
-                     }));
-                     members.push(...newOneOfs);
-                  }
-               });
-
-               targetIdent.members = members;
-            }
-         },
-      });
-   }
-
-   const decodedProtoMap = {};
-   const spaceIndent = ' '.repeat(4);
-   for (const mod of modules) {
-      const protoName = mod.expression.arguments[0].value
-         .replace(/^(WAWebProtobufs|WAWebProtobuf|WAProtobufs|WA)/g, '')
-         .replace(/\.pb$/, '');
-      const modInfo = modulesInfo[mod.expression.arguments[0].value];
-      const identifiers = Object.values(modInfo?.identifiers);
-
-      // enum stringifying function
-      const stringifyEnum = (ident, overrideName = null) =>
-         [].concat(
-            [`enum ${overrideName || ident.displayName || ident.name} {`],
-            addPrefix(
-               ident.enumValues.map((v) => `${v.name} = ${v.id};`),
-               spaceIndent
-            ),
-            ['}']
-         );
-
-      // message specification member stringifying function
-      const stringifyMessageSpecMember = (
-         info,
-         completeFlags,
-         parentName = undefined
-      ) => {
+      const stringifyMember = (info, completeFlags, parentName) => {
          if (info.type === '__oneof__') {
-            return [].concat(
-               [`oneof ${info.name} {`],
-               addPrefix(
-                  [].concat(
-                     ...info.members.map((m) =>
-                        stringifyMessageSpecMember(m, false)
-                     )
+            return [
+               `oneof ${info.name} {`,
+               ...addPrefix(
+                  info.members.flatMap((member) =>
+                     stringifyMember(member, false, undefined)
                   ),
                   spaceIndent
                ),
-               ['}']
-            );
-         } else {
-            if (info.flags.includes('packed')) {
-               info.flags.splice(info.flags.indexOf('packed'));
-               info.packed = ' [packed=true]';
-            }
-            if (
-               completeFlags &&
-               info.flags.length === 0 &&
-               !info.type.includes('map')
-            ) {
-               info.flags.push('optional');
-            }
-
-            const ret = [];
-            const indentation = moduleIndentationMap[info.type]?.indentation;
-            let typeName = unnestName(info.type);
-            if (indentation !== parentName && indentation) {
-               typeName = `${indentation.replaceAll('$', '.')}.${typeName}`;
-            }
-
-            // if(info.enumValues) {
-            //     // typeName = unnestName(info.type)
-            //     ret = stringifyEnum(info, typeName)
-            // }
-
-            ret.push(
-               `${
-                  info.flags.join(' ') + (info.flags.length === 0 ? '' : ' ')
-               }${typeName} ${info.name} = ${info.id}${info.packed || ''};`
-            );
-            return ret;
+               '}',
+            ];
          }
+
+         const flags = info.flags.filter(
+            (flag) => flag !== 'packed' && flag !== 'required'
+         );
+         const packed = info.flags.includes('packed') ? ' [packed=true]' : '';
+         if (
+            completeFlags &&
+            flags.length === 0 &&
+            !info.type.startsWith('map<')
+         ) {
+            flags.push('optional');
+         }
+         const comments = [];
+         if (info.required) comments.push('required');
+         if (info.defaultValue !== undefined) {
+            comments.push(`default: ${info.defaultValue}`);
+         }
+         const comment = comments.length ? ` // ${comments.join('; ')}` : '';
+         const label = flags.length ? `${flags.join(' ')} ` : '';
+         return [
+            `${label}${qualifiedTypeName(info, parentName)} ${info.name} = ${info.id}${packed};${comment}`,
+         ];
       };
 
-      // message specification stringifying function
-      const stringifyMessageSpec = (ident) => {
-         const members = moduleIndentationMap[ident.name]?.members;
-         const result = [];
-         result.push(
+      const getEntity = (ident) => {
+         if (ident.members) return stringifyMessage(ident);
+         if (ident.enumValues?.length) return stringifyEnum(ident);
+         return [`// Unknown entity ${ident.name}`];
+      };
+
+      const stringifyMessage = (ident) => {
+         const result = [
             `message ${ident.displayName || ident.name} {`,
             ...addPrefix(
-               [].concat(
-                  ...ident.members.map((m) =>
-                     stringifyMessageSpecMember(m, true, ident.name)
-                  )
+               ident.members.flatMap((member) =>
+                  stringifyMember(member, true, ident.name)
                ),
                spaceIndent
-            )
-         );
-
-         if (members?.size) {
-            const sortedMembers = Array.from(members).sort();
-            for (const memberName of sortedMembers) {
-               let entity = modInfo.identifiers[memberName];
-               if (entity) {
-                  const displayName = entity.name.slice(ident.name.length + 1);
-                  entity = { ...entity, displayName };
-                  result.push(...addPrefix(getEntity(entity), spaceIndent));
-               } else {
-                  console.log('missing nested entity ', memberName);
+            ),
+         ];
+         const nested = modInfo.indentation.get(ident.name)?.members;
+         if (nested?.size) {
+            for (const memberName of [...nested].sort()) {
+               const entity = modInfo.identifiers.get(memberName);
+               if (!entity) {
+                  throw new Error(
+                     `Missing nested entity '${memberName}' in ${modInfo.moduleName}`
+                  );
                }
+               result.push(
+                  ...addPrefix(
+                     getEntity({
+                        ...entity,
+                        displayName: entity.name.slice(ident.name.length + 1),
+                     }),
+                     spaceIndent
+                  )
+               );
             }
          }
-
          result.push('}');
-
          return result;
       };
 
-      const getEntity = (v) => {
-         let result;
-         if (v.members) {
-            result = stringifyMessageSpec(v);
-         } else if (v.enumValues?.length) {
-            result = stringifyEnum(v);
-         } else {
-            result = ['// Unknown entity ' + v.name];
+      if (!decodedProtoMap.has(modInfo.protoName)) {
+         decodedProtoMap.set(modInfo.protoName, {
+            entries: new Map(),
+            externalProtos: new Set(),
+         });
+      }
+      const decoded = decodedProtoMap.get(modInfo.protoName);
+      for (const externalProto of modInfo.externalProtos) {
+         if (externalProto !== modInfo.protoName) {
+            decoded.externalProtos.add(externalProto);
          }
+      }
 
-         return result;
-      };
-
-      const stringifyEntity = (v) => {
-         return {
-            content: getEntity(v).join('\n'),
-            name: v.name,
-         };
-      };
-
-      for (const value of identifiers) {
-         const { name, content } = stringifyEntity(value);
-         const type = content.split(name)[0].trim();
-
-         if (!moduleIndentationMap[name]?.indentation?.length) {
-            if (!decodedProtoMap[protoName]) decodedProtoMap[protoName] = [];
-
-            const exists = decodedProtoMap[protoName].some(
-               (entry) => entry.name === name
-            );
-            if (!exists)
-               decodedProtoMap[protoName].push({
-                  protoName,
-                  name,
-                  type,
-                  content,
-                  has: (path) => !!protobuf.parse(content).root.lookup(path),
-               });
+      for (const ident of [...modInfo.identifiers.values()].reverse()) {
+         if (getNesting(ident.name)) continue;
+         const content = getEntity(ident).join('\n');
+         const score =
+            (ident.members?.length || 0) + (ident.enumValues?.length || 0);
+         const existing = decoded.entries.get(ident.name);
+         if (!existing || score > existing.score) {
+            decoded.entries.set(ident.name, { content, score });
          }
       }
    }
 
-   // Generate proto files
-   for (const protoName in decodedProtoMap) {
-      const dirName = './proto/' + protoName;
-      if (!existsSync(dirName)) {
-         await fs.mkdir(dirName);
-      }
-
-      // Track imported enums from other proto files
-      const importsNeeded = new Set();
-      const externalTypeRefs = new Map();
-
-      for (const node of decodedProtoMap[protoName]) {
-         if (node.type !== 'message') continue;
-
-         // Parse content to find references to other proto types
-         const matches =
-            node.content.match(
-               /(?<=optional|required|repeated|oneof|map|extensions|reserved<)\s*([\w.]+)(?=[\s>])/g
-            ) || [];
-
-         if (matches) {
-            const parse = protobuf.parse(node.content);
-
-            for (let match of matches) {
-               const typeName = match.trim();
-               const types = Object.keys(protobuf.types.basic).filter(Boolean);
-
-               if (types.includes(typeName)) continue;
-
-               for (const otherProto in decodedProtoMap) {
-                  if (otherProto === protoName) continue;
-
-                  const hasType = decodedProtoMap[otherProto].some(
-                     (entry) =>
-                        entry.has(`${node.name}.${typeName}`) ||
-                        entry.has(typeName)
-                  );
-
-                  const requiredImport =
-                     !parse.root.lookup(`${node.name}.${typeName}`) ||
-                     !parse.root.lookup(typeName);
-
-                  if (hasType && requiredImport) {
-                     importsNeeded.add(otherProto);
-                     externalTypeRefs.set(typeName, otherProto);
-                     break;
-                  }
-               }
-            }
-         }
-      }
-
-      // Update the content to include proto package name for external types
-      const updatedDecodedProto = decodedProtoMap[protoName].map((d) => {
-         let content = d.content;
-         externalTypeRefs.forEach((protoFile, type) => {
-            const regex = new RegExp(
-               `(optional|required|implicit|repeated|map<)\\s+(${type})(?=\\s|>)`,
-               'g'
-            );
-            content = content.replace(regex, `$1 ${protoFile}.${type}`);
-         });
-         return content;
-      });
-
-      const decodedProto = Array.from(new Set(updatedDecodedProto));
-      const imports = Array.from(importsNeeded.keys())
+   const protoFiles = new Map();
+   for (const [protoName, decoded] of decodedProtoMap) {
+      const imports = [...decoded.externalProtos]
+         .sort()
          .map((proto) => `import "../${proto}/${proto}.proto";`)
-         .join('\n')
-         .trim();
-      const decodedProtoStr = `syntax = "proto3";\npackage ${protoName};\n\n${
-         imports ? imports + '\n\n' : ''
-      }${decodedProto.join('\n\n')}`;
-      const destinationPath = dirName + '/' + protoName + '.proto';
+         .join('\n');
+      const contents = [...decoded.entries.values()].map(
+         (entry) => entry.content
+      );
+      protoFiles.set(
+         protoName,
+         `syntax = "proto3";\npackage ${protoName};\n\n${
+            imports ? `${imports}\n\n` : ''
+         }${contents.join('\n\n')}\n`
+      );
+   }
 
-      await fs.writeFile(destinationPath, decodedProtoStr);
+   // Validate every generated file together before replacing proto/.
+   const root = new protobuf.Root();
+   for (const [protoName, content] of protoFiles) {
+      protobuf.parse(content, root, { keepCase: true });
+      if (!root.lookup(protoName)) {
+         throw new Error(`Generated package '${protoName}' was not parsed`);
+      }
+   }
+   root.resolveAll();
+
+   const protoDir = path.resolve(__dirname, 'proto');
+   await fs.rm(protoDir, { recursive: true, force: true });
+   await fs.mkdir(protoDir, { recursive: true });
+
+   for (const [protoName, content] of protoFiles) {
+      const dir = path.join(protoDir, protoName);
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(path.join(dir, `${protoName}.proto`), content);
+   }
+
+   const index = [...protoFiles.keys()]
+      .sort()
+      .map(
+         (protoName) =>
+            `exports.${protoName} = require('./${protoName}/${protoName}').${protoName};`
+      )
+      .join('\n');
+   await fs.writeFile(path.join(protoDir, 'index.js'), `${index}\n`);
+   if (version !== 'local') {
+      await fs.writeFile(path.join(protoDir, '.version'), `${version}\n`);
    }
 
    console.log('Proto files generated successfully');
-})();
+})().catch((error) => {
+   console.error(error);
+   process.exit(1);
+});

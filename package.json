@@ -25,15 +25,12 @@
   },
   "homepage": "https://github.com/Itsukichann/wa-proto#readme",
   "dependencies": {
-    "long": "latest",
-    "protobufjs": "latest"
+    "long": "5.3.2",
+    "protobufjs": "8.8.1"
   },
   "devDependencies": {
-    "acorn": "latest",
-    "acorn-walk": "latest",
-    "protobufjs-cli": "latest",
-    "request": "latest",
-    "request-promise-core": "latest",
-    "request-promise-native": "latest"
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
+    "protobufjs-cli": "2.7.1"
   }
 }
